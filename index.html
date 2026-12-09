@@ -137,7 +137,10 @@
   .npi-wrap{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:20px;align-items:start}
   @media(max-width:1200px){.npi-wrap{grid-template-columns:1fr}.npi-side{position:static!important}}
   .npi-sec{background:white;border:1px solid var(--gray-200);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:16px 18px;margin-bottom:16px;scroll-margin-top:16px}
-  .npi-sec-h{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--navy);margin-bottom:8px}
+  .npi-lang{display:inline-flex;border:1px solid var(--gray-300,#ccd);border-radius:20px;overflow:hidden}.npi-lang button{border:0;background:#fff;color:var(--navy);font-size:11px;font-weight:700;padding:6px 12px;cursor:pointer}.npi-lang button.on{background:var(--navy);color:#fff}
+.npi-trbar{background:#eef4fb;border:1px solid #bcd0ea;color:var(--navy);border-radius:8px;padding:8px 12px;font-size:12px;margin:6px 0 10px}
+.npi-del{background:none;border:1px solid #e3b4b4;color:var(--red);border-radius:6px;font-size:11px;padding:4px 8px;cursor:pointer}.npi-del:hover{background:#fdeeee}
+.npi-sec-h{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--navy);margin-bottom:8px}
   .npi-num{width:24px;height:24px;border-radius:50%;background:var(--navy);color:white;font-size:11px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
   .npi-script{font-size:12px;font-style:italic;color:var(--gray-600);background:var(--gray-100);border-left:3px solid var(--teal);padding:7px 10px;border-radius:4px;margin-bottom:12px}
   .npi-note{font-size:11px;color:var(--gray-600);margin-top:10px}
@@ -316,23 +319,6 @@
 
   @media(max-width:900px){.sidebar{display:none}.stats-row{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.detail-grid{grid-template-columns:1fr 1fr}}
   @media(max-width:600px){.stats-row{grid-template-columns:1fr}.main-content{padding:18px 14px 40px}.detail-grid{grid-template-columns:1fr}.detail-cell{border-right:none}.top-tabs{display:none}}
-  /* Billing Ledgers */
-  .bl-card{display:flex;gap:14px;background:white;border:1px solid var(--gray-200);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:16px 18px;margin-bottom:16px}
-  .bl-step{flex:0 0 26px;height:26px;border-radius:50%;background:var(--navy);color:white;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
-  .bl-body{flex:1;min-width:0}.bl-h{font-weight:700;color:var(--navy);font-size:14px;margin:3px 0 10px}
-  .bl-case{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:13px}.bl-case span{color:var(--gray-600)}.bl-case a,.bl-file a{color:var(--teal);cursor:pointer;font-weight:600;margin-left:auto;font-size:12px}
-  .bl-drop{display:block;border:2px dashed var(--teal-light);border-radius:var(--radius-sm);padding:18px;text-align:center;font-size:12.5px;color:var(--gray-600);cursor:pointer;background:var(--cream)}.bl-drop.on{background:#e6f3fb;border-color:var(--teal)}
-  .bl-file{border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 12px;margin-top:10px;font-size:12px}.bl-file-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-  .bl-src{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;color:white}.bl-src.rx{background:var(--gold)}.bl-src.db{background:var(--navy)}.bl-src.bad{background:var(--red)}
-  .bl-chk{margin-top:6px;font-weight:600}.bl-chk.ok{color:#2e7d4f}.bl-chk.bad{color:var(--red)}
-  .bl-warn{margin-top:6px;font-size:12px;color:#8a5a00;background:#fff6e0;border-radius:8px;padding:6px 10px}.bl-note{margin-top:6px;font-size:12px;color:var(--gray-600);background:var(--cream);border-radius:8px;padding:6px 10px}
-  .bl-stop{margin-top:10px;font-size:12px;color:var(--red);background:#fdecea;border:1px solid #f5c6c0;border-radius:8px;padding:10px 12px}
-  .bl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px 14px;margin-bottom:14px}.bl-f span{display:block;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--gray-600);margin-bottom:3px}.bl-f input{width:100%;box-sizing:border-box}
-  .bl-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}.bl-kpis div{background:var(--cream);border-radius:12px;padding:10px 14px}.bl-kpis span{display:block;font-size:10px;font-weight:700;text-transform:uppercase;color:var(--gray-600)}.bl-kpis b{font-size:20px;color:var(--navy)}.bl-kpis .bal{background:var(--navy)}.bl-kpis .bal span,.bl-kpis .bal b{color:white}
-  .bl-tbl td,.bl-tbl th{font-size:11.5px;white-space:nowrap}.bl-tbl td:nth-child(5){white-space:normal;min-width:200px}.bl-tbl .n{text-align:right}.bl-tbl tr.off td{opacity:.45;text-decoration:line-through}.bl-tbl tr.off td:first-child{text-decoration:none;opacity:1}
-  .bl-tbl thead th{position:sticky;top:0;background:white;z-index:1}
-  .bl-st{cursor:pointer;font-weight:700;font-size:11px}.bl-st.c{color:#2e7d4f}.bl-st.o{color:var(--red)}
-  .table-card .n{text-align:right}
 </style>
 </head>
 <body>
@@ -443,7 +429,7 @@
     <div class="nav-item" id="crmNavMgrDash" data-page="crm-mgr-dash" onclick="openCrmMgrDash()" style="display:none"><div class="nav-icon">🔒</div> Manager Analytics</div>
     <div class="nav-item" id="crmNavMgrMetrics" data-page="crm-mgr-metrics" onclick="promptPIN('crm-mgr-metrics')" style="display:none"><div class="nav-icon">🔒</div> Team Metrics</div>
   </div>
-  <div class="sidebar-footer"><p>CarePath Injury Centers<br>Internal CRM · Confidential<br>build 2026-11-12-billing-ledgers</p></div>
+  <div class="sidebar-footer"><p>CarePath Injury Centers<br>Internal CRM · Confidential<br>build 2026-12-08-np-intake</p></div>
 </nav>
 <div class="main-content" id="crmMain">
   <div class="section active" id="sec-crm-dashboard"></div>
@@ -477,7 +463,6 @@
     <div class="nav-item" data-page="cm-alerts" onclick="cmNav('cm-alerts')"><div class="nav-icon">⚠️</div> Alerts <span class="nav-badge" id="cmAlertBadge">0</span></div>
     <div class="nav-item" data-page="cm-contacts" onclick="cmNav('cm-contacts')"><div class="nav-icon">📇</div> Contacts</div>
     <div class="nav-item" data-page="cm-faxlog" onclick="cmNav('cm-faxlog')"><div class="nav-icon">📠</div> Fax Log</div>
-    <div class="nav-item" data-page="cm-ledgers" onclick="cmNav('cm-ledgers')"><div class="nav-icon">🧾</div> Billing Ledgers</div>
   </div>
   <div class="nav-section">
     <div class="nav-section-label">Case Managers</div>
@@ -491,7 +476,7 @@
     <div class="nav-item" id="cmNavMyMetrics" data-page="cm-my-metrics" onclick="cmNav('cm-my-metrics')"><div class="nav-icon">📈</div> My Metrics</div>
     <div class="nav-item" id="cmNavMgrDash" data-page="cm-mgr-dash" onclick="promptPIN('cm-mgr-dash')" style="display:none"><div class="nav-icon">🔒</div> Manager View</div>
   </div>
-  <div class="sidebar-footer"><p>CarePath Injury Centers<br>Case Management · Confidential<br>build 2026-11-12-billing-ledgers</p></div>
+  <div class="sidebar-footer"><p>CarePath Injury Centers<br>Case Management · Confidential<br>build 2026-12-08-np-intake</p></div>
 </nav>
 <div class="main-content" id="cmMain">
   <div class="section active" id="sec-cm-dashboard"></div>
@@ -499,7 +484,6 @@
   <div class="section" id="sec-cm-alerts"></div>
   <div class="section" id="sec-cm-contacts"></div>
   <div class="section" id="sec-cm-faxlog"></div>
-  <div class="section" id="sec-cm-ledgers"></div>
   <div class="section" id="sec-cm-staff-Sophia"></div>
   <div class="section" id="sec-cm-staff-Kent"></div>
   <div class="section" id="sec-cm-staff-Laura"></div>
@@ -525,7 +509,7 @@
     <div class="nav-item" data-page="mkt-report" onclick="mktNav('mkt-report')"><div class="nav-icon">📄</div> Weekly Snapshot</div>
     <div class="nav-item" data-page="mkt-analytics" onclick="mktNav('mkt-analytics')"><div class="nav-icon">📊</div> Analytics</div>
   </div>
-  <div class="sidebar-footer"><p>CarePath Injury Centers<br>Marketing · Confidential<br>build 2026-11-12-billing-ledgers</p></div>
+  <div class="sidebar-footer"><p>CarePath Injury Centers<br>Marketing · Confidential<br>build 2026-12-08-np-intake</p></div>
 </nav>
 <div class="main-content" id="mktMain">
   <div class="section active" id="sec-mkt-pipeline"></div>
@@ -563,7 +547,7 @@
     <div class="nav-item" id="psrNavMyMetrics" data-page="psr-my-metrics" onclick="psrNav('psr-my-metrics')"><div class="nav-icon">📈</div> My Metrics</div>
     <div class="nav-item" id="psrNavMgrDash" data-page="psr-mgr-dash" onclick="promptPIN('psr-mgr-dash')" style="display:none"><div class="nav-icon">🔒</div> Manager View</div>
   </div>
-  <div class="sidebar-footer"><p>CarePath Injury Centers<br>Patient Services · Confidential<br>build 2026-11-12-billing-ledgers</p></div>
+  <div class="sidebar-footer"><p>CarePath Injury Centers<br>Patient Services · Confidential<br>build 2026-12-08-np-intake</p></div>
 </nav>
 <div class="main-content" id="psrMain">
   <div class="section active" id="sec-psr-dashboard"></div>
@@ -603,7 +587,7 @@
     <div class="nav-section-label">Metrics</div>
     <div class="nav-item" id="njmvaNavMgrDash" data-page="njmva-analytics" onclick="if(currentUser==='Manager'||userRole==='nj_mva'||_isExec()){njmvaNav('njmva-analytics')}else{promptPIN('njmva-analytics')}" style="display:none"><div class="nav-icon">📊</div> Analytics</div>
   </div>
-  <div class="sidebar-footer"><p>CarePath Injury Centers<br>NJ MVA Pre-Certification · Confidential<br>build 2026-11-12-billing-ledgers</p></div>
+  <div class="sidebar-footer"><p>CarePath Injury Centers<br>NJ MVA Pre-Certification · Confidential<br>build 2026-12-08-np-intake</p></div>
 </nav>
 <div class="main-content" id="njmvaMain">
   <div class="section active" id="sec-njmva-dashboard"></div>
@@ -1149,7 +1133,7 @@
 </div>
 
 <script>
-console.log('CarePath CRM build: 2026-11-12-billing-ledgers');
+console.log('CarePath CRM build: 2026-12-08-np-intake');
 // ══════════════════════════════════════════════════════════════════════
 // CORE DATA
 // ══════════════════════════════════════════════════════════════════════
@@ -2408,7 +2392,7 @@ function loadRecordsData(arr){
 // ══════════════════════════════════════════════════════════════════════
 let currentUser = null;
 let currentEmail = '';
-const BUILD_VERSION='2026-11-12-billing-ledgers';
+const BUILD_VERSION='2026-12-08-np-intake';
 try{console.log('%cCarePath build: '+BUILD_VERSION,'color:#1a7f7a;font-weight:700');}catch(e){}
 let userRole = null; // 'scheduler','case_mgr','marketing','manager'
 let managerUnlocked = false;
@@ -4149,7 +4133,6 @@ function renderCmPage(page) {
   else if(page.startsWith('cm-staff-'))renderCmStaff(el,page.replace('cm-staff-',''));
   else if(page==='cm-contacts')renderCmContacts(el);
   else if(page==='cm-faxlog')renderCmFaxLog(el);
-  else if(page==='cm-ledgers')renderCmLedgers(el);
   else if(page==='cm-my-metrics')renderCmMyMetrics(el);
   else if(page==='cm-mgr-dash')renderCmMgrDash(el);
   else if(page==='cm-detail'&&cmDetailId)showCmDetail(cmDetailId);
@@ -4176,7 +4159,7 @@ function clearCmDateFilter(){
 function toggleCmDrilldown(id){var el=document.getElementById('cmDrill-'+id);if(el)el.style.display=el.style.display==='none'?'block':'none';}
 
 // CM task-completion analytics
-function _logCmTask(c, task, extra){
+function _logCmTask(c, task){
   if(!c)return;
   if(!Array.isArray(c.taskLog))c.taskLog=[];
   // one-time backfill: seed pre-existing completions (attributed to the assigned CM) so nothing is lost
@@ -4185,8 +4168,7 @@ function _logCmTask(c, task, extra){
       if(d[1])c.taskLog.push({task:d[0],by:c.assigned||null,date:String(d[1]).substring(0,10),legacy:true});
     });
   }
-  var _te={task:task,by:(typeof currentUser!=='undefined'&&currentUser)||null,date:today()};if(extra)for(var _k in extra)_te[_k]=extra[_k];
-  c.taskLog.push(_te);
+  c.taskLog.push({task:task,by:(typeof currentUser!=='undefined'&&currentUser)||null,date:today()});
   try{if(_useNewTables)_dbPatch('cases',c.id,{task_log:c.taskLog});else _legacySave('cp11_cases',cases);}catch(e){console.error('task log save',e);}
 }
 function _cmTaskEvents(c){
@@ -5278,7 +5260,7 @@ function showCmDetail(id){
   if(srcRef){h+=dcell('Attorney',srcRef.attorney||'—')+dcell('Law Firm',srcRef.lawFirm||'—')+dcell('Firm Contact',srcRef.lawContact||'—')+dcell('Referral Source',srcRef.referralSource||'—')+refClaimCells(srcRef);}
   h+='</div>';
   if(c.missingInfo) h+='<div class="detail-notes"><div class="detail-cell-label">Missing Info</div><div class="detail-cell-value" style="font-size:12px">'+esc(c.missingInfo)+'</div></div>';
-  h+='<div class="detail-actions"><button class="btn-cancel" onclick="openEditCaseModal(\''+c.id+'\')">Edit Case</button><button class="btn-primary" onclick="openCaseStatusModal(\''+c.id+'\')" style="font-size:11px;padding:7px 14px;background:var(--navy)">⚡ Update Case Status</button><button class="btn-primary" onclick="blStartForCase(\''+c.id+'\')" style="font-size:11px;padding:7px 14px;background:var(--teal)">🧾 Billing Ledger</button><button class="btn-primary" onclick="addCmManualAlert(\''+c.id+'\')" style="font-size:11px;padding:7px 14px">+ Add Reminder</button><button class="btn-primary" onclick="openCallLogModal(\''+(c.sourceRefId||'')+'\',\''+c.id+'\')" style="font-size:11px;padding:7px 14px;background:var(--gold)">📞 Log Call</button></div></div>';
+  h+='<div class="detail-actions"><button class="btn-cancel" onclick="openEditCaseModal(\''+c.id+'\')">Edit Case</button><button class="btn-primary" onclick="openCaseStatusModal(\''+c.id+'\')" style="font-size:11px;padding:7px 14px;background:var(--navy)">⚡ Update Case Status</button><button class="btn-primary" onclick="addCmManualAlert(\''+c.id+'\')" style="font-size:11px;padding:7px 14px">+ Add Reminder</button><button class="btn-primary" onclick="openCallLogModal(\''+(c.sourceRefId||'')+'\',\''+c.id+'\')" style="font-size:11px;padding:7px 14px;background:var(--gold)">📞 Log Call</button></div></div>';
 
   // Upcoming manual alerts (not yet triggered)
   const upcoming=(c.manualAlerts||[]).filter(ma=>!ma.completed&&daysBtw(today(),ma.reminderDate)>0);
@@ -8695,19 +8677,20 @@ function npiGet(o,path){return path.split('.').reduce(function(a,k){return a==nu
 function npiSet(o,path,v){var p=path.split('.');var t=o;for(var i=0;i<p.length-1;i++){if(t[p[i]]==null)t[p[i]]={};t=t[p[i]];}t[p[p.length-1]]=v;}
 function npiV(path){var v=npiGet(npiCur.data,path);return v==null?'':v;}
 function npiTxt(label,path,opts){opts=opts||{};var v=npiV(path);
+  label=npiT(label);
   return '<div class="form-group'+(opts.full?' full':'')+'"><label>'+label+(opts.req?' <span style="color:var(--red)">*</span>':'')+'</label>'+
-    (opts.area?'<textarea spellcheck="true" data-npk="'+path+'" rows="'+(opts.rows||3)+'" placeholder="'+esc(opts.ph||'')+'">'+esc(v)+'</textarea>':
-    '<input type="'+(opts.type||'text')+'"'+(!opts.type&&!opts.list?' spellcheck="true"':'')+' data-npk="'+path+'" value="'+esc(v)+'" placeholder="'+esc(opts.ph||'')+'"'+(opts.list?' list="'+opts.list+'"':'')+(opts.dup?' data-dup="'+opts.dup+'"':'')+'>')+(opts.after||'')+(opts.hint?'<div class="npi-hint">'+opts.hint+'</div>':'')+'</div>';}
+    (opts.area?'<textarea spellcheck="true" data-npk="'+path+'" rows="'+(opts.rows||3)+'" placeholder="'+esc(npiT(opts.ph||''))+'">'+esc(v)+'</textarea>':
+    '<input type="'+(opts.type||'text')+'"'+(!opts.type&&!opts.list?' spellcheck="true"':'')+' data-npk="'+path+'" value="'+esc(v)+'" placeholder="'+esc(npiT(opts.ph||''))+'"'+(opts.list?' list="'+opts.list+'"':'')+(opts.dup?' data-dup="'+opts.dup+'"':'')+'>')+(opts.after||'')+(opts.hint?'<div class="npi-hint">'+npiT(opts.hint)+'</div>':'')+'</div>';}
 function npiSel(label,path,options,opts){opts=opts||{};var v=npiV(path);
-  var h='<div class="form-group'+(opts.full?' full':'')+'"><label>'+label+(opts.req?' <span style="color:var(--red)">*</span>':'')+'</label><select data-npk="'+path+'"><option value="">— Select —</option>';
-  options.forEach(function(o){var val=Array.isArray(o)?o[0]:o,lab=Array.isArray(o)?o[1]:o;h+='<option value="'+esc(val)+'"'+(v===val?' selected':'')+'>'+esc(lab)+'</option>';});
+  var h='<div class="form-group'+(opts.full?' full':'')+'"><label>'+npiT(label)+(opts.req?' <span style="color:var(--red)">*</span>':'')+'</label><select data-npk="'+path+'"><option value="">'+npiT('— Select —')+'</option>';
+  options.forEach(function(o){var val=Array.isArray(o)?o[0]:o,lab=Array.isArray(o)?o[1]:o;h+='<option value="'+esc(val)+'"'+(v===val?' selected':'')+'>'+esc(npiT((opts.tp||'')+lab))+'</option>';});
   return h+'</select></div>';}
 function npiChecks(path,items){var arr=npiGet(npiCur.data,path)||[];var h='<div class="npi-chips">';
-  items.forEach(function(it){var on=arr.indexOf(it)!==-1;h+='<label class="npi-chip'+(on?' on':'')+'"><input type="checkbox" data-npa="'+path+'" value="'+esc(it)+'"'+(on?' checked':'')+'>'+esc(it)+'</label>';});
+  items.forEach(function(it){var on=arr.indexOf(it)!==-1;h+='<label class="npi-chip'+(on?' on':'')+'"><input type="checkbox" data-npa="'+path+'" value="'+esc(it)+'"'+(on?' checked':'')+'>'+esc(npiT(it))+'</label>';});
   return h+'</div>';}
-function npiBool(label,path){var on=!!npiGet(npiCur.data,path);return '<label class="npi-bool"><input type="checkbox" data-npb="'+path+'"'+(on?' checked':'')+'> '+label+'</label>';}
+function npiBool(label,path){var on=!!npiGet(npiCur.data,path);return '<label class="npi-bool"><input type="checkbox" data-npb="'+path+'"'+(on?' checked':'')+'> '+npiT(label)+'</label>';}
 var _npiSecNo=0,_npiJump=[];
-function npiSec(n,title,script,body,short){_npiSecNo++;_npiJump.push([n,short||title]);return '<div class="npi-sec" id="npiSec'+n+'"><div class="npi-sec-h"><span class="npi-num">'+_npiSecNo+'</span>'+title+'</div>'+(script?'<div class="npi-script">🗣 '+script+'</div>':'')+body+'</div>';}
+function npiSec(n,title,script,body,short){title=npiT(title);script=script?npiT(script):script;short=short?npiT(short):short;_npiSecNo++;_npiJump.push([n,short||title]);return '<div class="npi-sec" id="npiSec'+n+'"><div class="npi-sec-h"><span class="npi-num">'+_npiSecNo+'</span>'+title+'</div>'+(script?'<div class="npi-script">🗣 '+script+'</div>':'')+body+'</div>';}
 function npiFmtD(d){return d?fmtDate(d):'';}
 function npiList(a){a=(a||[]).filter(Boolean);if(a.length<=1)return a.join('');if(a.length===2)return a[0]+' and '+a[1];return a.slice(0,-1).join(', ')+' and '+a[a.length-1];}
 function npiLc(s){return (s||'').replace(/^(Left|Right|Upper|Mid|Lower|Head|Neck|Chest|Abdomen)/,function(m){return m.toLowerCase();});}
@@ -8727,7 +8710,7 @@ var CLIN_SHORT=[
   [/\bx[\s-]?rays?\b/gi,function(m){return /s$/i.test(m)?'X-rays':'X-ray';}],[/\bmri'?s?\b/gi,'MRI'],[/\bct scan\b/gi,'CT scan'],[/\bct\b/g,'CT'],[/\bemg\b/gi,'EMG'],
   [/\bE\.?R\.?(?=[\s,.;]|$)/g,'emergency department'],[/\ber\b(?=[\s,.;]|$)/g,'emergency department'],[/\bed\b(?=\s+(visit|at)\b)/g,'emergency department'],
   [/\bPT\b/g,'physical therapy'],[/\bpt'?s\b/gi,"patient's"],[/\b(pt|pts)\b/g,'patient'],[/\bPt\b/g,'Patient'],[/\bhosp\b/gi,'hospital'],[/\bmeds\b/gi,'medications'],[/\bmed\b/gi,'medication'],
-  [/\bdr\.?(?=\s+[A-Z])/gi,'Dr.'],[/\bdrs?\b(?!\.?\s+[A-Z])/gi,function(m){return /s$/i.test(m)?'doctors':'doctor';}],[/\b(jan|feb|apr|jun|jul|aug|sept?|oct|nov|dec)\.?(?=[\s,]|$)/gi,function(m){return {jan:'January',feb:'February',apr:'April',jun:'June',jul:'July',aug:'August',sep:'September',sept:'September',oct:'October',nov:'November',dec:'December'}[m.replace('.','').toLowerCase()];}],[/(\d)\s*(mg|mcg|ml)\b/gi,function(m,n,u){return n+' '+u.toLowerCase();}],
+  [/\bdr\.?(?=\s+[A-Z])/gi,'Dr.'],[/\bdrs?\b(?!\.?\s+[A-Z])/gi,function(m){return /s$/i.test(m)?'doctors':'doctor';}],[/\b(jan|feb|apr|jun|jul|aug|sept?|oct|nov|dec)\.?(?=[\s,]|$)/gi,function(m){return {jan:'January',feb:'February',apr:'April',jun:'June',jul:'July',aug:'August',sep:'September',sept:'September',oct:'October',nov:'November',dec:'December'}[m.replace('.','').toLowerCase()];}],[/\b(january|february|april|june|july|august|september|october|november|december)\b/gi,function(m){return m.charAt(0).toUpperCase()+m.slice(1).toLowerCase();}],[/\b(in|of|since|on|early|late|mid|last|this)\s+(march|mar)\b/gi,function(m,a){return a+' March';}],[/\bmarch(?=\s+\d)/gi,'March'],[/(\d)\s*(mg|mcg|ml)\b/gi,function(m,n,u){return n+' '+u.toLowerCase();}],
   [/\byrs?\b/gi,function(m){return m.toLowerCase()==='yrs'?'years':'year';}],[/\bwks?\b/gi,function(m){return m.toLowerCase()==='wks'?'weeks':'week';}],
   [/\bhrs?\b/gi,function(m){return m.toLowerCase()==='hrs'?'hours':'hour';}],[/\bmins?\b/gi,'minutes'],[/\bppl\b/gi,'people'],[/\bthru\b/gi,'through'],
   [/\s&\s/g,' and '],[/\bu\b/g,'you'],[/\bcuz\b/gi,'because'],[/\bgonna\b/gi,'going to'],[/\bwanna\b/gi,'want to']
@@ -8753,8 +8736,8 @@ var CLIN_PHRASE=[
   [/[,;]?\s+(?:and\s+)?they\s+(?:did|took|ran|performed|done)\s+/gi,', where I underwent '],
   [/[,;]?\s+(?:and\s+)?they\s+(?:told|said)\s+(?:me|him|her)\s+(?:it was|it's|i had|i have)\s+/gi,' and I was told it was '],
   [/\b(passed|blacked) out\b/gi,'lost consciousness'],[/\bknocked out\b/gi,'lost consciousness'],[/\bthrew up\b/gi,'vomited'],[/\bthrow(ing)? up\b/gi,'vomiting'],
-  [/\bpain ?killers?\b/gi,'pain medication'],[/\bmessed up\b/gi,'injured'],[/\bgot hit\b/gi,'was struck'],[/\bhit by\b/gi,'struck by'],[/\bgot (hurt|injured)\b/gi,'was injured'],
-  [/\bfell down\b/gi,'fell'],[/\bbanged\b/gi,'struck'],[/\bslammed into\b/gi,'struck'],[/\bwent to the er\b/gi,'went to the emergency department'],
+  [/\bpain ?killers?\b/gi,'pain medication'],[/\b(?:emergency|emergencies) room\b/gi,'emergency department'],[/\bER room\b/g,'emergency department'],[/\bmessed up\b/gi,'injured'],[/\bgot hit\b/gi,'was struck'],[/\bhit by\b/gi,'struck by'],[/\bgot (hurt|injured)\b/gi,'was injured'],
+  [/\bfell down\b(?=\s*(?:[.,;!]|$|and\b|when\b|while\b|at\b|on\b|onto\b|in\b|after\b|because\b|hard\b))/gi,'fell'],[/\b(went to|saw|seeing|see|go to|going to|been to|referred to)\s+(chiropractor|doctor|orthopedist|specialist|neurologist|surgeon|physical therapist|urgent care)\b/gi,'$1 a $2'],[/\bbanged\b/gi,'struck'],[/\bslammed into\b/gi,'struck'],[/\bwent to the er\b/gi,'went to the emergency department'],
   [/\b(kind of|kinda|sort of|sorta|like,)\s*/gi,''],[/\b(operating|using|driving|lifting|carrying|pushing|pulling|moving|unloading|loading|on|onto|off|from|into|over|under|with)\s+(?!(?:a|an|the|his|her|their|my|some|two|three|\d+)\b)((?:[a-z]+\s+){0,2}?)(machine|machinery|forklift|ladder|truck|box|pallet|vehicle|car|cart|floor|step|table|door|shelf|chair|jack|dolly|bucket|crate|rack|conveyor|lift|press|saw|scaffold|platform|curb)\b/gi,function(m,v,mid,n){return v+' '+(/^[aeiou]/i.test(mid||n)?'an ':'a ')+(mid||'')+n;}],
   [/\b(in|to|on|of|into)\s+(?!(?:the|my|his|her|their|a)\b)((?:left|right|lower|upper|mid|both)\s+)?(shoulders?|neck|back|knees?|ankles?|wrists?|elbows?|hips?|hands?|arms?|legs?|feet|foot|head|chest|ribs|thumb|fingers?)\b/gi,'$1 the $2$3'],
   [/\bgave (?:me|him|her) (?=[A-Za-z])/gi,'provided '],
@@ -8762,7 +8745,7 @@ var CLIN_PHRASE=[
   [/\b(?:something|it)\s+(popped|snapped)\b/gi,function(m,v){return 'felt a '+(v.toLowerCase()==='snapped'?'snap':'pop');}],[/\bmy back went out\b/gi,'my back gave out'],[/\bcar accident\b/gi,'motor vehicle accident'],[/\bcar crash\b/gi,'motor vehicle collision'],
   [/\bgot rear[- ]ended\b/gi,'was rear-ended'],[/\brear ended\b/gi,'rear-ended'],[/\bt[- ]?boned\b/gi,'struck on the side (T-bone collision)']
 ];
-var CLIN_VERB3={feel:'feels',hurt:'hurts',need:'needs',get:'gets',go:'goes',work:'works',walk:'walks',sleep:'sleeps',take:'takes',notice:'notices',try:'tries',think:'thinks',want:'wants',
+var CLIN_VERB3={feel:'feels',need:'needs',get:'gets',go:'goes',work:'works',walk:'walks',sleep:'sleeps',take:'takes',notice:'notices',try:'tries',think:'thinks',want:'wants',
   use:'uses',wake:'wakes',limp:'limps',drive:'drives',live:'lives',know:'knows',remember:'remembers',see:'sees',do:'does',ache:'aches',struggle:'struggles',avoid:'avoids',report:'reports',
   experience:'experiences',describe:'describes',deny:'denies',stand:'stands',sit:'sits',lift:'lifts',carry:'carries',wear:'wears',ice:'ices',rest:'rests',say:'says',am:'is'};
 
@@ -8874,6 +8857,251 @@ function npiMechanism(d){
   return out.filter(Boolean).join(' ');
 }
 
+// ══════════════════════════════════════════════════════════════════════
+// INTAKE LANGUAGE — English / Español form toggle (per intake: data.meta.lang)
+// Spanish answers are translated to English on this computer with Chrome's
+// built-in translator (no text leaves the browser), then run through the
+// clinical writer for the HPI. Originals stay in the form; English goes in data.tr.
+// ══════════════════════════════════════════════════════════════════════
+var NPI_ES={
+  // page / panel
+  'New Patient Intake':'Admisión de paciente nuevo','Back to referral':'Volver al referido','Back to intakes':'Volver a las admisiones','Complete':'Completa','Draft':'Borrador',
+  'Registration':'Registro','Missing':'Falta','📋 Copy HPI':'📋 Copiar HPI','⬇ Download PDF':'⬇ Descargar PDF','Save to Referral':'Guardar en el referido','Save &amp; Create Referral':'Guardar y crear referido',
+  '✓ Complete &amp; Download HPI':'✓ Completar y descargar HPI','Still needed before marking complete:':'Falta antes de marcar como completa:','✓ Everything required is filled in.':'✓ Todo lo requerido está completo.',
+  'Intake autosaves as you type. The referral updates when you click Save.':'La admisión se guarda sola mientras escribe. El referido se actualiza cuando hace clic en Guardar.',
+  'Intake completed by {by} · {at}. You can keep editing — click Save to Referral to push changes.':'Admisión completada por {by} · {at}. Puede seguir editando; haga clic en Guardar en el referido para enviar los cambios.',
+  'NPI_SUBTITLE':'Lea al paciente las preguntas marcadas con 🗣. Escriba las respuestas en español: se traducen al inglés automáticamente para el HPI de la derecha. Los datos de contacto, reclamo, abogado, alertas y cita son los mismos del referido; al guardar aquí se actualiza ese referido.',
+  '— Select —':'— Seleccione —','Yes':'Sí','No':'No','Unsure':'No está seguro(a)','Other':'Otro',
+  // 1 patient
+  'Patient Information':'Información del paciente','Patient':'Paciente','First Name':'Nombre','Last Name':'Apellido','Date of Birth':'Fecha de nacimiento','Sex':'Sexo','Female':'Femenino','Male':'Masculino',
+  'Phone':'Teléfono','Email':'Correo electrónico','Preferred Language':'Idioma preferido','English':'Inglés','Spanish':'Español','Street Address':'Dirección','Apt / Suite':'Apto. / Suite','City':'Ciudad',
+  'State / ZIP':'Estado / Código postal','ZIP':'Código postal','Height':'Estatura','ft':'pies','in':'pulg.','Weight (lbs)':'Peso (libras)','Dominant Hand':'Mano dominante','Right':'Derecha','Left':'Izquierda','Ambidextrous':'Ambidiestro(a)',
+  '🔒 SSN is not collected here. Enter it directly in RXNT during registration.':'🔒 El SSN no se pide aquí. Ingréselo directamente en RXNT durante el registro.',
+  '"I\'m going to collect your new patient information over the phone so you only need to sign a few forms. Can you confirm your full name and date of birth?"':'"Voy a tomar su información de paciente nuevo por teléfono para que solo tenga que firmar unos pocos formularios. ¿Me confirma su nombre completo y su fecha de nacimiento?"',
+  // 2 claim
+  'Referral, Claim &amp; Insurance':'Referido, reclamo y seguro','Claim':'Reclamo','Case Type':'Tipo de caso','Date of Injury':'Fecha de la lesión','Referral Source':'Fuente de referido','Type or select a source':'Escriba o seleccione una fuente',
+  'Referred / Registered Date':'Fecha de referido / registro','State where the accident happened':'Estado donde ocurrió el accidente','State where the injury happened':'Estado donde ocurrió la lesión',
+  'Auto Claim':'Reclamo de auto','Workers\' Comp Claim':'Reclamo de compensación laboral','WC claim filed?':'¿Se presentó el reclamo de compensación laboral?','No / not yet':'No / todavía no','Patient unsure':'El paciente no está seguro',
+  'Auto Insurance Carrier':'Aseguradora de auto','WC Insurance Carrier':'Aseguradora de compensación laboral','N/A if not filed':'N/A si no se ha presentado','Claim Number':'Número de reclamo','Policy Number':'Número de póliza',
+  'Adjuster Name':'Nombre del ajustador','Adjuster Phone / Email':'Teléfono / correo del ajustador','Attorney':'Abogado','Select or type attorney':'Seleccione o escriba el abogado','Law Firm':'Bufete de abogados',
+  'Select or type law firm':'Seleccione o escriba el bufete','Firm Contact (phone/email)':'Contacto del bufete (teléfono/correo)','Personal Health Insurance':'Seguro médico personal','Has personal health insurance?':'¿Tiene seguro médico personal?',
+  'Health Insurance Carrier':'Compañía de seguro médico','Member ID':'Número de miembro','Alerts / missing info (select all that apply)':'Alertas / información faltante (seleccione todas las que apliquen)',
+  'Missing Claim Info':'Falta información del reclamo','Need LOP':'Se necesita LOP','Missing Attorney Info':'Falta información del abogado','Patient Needs Legal Representation':'El paciente necesita representación legal',
+  'Missing Adjuster':'Falta el ajustador','Need PIP Status Update':'Se necesita actualización del estado de PIP','Missing Patient Email':'Falta el correo del paciente','Other alert':'Otra alerta','Any other alert needed…':'Cualquier otra alerta necesaria…',
+  '📷 Insurance card photos (front/back) are still collected in the signature packet.':'📷 Las fotos de la tarjeta del seguro (frente y reverso) se siguen pidiendo en el paquete de firmas.',
+  '"How did you hear about us? Do you have an attorney for this injury — who is it, and what firm?"':'"¿Cómo se enteró de nosotros? ¿Tiene abogado para esta lesión? ¿Quién es y de qué bufete?"',
+  '"How did you hear about us? Do you have your auto insurance company, claim number, and policy number? Do you know your adjuster? Do you have an attorney?"':'"¿Cómo se enteró de nosotros? ¿Tiene a la mano el nombre de su aseguradora de auto, el número de reclamo y el número de póliza? ¿Sabe quién es su ajustador? ¿Tiene abogado?"',
+  '"How did you hear about us? Do you have your workers\' comp claim number or the insurance company\'s name? Do you know your adjuster? Do you have an attorney?"':'"¿Cómo se enteró de nosotros? ¿Tiene el número de reclamo de compensación laboral o el nombre de la aseguradora? ¿Sabe quién es su ajustador? ¿Tiene abogado?"',
+  'CarePath does not accept Texas cases. Do not schedule — check with a manager.':'CarePath no acepta casos de Texas. No agende la cita; consulte con un gerente.',
+  'CarePath does not accept New Jersey workers\' comp cases. Do not schedule.':'CarePath no acepta casos de compensación laboral de Nueva Jersey. No agende la cita.',
+  'DO NOT SCHEDULE — CarePath does not participate with this law firm.':'NO AGENDE — CarePath no trabaja con este bufete.',
+  // 3 hipaa
+  'HIPAA Authorized Contact':'Contacto autorizado (HIPAA)','Scope of authorization':'Alcance de la autorización','Full disclosure of medical & billing info':'Divulgación completa de información médica y de facturación','Limited disclosure':'Divulgación limitada',
+  'If limited, specify':'Si es limitada, especifique','Authorized Individual':'Persona autorizada','Relationship':'Parentesco','Mother':'Madre','Father':'Padre','Son':'Hijo','Daughter':'Hija','Sibling':'Hermano(a)','Spouse':'Cónyuge','Friend':'Amigo(a)',
+  'Individual\'s Phone':'Teléfono de la persona','"Is there anyone besides your attorney we\'re allowed to speak with about your care?"':'"Aparte de su abogado, ¿hay alguien con quien tengamos permiso de hablar sobre su atención médica?"',
+  // 4 injury
+  'Injury / Accident':'Lesión / accidente','Injury':'Lesión','Approximate time of injury':'Hora aproximada de la lesión','e.g. 10:30 AM':'ej. 10:30 AM',
+  'Patient was the…':'El paciente era…','Driver':'Conductor(a)','Front-seat passenger':'Pasajero(a) del asiento delantero','Rear-seat passenger':'Pasajero(a) del asiento trasero','Pedestrian':'Peatón','Bicyclist / motorcyclist':'Ciclista / motociclista',
+  'Type of collision':'Tipo de choque','Rear-ended':'Lo chocaron por detrás','T-boned / side impact':'Impacto lateral','Head-on':'Choque de frente','Sideswiped':'Roce lateral','Rollover':'Volcadura','Hit a fixed object':'Chocó contra un objeto fijo',
+  'Struck by a vehicle (pedestrian/cyclist)':'Atropellado(a) por un vehículo (peatón/ciclista)','If other, describe the collision':'Si es otro, describa el choque','Seatbelt worn?':'¿Llevaba el cinturón de seguridad?',
+  'Airbags deployed?':'¿Se activaron las bolsas de aire?','Hit head?':'¿Se golpeó la cabeza?','Head struck on (if yes)':'¿Con qué se golpeó la cabeza? (si aplica)','e.g. steering wheel, window':'ej. el volante, la ventana',
+  'Lost consciousness?':'¿Perdió el conocimiento?','Taken by ambulance?':'¿Lo llevaron en ambulancia?','Police report filed?':'¿Se hizo un reporte de policía?',
+  'What was the patient doing?':'¿Qué estaba haciendo el paciente?','act:Lifting':'Levantando algo','act:Carrying':'Cargando algo','act:Pushing / pulling':'Empujando / jalando','act:Operating machinery / equipment':'Operando maquinaria / equipo',
+  'act:Driving a work vehicle':'Manejando un vehículo de trabajo','act:Loading / unloading':'Cargando / descargando','act:Walking':'Caminando','act:Climbing stairs / ladder':'Subiendo escaleras / escalera de mano',
+  'act:Bending / reaching':'Agachándose / estirándose','act:Working at a station':'Trabajando en su estación','act:Repetitive tasks':'Tareas repetitivas','act:Other':'Otro',
+  'If other, what were they doing?':'Si es otro, ¿qué estaba haciendo?','e.g. stocking shelves':'ej. surtiendo estantes','Object / equipment involved':'Objeto / equipo involucrado','e.g. lift machine, 50 lb box, pallet jack':'ej. montacargas, caja de 50 lb, gato de tarimas',
+  'When did the pain start?':'¿Cuándo empezó el dolor?','Immediately':'De inmediato','Later that day':'Más tarde ese día','Next day':'Al día siguiente','Gradually':'Poco a poco',
+  'What happened? (select all that apply)':'¿Qué pasó? (seleccione todas las que apliquen)','Felt a pop':'Sintió un tronido','Felt sudden pain':'Sintió un dolor repentino','Slipped and fell':'Se resbaló y se cayó','Tripped and fell':'Se tropezó y se cayó',
+  'Fell from height':'Se cayó desde una altura','Struck by object':'Lo golpeó un objeto','Caught / pinned between objects':'Atrapado(a) / prensado(a) entre objetos','Twisted / awkward movement':'Torcedura / movimiento brusco','Lost balance':'Perdió el equilibrio',
+  'Gradual onset — no single event':'Comienzo gradual — sin un evento específico','Struck by / caught between (if selected)':'Golpeado por / atrapado entre (si aplica)','e.g. falling box, two pallets':'ej. una caja que cayó, dos tarimas',
+  'Additional details (patient\'s words — optional)':'Detalles adicionales (palabras del paciente — opcional)',
+  'Anything the choices above don\'t cover. Typos and shorthand are cleaned up on the HPI.':'Lo que no cubran las opciones de arriba. Escriba en español; se traduce al inglés para el HPI.',
+  'NPI_MECH_NOTE':'📝 El <strong>Mecanismo de la lesión</strong> del HPI se escribe en inglés con estas respuestas y las áreas del cuerpo de la siguiente sección. Revise la vista previa del HPI a la derecha.',
+  '"Walk me through the accident — were you the driver or a passenger, how were you hit, were you wearing a seatbelt, did the airbags go off, did you hit your head?"':'"Cuénteme cómo fue el accidente: ¿usted iba manejando o era pasajero(a)? ¿Cómo lo chocaron? ¿Llevaba puesto el cinturón de seguridad? ¿Se activaron las bolsas de aire? ¿Se golpeó la cabeza?"',
+  '"Walk me through exactly what happened — what were you doing, and what happened to your body? Did the pain start right away?"':'"Cuénteme exactamente qué pasó: ¿qué estaba haciendo y qué le pasó a su cuerpo? ¿El dolor empezó de inmediato?"',
+  // 5 symptoms
+  'Affected Areas &amp; Current Symptoms':'Áreas afectadas y síntomas actuales','Symptoms':'Síntomas','Body areas injured':'Áreas del cuerpo lesionadas',
+  'Head':'Cabeza','Neck':'Cuello','Upper back':'Parte superior de la espalda','Mid back':'Parte media de la espalda','Lower back':'Parte baja de la espalda','Chest':'Pecho','Abdomen':'Abdomen',
+  'Left shoulder':'Hombro izquierdo','Right shoulder':'Hombro derecho','Left arm/elbow':'Brazo/codo izquierdo','Right arm/elbow':'Brazo/codo derecho','Left wrist/hand':'Muñeca/mano izquierda','Right wrist/hand':'Muñeca/mano derecha',
+  'Left hip':'Cadera izquierda','Right hip':'Cadera derecha','Left leg':'Pierna izquierda','Right leg':'Pierna derecha','Left knee':'Rodilla izquierda','Right knee':'Rodilla derecha','Left ankle/foot':'Tobillo/pie izquierdo','Right ankle/foot':'Tobillo/pie derecho',
+  'Other area':'Otra área','How does the pain feel?':'¿Cómo se siente el dolor?','sharp':'agudo','stabbing':'punzante','dull':'sordo','aching':'adolorido','burning':'ardor','throbbing':'palpitante','shooting':'que se corre','electric':'como electricidad',
+  'pins and needles':'hormigueo','numbness':'adormecimiento','tingling':'cosquilleo','tightness':'tensión','stiffness':'rigidez','cramping':'calambres','itching':'comezón','pressure':'presión',
+  'Frequency':'Frecuencia','constant':'constante','intermittent':'intermitente (va y viene)','occasional':'ocasional','Does the pain travel anywhere?':'¿El dolor se corre hacia alguna parte?','e.g. down the left leg to the foot':'ej. baja por la pierna izquierda hasta el pie',
+  'Swelling / inflammation?':'¿Hinchazón / inflamación?','Swelling details':'Detalles de la hinchazón','e.g. less swollen than before':'ej. menos hinchado que antes','What makes it worse?':'¿Qué lo empeora?','What makes it better?':'¿Qué lo mejora?',
+  'Anything else about symptoms':'Algo más sobre los síntomas',
+  '"Which parts of your body were hurt? How would you describe the pain — sharp, dull, burning? Is it there all the time or does it come and go?"':'"¿Qué partes del cuerpo se lastimó? ¿Cómo describiría el dolor: agudo, sordo, con ardor? ¿Lo tiene todo el tiempo o va y viene?"',
+  // 6 treatment
+  'Treatment for This Injury':'Tratamiento para esta lesión','Treatment':'Tratamiento','No treatment for this injury yet':'Todavía no ha recibido tratamiento para esta lesión','+ Add another visit':'+ Agregar otra visita',
+  'When':'Cuándo','Where / Provider':'Dónde / proveedor','What was done':'Qué le hicieron','Same day / 9/2/26':'El mismo día / 9/2/26','LVHN Hazleton ER':'Sala de emergencias LVHN Hazleton','X-ray; prescribed meds; CT ordered':'Radiografía; le recetaron medicamentos; ordenaron un CT',
+  '"Where have you been seen for this injury so far — ER, urgent care, company doctor? Did they do X-rays, a CT, an MRI, therapy?"':'"¿Dónde lo han atendido por esta lesión hasta ahora: sala de emergencias, urgent care, el médico de la compañía? ¿Le hicieron radiografías, un CT, una resonancia magnética (MRI), terapia?"',
+  // 7 meds
+  'Medications (Past Year) &amp; Allergies':'Medicamentos (último año) y alergias','Meds':'Medicamentos','Patient takes no medications':'El paciente no toma medicamentos','+ Add medication':'+ Agregar medicamento','No known allergies':'Sin alergias conocidas',
+  'Allergies (medications, latex, iodine/contrast)':'Alergias (medicamentos, látex, yodo/contraste)','Medication':'Medicamento','Name (or describe if unsure)':'Nombre (o descríbalo si no está seguro)','Dose / frequency':'Dosis / frecuencia','if known':'si la sabe','For':'Para','this injury / BP…':'esta lesión / presión…',
+  '"What medications have you taken in the past year, including for this injury? Do you remember the dose? Any allergies to medications, latex, or iodine?"':'"¿Qué medicamentos ha tomado en el último año, incluyendo los de esta lesión? ¿Recuerda la dosis? ¿Tiene alergia a algún medicamento, al látex o al yodo?"',
+  // 8 pmh
+  'Past Medical History':'Historial médico','PMH':'Historial','No past medical history per patient':'Sin historial médico según el paciente','Conditions':'Condiciones','High blood pressure':'Presión alta','Diabetes':'Diabetes','Heart disease':'Enfermedad del corazón',
+  'Asthma/COPD':'Asma/EPOC','Thyroid disorder':'Problema de tiroides','Kidney disease':'Enfermedad de los riñones','Liver disease':'Enfermedad del hígado','Arthritis':'Artritis','Anxiety':'Ansiedad','Depression':'Depresión','Cancer (history)':'Cáncer (historial)',
+  'Bleeding disorder':'Trastorno de sangrado','Takes blood thinners':'Toma anticoagulantes','Seizures':'Convulsiones','Currently pregnant':'Embarazada actualmente','Other conditions':'Otras condiciones','Prior surgeries':'Cirugías anteriores',
+  '"Do you have any ongoing health conditions? Any surgeries?"':'"¿Tiene alguna condición de salud? ¿Le han hecho alguna cirugía?"',
+  // 9 prior / since
+  'Previous &amp; Subsequent Injuries':'Lesiones anteriores y posteriores','Prior / Since':'Antes / Después','the date of injury':'la fecha de la lesión',
+  'A. Before {doi}':'A. Antes {doi}','B. Since {doi}':'B. Desde {doi}','No injuries or accidents before {doi}':'Ninguna lesión ni accidente antes {doi}','No new injuries or accidents since {doi}':'Ninguna lesión ni accidente nuevo desde {doi}',
+  'Injuries / accidents before {doi} (what, when, body area, treatment)':'Lesiones / accidentes antes {doi} (qué, cuándo, parte del cuerpo, tratamiento)',
+  'Injuries / accidents since {doi} (what, when, body area, treatment)':'Lesiones / accidentes desde {doi} (qué, cuándo, parte del cuerpo, tratamiento)',
+  'e.g. 2014 left arm injury, treated with PT':'ej. lesión del brazo izquierdo en 2014, tratada con terapia física','e.g. fell on ice 12/2026, bruised right hip':'ej. se cayó en el hielo en 12/2026, moretón en la cadera derecha',
+  'NPI_PRIOR_SCRIPT':'"Antes {doi}, ¿alguna vez se había lastimado esta u otra parte del cuerpo, por ejemplo en el trabajo, en un accidente de auto o haciendo deporte?" &nbsp;Luego: "Desde {doi}, ¿ha tenido alguna otra lesión o accidente?"',
+  // 10 employment
+  'Employment Information':'Información de empleo','Employment':'Empleo','Employer at time of injury':'Empleador al momento de la lesión','Job Title':'Puesto de trabajo','Employment Status':'Tipo de empleo','Full-time':'Tiempo completo','Part-time':'Medio tiempo',
+  'Contractor':'Contratista','Temp / agency':'Temporal / agencia','How long employed there':'Cuánto tiempo lleva trabajando ahí','Hours per day':'Horas por día','Days per week':'Días por semana','Shift start':'Inicio del turno','Shift end':'Fin del turno',
+  'Job duties (physical demands)':'Tareas del trabajo (esfuerzo físico)','Heaviest weight lifted':'Peso máximo que levanta','e.g. 0–50 lbs':'ej. 0–50 libras','Restrictions before this injury?':'¿Tenía restricciones antes de esta lesión?','Prior restrictions':'Restricciones anteriores',
+  'Date injury reported to employer':'Fecha en que reportó la lesión al empleador','Reported to (supervisor/HR)':'A quién lo reportó (supervisor/RR. HH.)','Last date worked':'Último día que trabajó','Currently working?':'¿Está trabajando actualmente?',
+  'Not working':'No está trabajando','Same employer — light/modified duty':'Mismo empleador — trabajo ligero/modificado','Same employer — full duty':'Mismo empleador — trabajo completo','Working for a different employer':'Trabaja para otro empleador',
+  'Current work details / restrictions':'Detalles del trabajo actual / restricciones','Who, since when, hours, restrictions':'Dónde, desde cuándo, horario, restricciones',
+  '"Tell me about the job where you were hurt — your title, hours, and what the job physically involves. When did you report it to your employer? Are you working now?"':'"Hábleme del trabajo donde se lastimó: su puesto, su horario y qué esfuerzo físico requiere. ¿Cuándo le reportó la lesión a su empleador? ¿Está trabajando ahora?"',
+  // 11 ADL
+  'Impact on Daily Activities':'Impacto en las actividades diarias','ADLs':'Actividades','Walking':'Caminar','Standing':'Estar de pie','Sitting':'Estar sentado(a)','Sleeping':'Dormir','Driving':'Manejar','Lifting':'Levantar cosas','Bending':'Agacharse',
+  'Reaching overhead':'Estirar los brazos hacia arriba','Climbing stairs':'Subir escaleras','Cleaning':'Limpiar','Cooking':'Cocinar','Laundry':'Lavar la ropa','Grocery shopping':'Hacer las compras','Dressing':'Vestirse','Bathing/showering':'Bañarse',
+  'Caring for children':'Cuidar a los niños','Yard work':'Trabajo en el jardín','Exercise':'Hacer ejercicio','Work duties':'Tareas del trabajo','Other / details':'Otro / detalles','e.g. can\'t stand longer than 15 minutes':'ej. no puede estar de pie más de 15 minutos',
+  '"What everyday activities are harder for you now because of this injury?"':'"¿Qué actividades de todos los días se le hacen más difíciles ahora por esta lesión?"',
+  // 12 appt / 13 notes
+  'Appointment':'Cita','Appt':'Cita','Office':'Oficina','📍 Find nearest office':'📍 Buscar la oficina más cercana','Appointment Date':'Fecha de la cita','Appointment Time':'Hora de la cita',
+  'Leave blank if the patient can\'t schedule yet — the referral saves as Pending Scheduling.':'Déjelo en blanco si el paciente todavía no puede agendar; el referido se guarda como Pending Scheduling.',
+  'Scheduling notes (provider, transportation, interpreter, etc.)':'Notas de la cita (proveedor, transporte, intérprete, etc.)',
+  '"Let\'s get you scheduled. Which office is most convenient for you? What day and time work best?"':'"Vamos a agendarle su cita. ¿Qué oficina le queda mejor? ¿Qué día y a qué hora le conviene?"',
+  'NPI_APPT_NOTE':'<strong>Guardar</strong> {verb} el referido de esta fecha de lesión con las secciones 1–2 y esta cita; no hace falta llenar otro formulario de referido. <strong>Completar</strong> además descarga el PDF del HPI. Después registre al paciente en RXNT y agende la cita ahí.',
+  'Internal Notes':'Notas internas','Notes':'Notas','Scheduler notes (not printed on HPI)':'Notas del agendador (no se imprimen en el HPI)',
+  // missing list
+  'First name':'Nombre','Last name':'Apellido','Date of birth':'Fecha de nacimiento','Street address':'Dirección','State':'Estado','Referral source':'Fuente de referido','Referred / registered date':'Fecha de referido / registro','Weight':'Peso',
+  'Dominant hand':'Mano dominante','Case type':'Tipo de caso','State where injury happened':'Estado donde ocurrió la lesión','State where accident happened':'Estado donde ocurrió el accidente','Date of injury':'Fecha de la lesión',
+  'Patient position in vehicle':'Posición del paciente en el vehículo','Mechanism of injury (activity / what happened)':'Mecanismo de la lesión (actividad / qué pasó)','Pain frequency':'Frecuencia del dolor',
+  'Treatment history (or none)':'Historial de tratamiento (o ninguno)','Medications (or none)':'Medicamentos (o ninguno)','Allergies (or none)':'Alergias (o ninguna)','Past medical history (or none)':'Historial médico (o ninguno)',
+  'Injuries before DOI (or none)':'Lesiones antes de la fecha de la lesión (o ninguna)','Injuries since DOI (or none)':'Lesiones desde la fecha de la lesión (o ninguna)','Employer':'Empleador','Job title':'Puesto','Employment status':'Tipo de empleo',
+  'Length of employment':'Tiempo en el empleo','Job duties':'Tareas del trabajo','Date reported to employer':'Fecha del reporte al empleador','Current work status':'Situación laboral actual','Impact on daily activities':'Impacto en las actividades diarias',
+  'Appointment date (optional — saves as Pending Scheduling)':'Fecha de la cita (opcional — se guarda como Pending Scheduling)','Spanish answer not translated yet':'Respuesta en español sin traducir todavía',
+  // registration tab
+  'DOB':'Fecha de nac.','Language':'Idioma','Address':'Dirección','Apt/Suite':'Apto./Suite','Date':'Fecha','Time':'Hora','Referred / registered':'Referido / registrado','Case':'Caso','Accident state':'Estado del accidente','Injury state':'Estado de la lesión',
+  'Auto carrier':'Aseguradora de auto','WC carrier':'Aseguradora de WC','Claim #':'N.º de reclamo','Policy #':'N.º de póliza','Adjuster':'Ajustador','Adjuster contact':'Contacto del ajustador','Law firm':'Bufete','Firm contact':'Contacto del bufete','Alerts':'Alertas',
+  'Reported to employer':'Reportado al empleador','Health Insurance':'Seguro médico','Has insurance':'Tiene seguro','Carrier':'Aseguradora','HIPAA Authorization (for signature form)':'Autorización HIPAA (para el formulario de firma)','Scope':'Alcance','Authorized individual':'Persona autorizada',
+  // duplicate-patient notices
+  'Use this referral':'Usar este referido'
+};
+function npiLang(){return (npiCur&&npiCur.data&&npiCur.data.meta&&npiCur.data.meta.lang)==='es'?'es':'en';}
+// T(s): Spanish label when the intake is in Spanish; {x} placeholders filled from vars
+function npiT(s,vars){var out=s;if(npiLang()==='es'&&NPI_ES.hasOwnProperty(s))out=NPI_ES[s];else if(/^act:/.test(s))out=s.slice(4);
+  if(vars)Object.keys(vars).forEach(function(k){out=out.split('{'+k+'}').join(vars[k]);});return out;}
+// date-of-injury wording inside labels (Spanish needs "del 08/31/2026" / "de la fecha de la lesión")
+function npiDoiWords(doi){if(npiLang()==='es')return doi?'del '+npiFmtD(doi):'de la fecha de la lesión';return doi?npiFmtD(doi):'the date of injury';}
+
+// free-text answers that go on the HPI (translated when typed in Spanish). Names, addresses, employers, phone numbers are not translated.
+var NPI_TR_PATHS=['injury.desc','injury.activityOther','injury.object','injury.struckBy','mva.typeOther','mva.headWhat','areas.other','pain.radiate','pain.swellNote','pain.worse','pain.better','pain.notes',
+  'meds.allergies','pmh.other','pmh.surg','prior.text','since.text','emp.title','emp.duration','emp.duties','emp.lift','emp.priorRText','emp.curText','adl.other'];
+var NPI_TR_ROWS={tx:['when','where','what'],meds:['name','dose','for']};
+function npiTrPaths(d){var p=NPI_TR_PATHS.slice();Object.keys(NPI_TR_ROWS).forEach(function(k){((d[k]||{}).list||[]).forEach(function(r,i){NPI_TR_ROWS[k].forEach(function(f){p.push(k+'.'+i+'.'+f);});});});return p;}
+function npiTrGet(d,path){var p=path.split('.');if(NPI_TR_ROWS[p[0]]&&/^\d+$/.test(p[1])){var r=((d[p[0]]||{}).list||[])[+p[1]];return r?r[p[2]]:'';}return npiGet(d,path);}
+function npiTrSet(d,path,v){var p=path.split('.');if(NPI_TR_ROWS[p[0]]&&/^\d+$/.test(p[1])){var r=((d[p[0]]||{}).list||[])[+p[1]];if(r)r[p[2]]=v;return;}npiSet(d,path,v);}
+function npiIsTrPath(path){return NPI_TR_PATHS.indexOf(path)!==-1||/^(tx\.\d+\.(when|where|what)|meds\.\d+\.(name|dose|for))$/.test(path);}
+// English view of the answers for the HPI: swap in the translation wherever it matches the current Spanish text
+function npiEnView(d){
+  var tr=d.tr||{};if(!Object.keys(tr).length)return d;
+  var v=JSON.parse(JSON.stringify(d));
+  npiTrPaths(d).forEach(function(p){var cur=npiTrGet(d,p),t=tr[p];if(cur&&t&&t.src===cur&&t.en)npiTrSet(v,p,t.en);});
+  return v;
+}
+// answers typed in Spanish that have no current translation
+function npiUntranslated(d){
+  if(!d.meta||d.meta.lang!=='es')return [];var tr=d.tr||{};
+  return npiTrPaths(d).filter(function(p){var cur=npiTrGet(d,p);return cur&&String(cur).trim()&&!(tr[p]&&tr[p].src===cur);});
+}
+
+// ── Chrome built-in translator (on-device) ──
+var _npiTr=null,_npiTrState='',_npiTrPct=0,_npiTrBusy=0;
+function npiTrSupported(){return typeof self!=='undefined'&&('Translator' in self);}
+async function npiGetTranslator(fromClick){
+  if(_npiTr)return _npiTr;
+  if(!npiTrSupported()){_npiTrState='unsupported';npiTrStatus();return null;}
+  var o={sourceLanguage:'es',targetLanguage:'en'};
+  if(!fromClick){
+    var a='';try{a=await Translator.availability(o);}catch(e){a='unavailable';}
+    if(a==='unavailable'){_npiTrState='unsupported';npiTrStatus();return null;}
+    if(a!=='available'){_npiTrState='needs-download';npiTrStatus();return null;}
+  }
+  try{
+    _npiTrState='downloading';npiTrStatus();
+    _npiTr=await Translator.create(Object.assign({},o,{monitor:function(m){m.addEventListener('downloadprogress',function(e){_npiTrPct=Math.round((e.loaded||0)*100);npiTrStatus();});}}));
+    _npiTrState='ready';
+  }catch(e){console.warn('Translator unavailable:',e);_npiTrState=fromClick?'error':'needs-download';_npiTr=null;}
+  npiTrStatus();
+  if(_npiTr)npiTranslateAll();
+  return _npiTr;
+}
+function npiTrStatus(){
+  var el=document.getElementById('npiTrBar');if(!el)return;
+  if(npiLang()!=='es'){el.innerHTML='';el.style.display='none';return;}
+  el.style.display='block';var h;
+  if(_npiTrState==='ready')h='<span style="color:var(--teal);font-weight:700">✓ Traducción automática activa.</span> Las respuestas en español se traducen al inglés para el HPI'+(_npiTrBusy?' — traduciendo…':'.');
+  else if(_npiTrState==='downloading')h='⏳ Preparando el traductor en esta computadora'+(_npiTrPct?' — '+_npiTrPct+'%':'')+'… (solo la primera vez)';
+  else if(_npiTrState==='needs-download'||_npiTrState==='error')h='<button class="btn-primary" style="font-size:11px;padding:6px 12px;margin-right:8px" onclick="npiGetTranslator(true)">Activar traducción automática</button>'+(_npiTrState==='error'?'No se pudo preparar el traductor. Intente de nuevo.':'Haga clic una vez para preparar el traductor en esta computadora.');
+  else if(_npiTrState==='unsupported')h='<span style="color:var(--red);font-weight:700">⚠ La traducción automática no está disponible en este navegador.</span> Use Google Chrome actualizado (versión 138 o más reciente) en una computadora. Mientras tanto, las respuestas en español aparecen como pendientes en la pestaña "Falta".';
+  else h='⏳ Revisando el traductor…';
+  el.innerHTML=h;
+}
+var _npiTrTimers={};
+function npiTranslateSoon(path){clearTimeout(_npiTrTimers[path]);_npiTrTimers[path]=setTimeout(function(){npiTranslatePath(path);},700);}
+async function npiTranslatePath(path,noRefresh){
+  if(!npiCur||npiLang()!=='es')return;
+  var d=npiCur.data,cur=npiTrGet(d,path);d.tr=d.tr||{};
+  if(!cur||!String(cur).trim()){if(d.tr[path]){delete d.tr[path];if(!noRefresh)npiChanged();}return;}
+  if(d.tr[path]&&d.tr[path].src===cur)return;
+  var t=_npiTr||await npiGetTranslator(false);if(!t)return;
+  var mine=npiCur;_npiTrBusy++;npiTrStatus();
+  try{var en=await t.translate(String(cur));if(mine===npiCur){d.tr[path]={src:cur,en:en};}}
+  catch(e){console.warn('translate failed',path,e);}
+  finally{_npiTrBusy--;npiTrStatus();}
+  if(!noRefresh&&mine===npiCur)npiChanged();
+}
+async function npiTranslateAll(){
+  if(!npiCur||npiLang()!=='es')return;
+  var list=npiUntranslated(npiCur.data);if(!list.length)return;
+  if(!_npiTr&&!(await npiGetTranslator(false)))return;
+  for(var i=0;i<list.length;i++)await npiTranslatePath(list[i],true);
+  npiChanged();
+}
+function npiSetLang(l){
+  if(!npiCur||npiLang()===l)return;
+  var d=npiCur.data;d.meta=d.meta||{};d.meta.lang=l;
+  if(l==='es'){
+    if(!d.demo.language||d.demo.language==='English')d.demo.language='Spanish';
+    if(npiTrSupported()&&!_npiTr)npiGetTranslator(true);   // inside the click: allowed to download the language pack
+  }
+  npiSaveNow();
+  var ed=document.getElementById('sec-crm-intake-edit');var y=window.scrollY;ed.dataset.npiId=npiCur.id;renderNpIntakeEditor(ed);window.scrollTo(0,y);
+  if(l==='es'){if(!npiTrSupported()){_npiTrState='unsupported';}npiTrStatus();npiTranslateAll();}
+}
+
+// ── delete an intake (list page) ──
+function npiDelete(id){
+  if(_isExecRO()){showReadOnly();return;}
+  var x=npIntakes.find(function(i){return i.id===id});if(!x)return;
+  var nm=x.patient_name||'(no name yet)';
+  var ans=prompt('Delete the New Patient Intake for '+nm+(x.doi?' (DOI '+fmtDate(x.doi)+')':'')+'?\n\n'+
+    'This permanently removes the intake answers, its HPI and its intake log from the CRM. The referral itself is NOT deleted. This cannot be undone.\n\n'+
+    'Type DELETE to confirm:','');
+  if(ans===null)return;
+  if(String(ans).trim().toUpperCase()!=='DELETE'){alert('Not deleted — you need to type DELETE to confirm.');return;}
+  npIntakes=npIntakes.filter(function(i){return i.id!==id});
+  if(npiCur&&npiCur.id===id){clearTimeout(npiSaveTimer);npiSaveTimer=null;npiCur=null;}
+  if(_useNewTables)_dbDelete('np_intakes',id);
+  var el=document.getElementById('sec-crm-intake');if(el)npiDrawList(el);
+}
+Object.assign(NPI_ES,{
+  'First and last name are required.':'El nombre y el apellido son obligatorios.','Case type is required.':'El tipo de caso es obligatorio.','Date of injury is required.':'La fecha de la lesión es obligatoria.',
+  'Referral source is required.':'La fuente de referido es obligatoria.','Referred / registered date is required.':'La fecha de referido / registro es obligatoria.','Office is required (section: Appointment).':'La oficina es obligatoria (sección: Cita).',
+  '{n} item(s) are still blank:':'Faltan {n} dato(s):','Complete and save anyway?':'¿Completar y guardar de todos modos?',
+  'NPI_DUP_NODOI':'ℹ️ Este paciente tiene {n} referido(s) en el CRM. Ingrese la <strong>Fecha de la lesión</strong> (sección 2) para revisar si esta lesión ya está registrada.',
+  'NPI_DUP_SAME':'⚠️ Ya hay un referido para esta lesión (fecha {doi}) en el CRM. Úselo para no duplicar nada:',
+  'NPI_DUP_OTHER':'ℹ️ Este paciente tiene otro(s) referido(s) con una fecha de lesión diferente. Esta admisión va a crear un <strong>referido nuevo para la fecha {doi}</strong>.'
+});
+
 // ── list page ──
 function renderNpIntakeList(el){
   el.innerHTML='<div class="page-title">New Patient Intake</div><div class="page-subtitle">Loading…</div>';
@@ -8889,11 +9117,11 @@ function npiDrawList(el){
   h+='</div></div>';
   var list=npiFilter==='open'?open:npiFilter==='complete'?done:npIntakes.slice();
   var s=npiSearch.toLowerCase();if(s)list=list.filter(function(x){return (x.patient_name||'').toLowerCase().indexOf(s)!==-1});
-  h+='<div class="table-scroll"><table class="tbl" style="min-width:760px"><thead><tr><th>Patient</th><th>DOB</th><th>DOI</th><th>Location</th><th>Status</th><th>Started By</th><th>Last Updated</th><th></th></tr></thead><tbody>';
-  if(!list.length)h+='<tr><td colspan="8" style="text-align:center;color:var(--gray-500);padding:24px">No intakes here yet.</td></tr>';
+  h+='<div class="table-scroll"><table class="tbl" style="min-width:760px"><thead><tr><th>Patient</th><th>DOB</th><th>DOI</th><th>Location</th><th>Status</th><th>Started By</th><th>Last Updated</th><th></th><th></th></tr></thead><tbody>';
+  if(!list.length)h+='<tr><td colspan="9" style="text-align:center;color:var(--gray-500);padding:24px">No intakes here yet.</td></tr>';
   list.forEach(function(x){
     var st=x.status==='complete'?'<span class="status-badge status-settled">Complete</span>':'<span class="status-badge status-pending">Draft</span>';
-    h+='<tr style="cursor:pointer" onclick="npiOpen(\''+x.id+'\')"><td><strong>'+esc(x.patient_name||'(no name yet)')+'</strong></td><td>'+fmtDate(x.dob)+'</td><td>'+fmtDate(x.doi)+'</td><td>'+esc(x.location||'—')+'</td><td>'+st+'</td><td>'+esc(x.created_by||'—')+'</td><td>'+(x.updated_at?new Date(x.updated_at).toLocaleString():'—')+'</td><td style="color:var(--teal);font-weight:600">Open →</td></tr>';
+    h+='<tr style="cursor:pointer" onclick="npiOpen(\''+x.id+'\')"><td><strong>'+esc(x.patient_name||'(no name yet)')+'</strong></td><td>'+fmtDate(x.dob)+'</td><td>'+fmtDate(x.doi)+'</td><td>'+esc(x.location||'—')+'</td><td>'+st+'</td><td>'+esc(x.created_by||'—')+'</td><td>'+(x.updated_at?new Date(x.updated_at).toLocaleString():'—')+'</td><td style="color:var(--teal);font-weight:600">Open →</td><td>'+(_isExecRO()?'':'<button class="npi-del" title="Delete this intake" onclick="event.stopPropagation();npiDelete(\''+x.id+'\')">🗑 Delete</button>')+'</td></tr>';
   });
   h+='</tbody></table></div></div>';
   el.innerHTML=h;
@@ -8989,12 +9217,13 @@ function npiClose(){npiFlush();npiCur=null;crmNav('crm-intake');}
 function renderNpIntakeEditor(el){
   if(!npiCur){crmNav('crm-intake');return;}
   var d=npiCur.data,r=npiCur.ref_id?refs.find(function(x){return x.id===npiCur.ref_id}):null;
-  var h='<div class="back-link" onclick="'+(r?'npiFlush();showCrmDetail(\''+r.id+'\')':'npiClose()')+'">&larr; '+(r?'Back to referral':'Back to intakes')+'</div>';
-  h+='<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px"><div class="page-title" style="margin-bottom:0" id="npiTitle">'+esc(npiCur.patient_name||'New Patient Intake')+'</div>'+
-     '<span class="status-badge '+(npiCur.status==='complete'?'status-settled':'status-pending')+'" id="npiStatusBadge">'+(npiCur.status==='complete'?'Complete':'Draft')+'</span>'+
-     ''+
+  var h='<div class="back-link" onclick="'+(r?'npiFlush();showCrmDetail(\''+r.id+'\')':'npiClose()')+'">&larr; '+npiT(r?'Back to referral':'Back to intakes')+'</div>';
+  h+='<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px"><div class="page-title" style="margin-bottom:0" id="npiTitle">'+esc(npiCur.patient_name||npiT('New Patient Intake'))+'</div>'+
+     '<span class="status-badge '+(npiCur.status==='complete'?'status-settled':'status-pending')+'" id="npiStatusBadge">'+npiT(npiCur.status==='complete'?'Complete':'Draft')+'</span>'+
+     '<div class="npi-lang" title="Form language / Idioma del formulario"><button class="'+(npiLang()==='en'?'on':'')+'" onclick="npiSetLang(\'en\')">English</button><button class="'+(npiLang()==='es'?'on':'')+'" onclick="npiSetLang(\'es\')">Español</button></div>'+
      '<span id="npiSaved" style="margin-left:auto;font-size:11px;color:var(--gray-500)"></span></div>';
-  h+='<div class="page-subtitle">Read the 🗣 prompts to the patient. Record the patient\'s own words — the HPI on the right builds as you type. Contact, claim, attorney, alert and appointment fields are the referral\'s fields, so saving here updates that referral.</div>';
+  h+='<div class="page-subtitle">'+(npiLang()==='es'?NPI_ES.NPI_SUBTITLE:'Read the 🗣 prompts to the patient. Record the patient\'s own words — the HPI on the right builds as you type. Contact, claim, attorney, alert and appointment fields are the referral\'s fields, so saving here updates that referral.')+'</div>';
+  h+='<div id="npiTrBar" class="npi-trbar" style="display:none"></div>';
   h+='<div class="npi-wrap"><div class="npi-form" id="npiForm">';
   _npiSecNo=0;_npiJump=[];var ct=d.claim.caseType||'WC',isMva=(ct==='MVA'||ct==='NJ MVA');
 
@@ -9003,10 +9232,10 @@ function renderNpIntakeEditor(el){
     npiTxt('Date of Birth','demo.dob',{type:'date',req:1})+npiSel('Sex','demo.sex',['Female','Male'],{req:1})+npiTxt('Phone','demo.phone',{req:1})+npiTxt('Email','demo.email')+
     npiSel('Preferred Language','demo.language',['English','Spanish','Other'])+
     npiTxt('Street Address','demo.addr1',{req:1})+npiTxt('Apt / Suite','demo.addr2')+npiTxt('City','demo.city',{req:1})+
-    '<div class="form-group"><label>State / ZIP <span style="color:var(--red)">*</span></label><div style="display:flex;gap:6px"><input data-npk="demo.state" value="'+esc(npiV('demo.state'))+'" placeholder="PA" maxlength="2" style="width:60px;text-transform:uppercase"><input data-npk="demo.zip" value="'+esc(npiV('demo.zip'))+'" placeholder="ZIP" style="flex:1"></div></div>'+
-    '<div class="form-group"><label>Height <span style="color:var(--red)">*</span></label><div style="display:flex;gap:6px;align-items:center"><input data-npk="demo.htFt" type="number" min="3" max="7" value="'+esc(npiV('demo.htFt'))+'" style="width:64px"> ft <input data-npk="demo.htIn" type="number" min="0" max="11" value="'+esc(npiV('demo.htIn'))+'" style="width:64px"> in</div></div>'+
+    '<div class="form-group"><label>'+npiT('State / ZIP')+' <span style="color:var(--red)">*</span></label><div style="display:flex;gap:6px"><input data-npk="demo.state" value="'+esc(npiV('demo.state'))+'" placeholder="PA" maxlength="2" style="width:60px;text-transform:uppercase"><input data-npk="demo.zip" value="'+esc(npiV('demo.zip'))+'" placeholder="'+npiT('ZIP')+'" style="flex:1"></div></div>'+
+    '<div class="form-group"><label>'+npiT('Height')+' <span style="color:var(--red)">*</span></label><div style="display:flex;gap:6px;align-items:center"><input data-npk="demo.htFt" type="number" min="3" max="7" value="'+esc(npiV('demo.htFt'))+'" style="width:64px"> '+npiT('ft')+' <input data-npk="demo.htIn" type="number" min="0" max="11" value="'+esc(npiV('demo.htIn'))+'" style="width:64px"> '+npiT('in')+'</div></div>'+
     npiTxt('Weight (lbs)','demo.weight',{type:'number',req:1})+npiSel('Dominant Hand','demo.hand',['Right','Left','Ambidextrous'],{req:1})+
-    '</div><div id="npiDupWarn"></div><div class="npi-note">🔒 SSN is not collected here. Enter it directly in RXNT during registration.</div>';
+    '</div><div id="npiDupWarn"></div><div class="npi-note">'+npiT('🔒 SSN is not collected here. Enter it directly in RXNT during registration.')+'</div>';
   h+=npiSec(1,'Patient Information','"I\'m going to collect your new patient information over the phone so you only need to sign a few forms. Can you confirm your full name and date of birth?"',b,'Patient');
 
   // 2 Referral, claim & insurance (fields depend on case type)
@@ -9014,22 +9243,22 @@ function renderNpIntakeEditor(el){
     npiTxt('Referred / Registered Date','ref.regDate',{type:'date',req:1});
   if(ct==='WC'||isMva){
     b+=npiSel(isMva?'State where the accident happened':'State where the injury happened','claim.injState',['PA','NJ','DE','NY','MD','TX','Other'],{req:1})+'<div class="form-group full" id="npiJurisWarn"></div>';
-    b+='<div class="npi-subh full">'+(isMva?'Auto Claim':'Workers\' Comp Claim')+'</div>';
+    b+='<div class="npi-subh full">'+npiT(isMva?'Auto Claim':'Workers\' Comp Claim')+'</div>';
     if(ct==='WC')b+=npiSel('WC claim filed?','claim.filed',[['yes','Yes'],['no','No / not yet'],['unknown','Patient unsure']]);
     b+=npiTxt(isMva?'Auto Insurance Carrier':'WC Insurance Carrier','claim.carrier',{ph:isMva?'':'N/A if not filed'})+npiTxt('Claim Number','claim.claimNo');
     if(isMva)b+=npiTxt('Policy Number','claim.policyNo');
     b+=npiTxt('Adjuster Name','claim.adjName')+npiTxt('Adjuster Phone / Email','claim.adjPhone');
   }
   {
-    b+='<div class="npi-subh full">Attorney</div>'+npiTxt('Attorney','claim.attorney',{list:'attorneyList',dup:'attorney',ph:'Select or type attorney'})+npiTxt('Law Firm','claim.lawFirm',{list:'lawFirmList',dup:'firm',ph:'Select or type law firm',after:'<div id="npiFirmWarn"></div>'})+npiTxt('Firm Contact (phone/email)','claim.lawContact');
+    b+='<div class="npi-subh full">'+npiT('Attorney')+'</div>'+npiTxt('Attorney','claim.attorney',{list:'attorneyList',dup:'attorney',ph:'Select or type attorney'})+npiTxt('Law Firm','claim.lawFirm',{list:'lawFirmList',dup:'firm',ph:'Select or type law firm',after:'<div id="npiFirmWarn"></div>'})+npiTxt('Firm Contact (phone/email)','claim.lawContact');
   }
   if(ct!=='PI'){
-    b+='<div class="npi-subh full">Personal Health Insurance</div>'+npiSel('Has personal health insurance?','claim.hasIns',[['yes','Yes'],['no','No']])+
+    b+='<div class="npi-subh full">'+npiT('Personal Health Insurance')+'</div>'+npiSel('Has personal health insurance?','claim.hasIns',[['yes','Yes'],['no','No']])+
       npiTxt('Health Insurance Carrier','claim.insName')+npiTxt('Member ID','claim.insId');
   }
-  b+='</div><div class="npi-lbl" style="margin-top:14px">Alerts / missing info (select all that apply)</div>'+npiChecks('ref.alerts',NPI_ALERTS)+
+  b+='</div><div class="npi-lbl" style="margin-top:14px">'+npiT('Alerts / missing info (select all that apply)')+'</div>'+npiChecks('ref.alerts',NPI_ALERTS)+
     '<div class="form-grid">'+npiTxt('Other alert','ref.alertOther',{ph:'Any other alert needed…'})+'</div>';
-  if(ct!=='PI')b+='<div class="npi-note">📷 Insurance card photos (front/back) are still collected in the signature packet.</div>';
+  if(ct!=='PI')b+='<div class="npi-note">'+npiT('📷 Insurance card photos (front/back) are still collected in the signature packet.')+'</div>';
   var s2=ct==='PI'?'"How did you hear about us? Do you have an attorney for this injury — who is it, and what firm?"':
          isMva?'"How did you hear about us? Do you have your auto insurance company, claim number, and policy number? Do you know your adjuster? Do you have an attorney?"':
          '"How did you hear about us? Do you have your workers\' comp claim number or the insurance company\'s name? Do you know your adjuster? Do you have an attorney?"';
@@ -9049,20 +9278,20 @@ function renderNpIntakeEditor(el){
       npiTxt('Head struck on (if yes)','mva.headWhat',{ph:'e.g. steering wheel, window'})+npiSel('Lost consciousness?','mva.loc',[['yes','Yes'],['no','No']])+
       npiSel('Taken by ambulance?','mva.ems',[['yes','Yes'],['no','No']])+npiSel('Police report filed?','mva.police',[['yes','Yes'],['no','No']])+'</div>';
   } else {
-    b+='<div class="form-grid">'+npiSel('What was the patient doing?','injury.activity',NPI_ACTIVITY.map(function(x){return [x[0],x[1]]}),{req:1})+
+    b+='<div class="form-grid">'+npiSel('What was the patient doing?','injury.activity',NPI_ACTIVITY.map(function(x){return [x[0],x[1]]}),{req:1,tp:'act:'})+
       npiTxt('If other, what were they doing?','injury.activityOther',{ph:'e.g. stocking shelves'})+
       npiTxt('Object / equipment involved','injury.object',{ph:'e.g. lift machine, 50 lb box, pallet jack'})+
       npiSel('When did the pain start?','injury.onset',NPI_ONSET.map(function(x){return [x[0],x[1]]}))+'</div>'+
-      '<div class="npi-lbl">What happened? (select all that apply) <span style="color:var(--red)">*</span></div>'+npiChecks('injury.events',NPI_EVENT.map(function(x){return x[1]}))+
+      '<div class="npi-lbl">'+npiT('What happened? (select all that apply)')+' <span style="color:var(--red)">*</span></div>'+npiChecks('injury.events',NPI_EVENT.map(function(x){return x[1]}))+
       '<div class="form-grid">'+npiTxt('Struck by / caught between (if selected)','injury.struckBy',{ph:'e.g. falling box, two pallets'})+'</div>';
   }
   b+='<div class="form-grid">'+npiTxt('Additional details (patient\'s words — optional)','injury.desc',{area:1,full:1,rows:3,ph:'Anything the choices above don\'t cover. Typos and shorthand are cleaned up on the HPI.'})+'</div>'+
-    '<div class="npi-note">📝 <strong>Mechanism of Injury</strong> on the HPI is written from these answers plus the body areas in the next section. Check the HPI preview on the right.</div>';
+    '<div class="npi-note">'+(npiLang()==='es'?NPI_ES.NPI_MECH_NOTE:'📝 <strong>Mechanism of Injury</strong> on the HPI is written from these answers plus the body areas in the next section. Check the HPI preview on the right.')+'</div>';
   h+=npiSec(4,'Injury / Accident',isMva?'"Walk me through the accident — were you the driver or a passenger, how were you hit, were you wearing a seatbelt, did the airbags go off, did you hit your head?"':'"Walk me through exactly what happened — what were you doing, and what happened to your body? Did the pain start right away?"',b,'Injury');
 
   // 5 Body areas & symptoms
-  b='<div class="npi-lbl">Body areas injured <span style="color:var(--red)">*</span></div>'+npiChecks('areas.list',NPI_AREAS)+'<div class="form-grid">'+npiTxt('Other area','areas.other')+'</div>'+
-    '<div class="npi-lbl">How does the pain feel?</div>'+npiChecks('pain.qualities',NPI_QUALITIES)+
+  b='<div class="npi-lbl">'+npiT('Body areas injured')+' <span style="color:var(--red)">*</span></div>'+npiChecks('areas.list',NPI_AREAS)+'<div class="form-grid">'+npiTxt('Other area','areas.other')+'</div>'+
+    '<div class="npi-lbl">'+npiT('How does the pain feel?')+'</div>'+npiChecks('pain.qualities',NPI_QUALITIES)+
     '<div class="form-grid">'+npiSel('Frequency','pain.freq',['constant','intermittent','occasional'],{req:1})+
     npiTxt('Does the pain travel anywhere?','pain.radiate',{ph:'e.g. down the left leg to the foot'})+
     npiSel('Swelling / inflammation?','pain.swell',[['yes','Yes'],['no','No']])+npiTxt('Swelling details','pain.swellNote',{ph:'e.g. less swollen than before'})+
@@ -9071,24 +9300,24 @@ function renderNpIntakeEditor(el){
   h+=npiSec(5,'Affected Areas &amp; Current Symptoms','"Which parts of your body were hurt? How would you describe the pain — sharp, dull, burning? Is it there all the time or does it come and go?"',b,'Symptoms');
 
   // 6 Treatment history
-  b=npiBool('No treatment for this injury yet','tx.none')+'<div id="npiTxRows"></div><button class="btn-cancel" style="font-size:11px;margin-top:6px" onclick="npiAddRow(\'tx\')">+ Add another visit</button>';
+  b=npiBool('No treatment for this injury yet','tx.none')+'<div id="npiTxRows"></div><button class="btn-cancel" style="font-size:11px;margin-top:6px" onclick="npiAddRow(\'tx\')">'+npiT('+ Add another visit')+'</button>';
   h+=npiSec(6,'Treatment for This Injury','"Where have you been seen for this injury so far — ER, urgent care, company doctor? Did they do X-rays, a CT, an MRI, therapy?"',b,'Treatment');
 
   // 7 Medications & allergies
-  b=npiBool('Patient takes no medications','meds.none')+'<div id="npiMedRows"></div><button class="btn-cancel" style="font-size:11px;margin-top:6px" onclick="npiAddRow(\'meds\')">+ Add medication</button>'+
+  b=npiBool('Patient takes no medications','meds.none')+'<div id="npiMedRows"></div><button class="btn-cancel" style="font-size:11px;margin-top:6px" onclick="npiAddRow(\'meds\')">'+npiT('+ Add medication')+'</button>'+
     '<div class="form-grid" style="margin-top:12px">'+'<div class="form-group full">'+npiBool('No known allergies','meds.nka')+'</div>'+npiTxt('Allergies (medications, latex, iodine/contrast)','meds.allergies',{full:1})+'</div>';
   h+=npiSec(7,'Medications (Past Year) &amp; Allergies','"What medications have you taken in the past year, including for this injury? Do you remember the dose? Any allergies to medications, latex, or iodine?"',b,'Meds');
 
   // 8 Medical history
-  b=npiBool('No past medical history per patient','pmh.none')+'<div class="npi-lbl">Conditions</div>'+npiChecks('pmh.conditions',NPI_PMH)+
+  b=npiBool('No past medical history per patient','pmh.none')+'<div class="npi-lbl">'+npiT('Conditions')+'</div>'+npiChecks('pmh.conditions',NPI_PMH)+
     '<div class="form-grid">'+npiTxt('Other conditions','pmh.other',{full:1})+npiTxt('Prior surgeries','pmh.surg',{full:1})+'</div>';
   h+=npiSec(8,'Past Medical History','"Do you have any ongoing health conditions? Any surgeries?"',b,'PMH');
 
   // 9 Prior & subsequent injuries (relative to the DOI on file)
-  var _doiTxt='<span class="npiDoiTxt">'+(d.injury.doi?npiFmtD(d.injury.doi):'the date of injury')+'</span>';
-  b='<div class="npi-subh">A. Before '+_doiTxt+'</div>'+npiBool('No injuries or accidents before '+_doiTxt,'prior.none')+'<div class="form-grid">'+npiTxt('Injuries / accidents before '+_doiTxt+' (what, when, body area, treatment)','prior.text',{area:1,full:1,rows:3,ph:'e.g. 2014 left arm injury, treated with PT'})+'</div>'+
-    '<div class="npi-subh" style="margin-top:12px">B. Since '+_doiTxt+'</div>'+npiBool('No new injuries or accidents since '+_doiTxt,'since.none')+'<div class="form-grid">'+npiTxt('Injuries / accidents since '+_doiTxt+' (what, when, body area, treatment)','since.text',{area:1,full:1,rows:3,ph:'e.g. fell on ice 12/2026, bruised right hip'})+'</div>';
-  h+=npiSec(9,'Previous &amp; Subsequent Injuries','"Before '+_doiTxt+', had you ever injured this or any other part of your body — work injuries, car accidents, sports?" &nbsp;Then: "Since '+_doiTxt+', have you had any other injuries or accidents?"',b,'Prior / Since');
+  var _doiTxt='<span class="npiDoiTxt">'+npiDoiWords(d.injury.doi)+'</span>',_dv={doi:_doiTxt};
+  b='<div class="npi-subh">'+npiT('A. Before {doi}',_dv)+'</div>'+npiBool(npiT('No injuries or accidents before {doi}',_dv),'prior.none')+'<div class="form-grid">'+npiTxt(npiT('Injuries / accidents before {doi} (what, when, body area, treatment)',_dv),'prior.text',{area:1,full:1,rows:3,ph:'e.g. 2014 left arm injury, treated with PT'})+'</div>'+
+    '<div class="npi-subh" style="margin-top:12px">'+npiT('B. Since {doi}',_dv)+'</div>'+npiBool(npiT('No new injuries or accidents since {doi}',_dv),'since.none')+'<div class="form-grid">'+npiTxt(npiT('Injuries / accidents since {doi} (what, when, body area, treatment)',_dv),'since.text',{area:1,full:1,rows:3,ph:'e.g. fell on ice 12/2026, bruised right hip'})+'</div>';
+  h+=npiSec(9,'Previous &amp; Subsequent Injuries',npiLang()==='es'?npiT('NPI_PRIOR_SCRIPT',_dv):'"Before '+_doiTxt+', had you ever injured this or any other part of your body — work injuries, car accidents, sports?" &nbsp;Then: "Since '+_doiTxt+', have you had any other injuries or accidents?"',b,'Prior / Since');
 
   // 10 Employment (WC only)
   if(ct==='WC'){
@@ -9110,10 +9339,10 @@ function renderNpIntakeEditor(el){
   h+=npiSec(11,'Impact on Daily Activities','"What everyday activities are harder for you now because of this injury?"',b,'ADLs');
 
   // 12 Appointment
-  b='<div class="form-grid">'+npiSel('Office','appt.location',LOCATIONS,{req:1})+'<div class="form-group"><label>&nbsp;</label><button class="btn-cancel" style="font-size:11px" onclick="toggleOfficeFinder()">📍 Find nearest office</button></div>'+
+  b='<div class="form-grid">'+npiSel('Office','appt.location',LOCATIONS,{req:1})+'<div class="form-group"><label>&nbsp;</label><button class="btn-cancel" style="font-size:11px" onclick="toggleOfficeFinder()">'+npiT('📍 Find nearest office')+'</button></div>'+
     npiTxt('Appointment Date','appt.date',{type:'date',hint:'Leave blank if the patient can\'t schedule yet — the referral saves as Pending Scheduling.'})+npiTxt('Appointment Time','appt.time',{type:'time'})+
     npiTxt('Scheduling notes (provider, transportation, interpreter, etc.)','appt.notes',{area:1,full:1,rows:2})+'</div>'+
-    '<div class="npi-note"><strong>Save</strong> '+(npiCur.ref_id?'updates':'creates')+' the referral for this date of injury with sections 1–2 and this appointment — no separate referral form needed. <strong>Complete</strong> also downloads the NP HPI PDF. Then register the patient in RXNT and book the appointment there.</div>';
+    '<div class="npi-note">'+(npiLang()==='es'?npiT('NPI_APPT_NOTE',{verb:npiCur.ref_id?'actualiza':'crea'}):'<strong>Save</strong> '+(npiCur.ref_id?'updates':'creates')+' the referral for this date of injury with sections 1–2 and this appointment — no separate referral form needed. <strong>Complete</strong> also downloads the NP HPI PDF. Then register the patient in RXNT and book the appointment there.')+'</div>';
   h+=npiSec(12,'Appointment','"Let\'s get you scheduled. Which office is most convenient for you? What day and time work best?"',b,'Appt');
 
   // 13 Notes
@@ -9123,17 +9352,17 @@ function renderNpIntakeEditor(el){
   h+='</div>'; // form
   // right panel
   h+='<div class="npi-side"><div class="npi-panel">'+
-     '<div class="npi-tabs"><button class="npi-tab on" data-tab="hpi" onclick="npiTab(\'hpi\')">NP HPI</button><button class="npi-tab" data-tab="reg" onclick="npiTab(\'reg\')">Registration</button><button class="npi-tab" data-tab="miss" onclick="npiTab(\'miss\')">Missing <span id="npiMissCt" class="nav-badge" style="position:static;margin-left:4px">0</span></button></div>'+
+     '<div class="npi-tabs"><button class="npi-tab on" data-tab="hpi" onclick="npiTab(\'hpi\')">NP HPI</button><button class="npi-tab" data-tab="reg" onclick="npiTab(\'reg\')">'+npiT('Registration')+'</button><button class="npi-tab" data-tab="miss" onclick="npiTab(\'miss\')">'+npiT('Missing')+' <span id="npiMissCt" class="nav-badge" style="position:static;margin-left:4px">0</span></button></div>'+
      '<div class="npi-prev" id="npiPrev"></div>'+
-     '<div class="npi-actions"><button class="btn-cancel" style="font-size:11px" onclick="npiCopyHpi()">📋 Copy HPI</button><button class="btn-cancel" style="font-size:11px" onclick="npiDownloadPdf()">⬇ Download PDF</button>'+
-     '<button class="btn-cancel" id="npiSaveCrmBtn" style="font-size:11px;border-color:var(--navy);color:var(--navy)" onclick="npiSaveToCrm()">💾 '+(npiCur.ref_id?'Save to Referral':'Save &amp; Create Referral')+'</button>'+
-     (npiCur.status==='complete'?'':'<button class="btn-primary" id="npiCompleteBtn" style="font-size:11px;padding:7px 14px" onclick="npiComplete()">✓ Complete &amp; Download HPI</button>')+'</div>'+
-     '<div style="font-size:10px;color:var(--gray-500);padding:0 14px 12px">'+(npiCur.status==='complete'?'Intake completed by '+esc(npiCur.completed_by||'')+' · '+(npiCur.completed_at?new Date(npiCur.completed_at).toLocaleString():'')+'. You can keep editing — click Save to Referral to push changes.':'Intake autosaves as you type. The referral updates when you click Save.')+'</div>'+
+     '<div class="npi-actions"><button class="btn-cancel" style="font-size:11px" onclick="npiCopyHpi()">'+npiT('📋 Copy HPI')+'</button><button class="btn-cancel" style="font-size:11px" onclick="npiDownloadPdf()">'+npiT('⬇ Download PDF')+'</button>'+
+     '<button class="btn-cancel" id="npiSaveCrmBtn" style="font-size:11px;border-color:var(--navy);color:var(--navy)" onclick="npiSaveToCrm()">💾 '+npiT(npiCur.ref_id?'Save to Referral':'Save &amp; Create Referral')+'</button>'+
+     (npiCur.status==='complete'?'':'<button class="btn-primary" id="npiCompleteBtn" style="font-size:11px;padding:7px 14px" onclick="npiComplete()">'+npiT('✓ Complete &amp; Download HPI')+'</button>')+'</div>'+
+     '<div style="font-size:10px;color:var(--gray-500);padding:0 14px 12px">'+(npiCur.status==='complete'?npiT('Intake completed by {by} · {at}. You can keep editing — click Save to Referral to push changes.',{by:esc(npiCur.completed_by||''),at:npiCur.completed_at?new Date(npiCur.completed_at).toLocaleString():''}):npiT('Intake autosaves as you type. The referral updates when you click Save.'))+'</div>'+
      '</div><div class="npi-jump">'+_npiJump.map(function(j,i){return '<a onclick="document.getElementById(\'npiSec'+j[0]+'\').scrollIntoView({behavior:\'smooth\',block:\'start\'})">'+(i+1)+'. '+j[1]+'</a>'}).join('')+'</div></div>';
   h+='</div>';
   el.innerHTML=h;
   try{populateLawFirmDropdown();populateRefSourceDropdown();}catch(e){}
-  npiDrawRows('tx');npiDrawRows('meds');npiBind(el);npiRefresh();
+  npiDrawRows('tx');npiDrawRows('meds');npiBind(el);npiRefresh();npiTrStatus();if(npiLang()==='es'){if(!npiTrSupported())_npiTrState='unsupported';npiTranslateAll();}
 }
 
 function npiDrawRows(kind){
@@ -9141,28 +9370,28 @@ function npiDrawRows(kind){
   var list=npiCur.data[kind].list;var h='';
   list.forEach(function(row,i){
     if(kind==='tx'){
-      h+='<div class="npi-row"><div class="form-group"><label>When</label><input data-npr="tx.'+i+'.when" value="'+esc(row.when||'')+'" placeholder="Same day / 9/2/26"></div>'+
-         '<div class="form-group"><label>Where / Provider</label><input data-npr="tx.'+i+'.where" value="'+esc(row.where||'')+'" placeholder="LVHN Hazleton ER"></div>'+
-         '<div class="form-group" style="flex:2"><label>What was done</label><input data-npr="tx.'+i+'.what" value="'+esc(row.what||'')+'" placeholder="X-ray; prescribed meds; CT ordered"></div>'+
+      h+='<div class="npi-row"><div class="form-group"><label>'+npiT('When')+'</label><input spellcheck="true" data-npr="tx.'+i+'.when" value="'+esc(row.when||'')+'" placeholder="'+npiT('Same day / 9/2/26')+'"></div>'+
+         '<div class="form-group"><label>'+npiT('Where / Provider')+'</label><input spellcheck="true" data-npr="tx.'+i+'.where" value="'+esc(row.where||'')+'" placeholder="'+npiT('LVHN Hazleton ER')+'"></div>'+
+         '<div class="form-group" style="flex:2"><label>'+npiT('What was done')+'</label><input spellcheck="true" data-npr="tx.'+i+'.what" value="'+esc(row.what||'')+'" placeholder="'+npiT('X-ray; prescribed meds; CT ordered')+'"></div>'+
          '<button class="npi-x" title="Remove" onclick="npiDelRow(\'tx\','+i+')">×</button></div>';
     } else {
-      h+='<div class="npi-row"><div class="form-group" style="flex:2"><label>Medication</label><input data-npr="meds.'+i+'.name" value="'+esc(row.name||'')+'" placeholder="Name (or describe if unsure)"></div>'+
-         '<div class="form-group"><label>Dose / frequency</label><input data-npr="meds.'+i+'.dose" value="'+esc(row.dose||'')+'" placeholder="if known"></div>'+
-         '<div class="form-group"><label>For</label><input data-npr="meds.'+i+'.for" value="'+esc(row.for||'')+'" placeholder="this injury / BP…"></div>'+
+      h+='<div class="npi-row"><div class="form-group" style="flex:2"><label>'+npiT('Medication')+'</label><input spellcheck="true" data-npr="meds.'+i+'.name" value="'+esc(row.name||'')+'" placeholder="'+npiT('Name (or describe if unsure)')+'"></div>'+
+         '<div class="form-group"><label>'+npiT('Dose / frequency')+'</label><input data-npr="meds.'+i+'.dose" value="'+esc(row.dose||'')+'" placeholder="'+npiT('if known')+'"></div>'+
+         '<div class="form-group"><label>'+npiT('For')+'</label><input spellcheck="true" data-npr="meds.'+i+'.for" value="'+esc(row.for||'')+'" placeholder="'+npiT('this injury / BP…')+'"></div>'+
          '<button class="npi-x" title="Remove" onclick="npiDelRow(\'meds\','+i+')">×</button></div>';
     }
   });
   host.innerHTML=h;
 }
 function npiAddRow(kind){npiCur.data[kind].list.push({});npiDrawRows(kind);npiChanged();}
-function npiDelRow(kind,i){npiCur.data[kind].list.splice(i,1);if(!npiCur.data[kind].list.length)npiCur.data[kind].list.push({});npiDrawRows(kind);npiChanged();}
+function npiDelRow(kind,i){npiCur.data[kind].list.splice(i,1);if(npiCur.data.tr)Object.keys(npiCur.data.tr).forEach(function(k){if(k.indexOf(kind+'.')===0)delete npiCur.data.tr[k];});if(npiLang()==='es')setTimeout(npiTranslateAll,50);if(!npiCur.data[kind].list.length)npiCur.data[kind].list.push({});npiDrawRows(kind);npiChanged();}
 
 function npiBind(el){
   var form=el.querySelector('#npiForm');
   var handler=function(e){
     var t=e.target;
-    if(t.dataset.npk){npiSet(npiCur.data,t.dataset.npk,t.value);if(t.dataset.npk==='injury.doi')el.querySelectorAll('.npiDoiTxt').forEach(function(x){x.textContent=t.value?npiFmtD(t.value):'the date of injury';});if(t.dataset.npk==='claim.caseType'){npiChanged();var y=window.scrollY,mc=document.getElementById('crmMain'),my=mc?mc.scrollTop:0;renderNpIntakeEditor(document.getElementById('sec-crm-intake-edit'));window.scrollTo(0,y);if(mc)mc.scrollTop=my;return;}}
-    else if(t.dataset.npr){var p=t.dataset.npr.split('.');npiCur.data[p[0]].list[+p[1]][p[2]]=t.value;}
+    if(t.dataset.npk){npiSet(npiCur.data,t.dataset.npk,t.value);if(t.dataset.npk==='injury.doi')el.querySelectorAll('.npiDoiTxt').forEach(function(x){x.textContent=npiDoiWords(t.value);});if(npiLang()==='es'&&npiIsTrPath(t.dataset.npk))npiTranslateSoon(t.dataset.npk);if(t.dataset.npk==='claim.caseType'){npiChanged();var y=window.scrollY,mc=document.getElementById('crmMain'),my=mc?mc.scrollTop:0;renderNpIntakeEditor(document.getElementById('sec-crm-intake-edit'));window.scrollTo(0,y);if(mc)mc.scrollTop=my;return;}}
+    else if(t.dataset.npr){var p=t.dataset.npr.split('.');npiCur.data[p[0]].list[+p[1]][p[2]]=t.value;if(npiLang()==='es'&&npiIsTrPath(t.dataset.npr))npiTranslateSoon(t.dataset.npr);}
     else if(t.dataset.npb){npiSet(npiCur.data,t.dataset.npb,t.checked);}
     else if(t.dataset.npa){var arr=npiGet(npiCur.data,t.dataset.npa)||[];var i=arr.indexOf(t.value);if(t.checked&&i===-1)arr.push(t.value);if(!t.checked&&i!==-1)arr.splice(i,1);npiSet(npiCur.data,t.dataset.npa,arr);t.closest('.npi-chip').classList.toggle('on',t.checked);}
     else return;
@@ -9212,11 +9441,14 @@ function npiMissing(d){
   }
   if(!(d.adl.list||[]).length&&!d.adl.other)m.push({l:'Impact on daily activities',sec:11});
   req(d.appt.location,'Office',12);req(d.appt.date,'Appointment date (optional — saves as Pending Scheduling)',12);
+  var _sec={injury:4,mva:4,areas:5,pain:5,tx:6,meds:7,pmh:8,prior:9,since:9,emp:10,adl:11};
+  npiUntranslated(d).forEach(function(p){var v=String(npiTrGet(d,p));m.push({l:'Spanish answer not translated yet',x:'"'+(v.length>40?v.slice(0,40)+'…':v)+'"',sec:_sec[p.split('.')[0]]||4});});
   return m;
 }
 
 // ── HPI generation ──
 function npiHpiSections(d){
+  d=npiEnView(d);
   var S=[];var areas=npiAreas(d);
   var C=function(t){return npiClin(t,d)},F=function(t){return npiClin(t,d,{fragment:1})},FC=function(t){return npiClin(t,d,{fragment:1,cap:1})};
   var _c=d.claim.caseType||'WC';var cc=(_c==='WC'?'Work-related injury':(_c==='MVA'||_c==='NJ MVA')?'Motor vehicle accident injury':'Injury')+(areas.length?' involving the '+npiList(areas):'')+(d.injury.doi?' sustained on '+npiFmtD(d.injury.doi):'')+'.';
@@ -9236,7 +9468,7 @@ function npiHpiSections(d){
   S.push({h:'Affected Body Areas',lines:areas.length?areas.map(function(a){return a.charAt(0).toUpperCase()+a.slice(1)}):['—']});
   var p=d.pain,s='';
   if(areas.length||p.freq||(p.qualities||[]).length){
-    s='Location & Quality of Pain: Pain in the '+(npiList(areas)||'affected area')+' is '+[p.freq,npiList(p.qualities||[])].filter(Boolean).join(' ')+' pain.';
+    var _pq=[p.freq,npiList(p.qualities||[])].filter(Boolean).join(' ');s='Location & Quality of Pain: Pain in the '+(npiList(areas)||'affected area')+(_pq?' is '+_pq+' pain.':'.');
   }
   if(p.radiate){var _rd=F(p.radiate).replace(/^(?:it\s+|the pain\s+)?(?:radiates|travels|goes|shoots)\s*/i,'');if(/^(no|none|denies|n\/a)\b/i.test(_rd))s+=' The patient denies radiating pain.';else s+=' The pain radiates '+_rd+'.';}
   if(p.swell==='yes')s+=' The patient reports ongoing inflammation/swelling involving the '+(npiList(areas)||'affected area')+'.'+(p.swellNote?' '+C(p.swellNote):'');
@@ -9298,21 +9530,21 @@ function npiRefresh(){
   if(!npiCur)return;var d=npiCur.data;
   var w=document.getElementById('npiJurisWarn');
   if(w){var st=d.claim.injState,ct=d.claim.caseType||'WC';var msg='';
-    if(st==='TX')msg='CarePath does not accept Texas cases. Do not schedule — check with a manager.';
-    else if(st==='NJ'&&ct==='WC')msg='CarePath does not accept New Jersey workers\' comp cases. Do not schedule.';
+    if(st==='TX')msg=npiT('CarePath does not accept Texas cases. Do not schedule — check with a manager.');
+    else if(st==='NJ'&&ct==='WC')msg=npiT('CarePath does not accept New Jersey workers\' comp cases. Do not schedule.');
     w.innerHTML=msg?'<div class="npi-warn">⛔ '+msg+'</div>':'';w.style.display=msg?'block':'none';}
-  var fw=document.getElementById('npiFirmWarn');if(fw){var bf=d.claim.lawFirm&&typeof isBlockedFirm==='function'&&isBlockedFirm(d.claim.lawFirm);fw.innerHTML=bf?'<div class="npi-warn" style="margin-top:4px">⛔ DO NOT SCHEDULE — CarePath does not participate with this law firm.</div>':'';}
+  var fw=document.getElementById('npiFirmWarn');if(fw){var bf=d.claim.lawFirm&&typeof isBlockedFirm==='function'&&isBlockedFirm(d.claim.lawFirm);fw.innerHTML=bf?'<div class="npi-warn" style="margin-top:4px">⛔ '+npiT('DO NOT SCHEDULE — CarePath does not participate with this law firm.')+'</div>':'';}
   var dw=document.getElementById('npiDupWarn');
   if(dw){var hh='';
     if(!npiCur.ref_id&&d.demo.lastName&&(d.demo.dob||d.demo.firstName)){
       var mt=npiRefMatches(d);
-      var row=function(x,btn){return '<div style="display:flex;align-items:center;gap:8px;margin-top:6px;font-weight:600">'+esc(x.patientName)+' · DOB '+fmtDate(x.dob)+' · <span style="text-decoration:underline">DOI '+fmtDate(x.doi)+'</span> · '+esc(x.caseType||'')+' · '+esc(x.status||'')+(btn?'<button class="btn-cancel" style="font-size:11px;margin-left:auto" onclick="npiLinkRef(\''+x.id+'\')">Use this referral</button>':'')+'</div>';};
+      var row=function(x,btn){return '<div style="display:flex;align-items:center;gap:8px;margin-top:6px;font-weight:600">'+esc(x.patientName)+' · DOB '+fmtDate(x.dob)+' · <span style="text-decoration:underline">DOI '+fmtDate(x.doi)+'</span> · '+esc(x.caseType||'')+' · '+esc(x.status||'')+(btn?'<button class="btn-cancel" style="font-size:11px;margin-left:auto" onclick="npiLinkRef(\''+x.id+'\')">'+npiT('Use this referral')+'</button>':'')+'</div>';};
       if(!d.injury.doi&&mt.all.length){
-        hh='<div class="npi-warn" style="background:#eef4fb;color:var(--navy);border-color:#bcd0ea;margin-top:10px">ℹ️ This patient has '+mt.all.length+' referral'+(mt.all.length>1?'s':'')+' in the CRM. Enter the <strong>Date of Injury</strong> (section 2) to check whether this injury is already registered.'+mt.all.slice(0,4).map(function(x){return row(x,false)}).join('')+'</div>';
+        hh='<div class="npi-warn" style="background:#eef4fb;color:var(--navy);border-color:#bcd0ea;margin-top:10px">'+(npiLang()==='es'?npiT('NPI_DUP_NODOI',{n:mt.all.length}):'ℹ️ This patient has '+mt.all.length+' referral'+(mt.all.length>1?'s':'')+' in the CRM. Enter the <strong>Date of Injury</strong> (section 2) to check whether this injury is already registered.')+mt.all.slice(0,4).map(function(x){return row(x,false)}).join('')+'</div>';
       } else if(mt.same.length){
-        hh='<div class="npi-warn" style="background:#fff8ec;color:#7a5410;border-color:var(--gold);margin-top:10px">⚠️ A referral for this injury (DOI '+fmtDate(d.injury.doi)+') is already in the CRM. Use it so nothing is duplicated:'+mt.same.slice(0,3).map(function(x){return row(x,true)}).join('')+'</div>';
+        hh='<div class="npi-warn" style="background:#fff8ec;color:#7a5410;border-color:var(--gold);margin-top:10px">'+(npiLang()==='es'?npiT('NPI_DUP_SAME',{doi:fmtDate(d.injury.doi)}):'⚠️ A referral for this injury (DOI '+fmtDate(d.injury.doi)+') is already in the CRM. Use it so nothing is duplicated:')+mt.same.slice(0,3).map(function(x){return row(x,true)}).join('')+'</div>';
       } else if(mt.other.length){
-        hh='<div class="npi-warn" style="background:#eef4fb;color:var(--navy);border-color:#bcd0ea;margin-top:10px">ℹ️ This patient has other referral'+(mt.other.length>1?'s':'')+' with a different date of injury. This intake will create a <strong>new referral for DOI '+fmtDate(d.injury.doi)+'</strong>.'+mt.other.slice(0,4).map(function(x){return row(x,false)}).join('')+'</div>';
+        hh='<div class="npi-warn" style="background:#eef4fb;color:var(--navy);border-color:#bcd0ea;margin-top:10px">'+(npiLang()==='es'?npiT('NPI_DUP_OTHER',{doi:fmtDate(d.injury.doi)}):'ℹ️ This patient has other referral'+(mt.other.length>1?'s':'')+' with a different date of injury. This intake will create a <strong>new referral for DOI '+fmtDate(d.injury.doi)+'</strong>.')+mt.other.slice(0,4).map(function(x){return row(x,false)}).join('')+'</div>';
       }
     }
     if(dw.innerHTML!==hh)dw.innerHTML=hh;
@@ -9321,10 +9553,10 @@ function npiRefresh(){
   var pv=document.getElementById('npiPrev');if(!pv)return;
   if(npiTabCur==='hpi'){pv.innerHTML='<div class="npi-src">'+esc(npiSource(d))+'</div>'+npiHpiHtml(d);}
   else if(npiTabCur==='miss'){
-    pv.innerHTML=miss.length?'<div style="font-size:12px;color:var(--gray-600);margin-bottom:8px">Still needed before marking complete:</div>'+miss.map(function(m){return '<div class="npi-miss" onclick="document.getElementById(\'npiSec'+m.sec+'\').scrollIntoView({behavior:\'smooth\'})">'+m.sec+'. '+esc(m.l)+' →</div>'}).join(''):'<div style="color:var(--teal);font-weight:700;padding:12px 0">✓ Everything required is filled in.</div>';
+    pv.innerHTML=miss.length?'<div style="font-size:12px;color:var(--gray-600);margin-bottom:8px">'+npiT('Still needed before marking complete:')+'</div>'+miss.map(function(m){return '<div class="npi-miss" onclick="document.getElementById(\'npiSec'+m.sec+'\').scrollIntoView({behavior:\'smooth\'})">'+m.sec+'. '+esc(npiT(m.l))+(m.x?' — '+esc(m.x):'')+' →</div>'}).join(''):'<div style="color:var(--teal);font-weight:700;padding:12px 0">'+npiT('✓ Everything required is filled in.')+'</div>';
   } else {
     var rows=npiRegRows(d);
-    pv.innerHTML='<table class="npi-reg">'+rows.map(function(r,i){return r[0]==='§'?'<tr><td colspan="3" class="npi-reg-h">'+esc(r[1])+'</td></tr>':'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1]||'—')+'</td><td>'+(r[1]?'<button class="npi-cp" onclick="npiCopy('+i+')" title="Copy">⧉</button>':'')+'</td></tr>'}).join('')+'</table>';
+    pv.innerHTML='<table class="npi-reg">'+rows.map(function(r,i){return r[0]==='§'?'<tr><td colspan="3" class="npi-reg-h">'+esc(npiT(r[1]))+'</td></tr>':'<tr><td>'+esc(npiT(r[0]))+'</td><td>'+esc(r[1]||'—')+'</td><td>'+(r[1]?'<button class="npi-cp" onclick="npiCopy('+i+')" title="Copy">⧉</button>':'')+'</td></tr>'}).join('')+'</table>';
   }
 }
 function npiRegRows(d){
@@ -9364,6 +9596,7 @@ function npiLoadPdfLib(){
 }
 function npiPdfSafe(t){return String(t==null?'':t).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/…/g,'...').replace(/[^\x09\x0A\x0D\x20-\x7E -ÿ–—•]/g,'');}
 async function npiDownloadPdf(){
+  if(npiLang()==='es')await npiTranslateAll();
   var d=npiCur.data;
   try{var JsPDF=await npiLoadPdfLib();}catch(e){alert('Could not load the PDF tool (check your internet connection). Opening the print view instead — choose "Save as PDF".');npiPrint();return;}
   var doc=new JsPDF({unit:'pt',format:'letter'});var W=612,M=54,y=0,CW=W-2*M,navy=[48,80,143];
@@ -9458,12 +9691,12 @@ function npiSaveReferral(isComplete){
 // shared checks before writing to the referral; returns false to stop
 function npiPreflight(){
   var d=npiCur.data,ct=d.claim.caseType||'WC';
-  if(!d.demo.firstName||!d.demo.lastName){alert('First and last name are required.');return false;}
-  if(!ct){alert('Case type is required.');return false;}
-  if(!d.injury.doi){alert('Date of injury is required.');return false;}
-  if(!d.ref.source){alert('Referral source is required.');return false;}
-  if(!d.ref.regDate){alert('Referred / registered date is required.');return false;}
-  if(!d.appt.location){alert('Office is required (section: Appointment).');return false;}
+  if(!d.demo.firstName||!d.demo.lastName){alert(npiT('First and last name are required.'));return false;}
+  if(!ct){alert(npiT('Case type is required.'));return false;}
+  if(!d.injury.doi){alert(npiT('Date of injury is required.'));return false;}
+  if(!d.ref.source){alert(npiT('Referral source is required.'));return false;}
+  if(!d.ref.regDate){alert(npiT('Referred / registered date is required.'));return false;}
+  if(!d.appt.location){alert(npiT('Office is required (section: Appointment).'));return false;}
   var dupF=[['source','ref.source'],['firm','claim.lawFirm'],['attorney','claim.attorney']];
   for(var di=0;di<dupF.length;di++){var cur=npiGet(d,dupF[di][1])||'';var out=dupResolve(dupF[di][0],cur);
     var inp=document.querySelector('[data-npk="'+dupF[di][1]+'"]');
@@ -9503,8 +9736,9 @@ function npiSaveToCrm(){
 async function npiComplete(){
   if(_isExecRO()){showReadOnly();return;}
   if(!npiPreflight())return;
+  if(npiLang()==='es')await npiTranslateAll();
   var miss=npiMissing(npiCur.data);
-  if(miss.length&&!confirm(miss.length+' item(s) are still blank:\n\n• '+miss.map(function(m){return m.l}).join('\n• ')+'\n\nComplete and save anyway?'))return;
+  if(miss.length&&!confirm(npiT('{n} item(s) are still blank:',{n:miss.length})+'\n\n• '+miss.map(function(m){return npiT(m.l)+(m.x?' — '+m.x:'')}).join('\n• ')+'\n\n'+npiT('Complete and save anyway?')))return;
   var r=npiSaveReferral(true);
   npiCur.ref_id=r.id;npiCur.status='complete';npiCur.completed_by=currentUser||'';npiCur.completed_at=new Date().toISOString();
   npiAfterSave('Intake complete — referral updated, HPI downloading');
@@ -9836,512 +10070,6 @@ window.addEventListener('beforeunload',function(e){
     return e.returnValue;
   }
 });
-
-// ══════════════════════════════════════════════════════════════════════
-// BILLING LEDGERS (Case Management) — RXNT / daisyBill ledger PDFs -> CarePath ledger
-// ══════════════════════════════════════════════════════════════════════
-// ══ BILLING LEDGERS — parsing core (no DOM) ══
-var BL_CPT={
-'99202':'Office visit, new patient (level 2)','99203':'Office visit, new patient (level 3)','99204':'Office visit, new patient (level 4)','99205':'Office visit, new patient (level 5)',
-'99211':'Office visit, established patient (level 1)','99212':'Office visit, established patient (level 2)','99213':'Office visit, established patient (level 3)','99214':'Office visit, established patient (level 4)','99215':'Office visit, established patient (level 5)',
-'G2211':'Visit complexity add-on','T1013':'Interpreter services','99080':'Special report / form completion','99358':'Prolonged service, non face-to-face','99070':'Supplies and materials',
-'97810':'Acupuncture, initial 15 min','97811':'Acupuncture, each additional 15 min','97813':'Acupuncture with electrical stimulation, initial 15 min','97814':'Acupuncture with electrical stimulation, each additional 15 min',
-'97140':'Manual therapy, each 15 min','97110':'Therapeutic exercise, each 15 min','97112':'Neuromuscular re-education, each 15 min','97530':'Therapeutic activities, each 15 min',
-'97014':'Electrical stimulation, unattended','G0283':'Electrical stimulation, unattended','97032':'Electrical stimulation, attended, each 15 min','97035':'Ultrasound therapy, each 15 min',
-'97026':'Infrared therapy','97016':'Vasopneumatic device therapy','97010':'Hot / cold pack therapy','97012':'Mechanical traction','97750':'Physical performance test',
-'97161':'Physical therapy evaluation, low complexity','97162':'Physical therapy evaluation, moderate complexity','97163':'Physical therapy evaluation, high complexity','97164':'Physical therapy re-evaluation',
-'98940':'Chiropractic manipulation, 1-2 spinal regions','98941':'Chiropractic manipulation, 3-4 spinal regions','98942':'Chiropractic manipulation, 5 spinal regions','98943':'Chiropractic manipulation, extraspinal',
-'20552':'Trigger point injections, 1-2 muscles','20553':'Trigger point injections, 3+ muscles','20610':'Joint injection / aspiration, major joint','20611':'Joint injection / aspiration, major joint, with ultrasound',
-'96372':'Therapeutic injection, intramuscular / subcutaneous','J3490':'Injectable medication (unclassified drug)','J1030':'Methylprednisolone acetate, 40 mg','J1040':'Methylprednisolone acetate, 80 mg','J3301':'Triamcinolone acetonide, 10 mg','J1885':'Ketorolac, 15 mg','J0702':'Betamethasone, 3 mg','J1100':'Dexamethasone, 1 mg','J2001':'Lidocaine, 10 mg',
-'72141':'MRI cervical spine without contrast','72146':'MRI thoracic spine without contrast','72148':'MRI lumbar spine without contrast','73221':'MRI upper extremity joint without contrast','73721':'MRI lower extremity joint without contrast',
-'95885':'Needle EMG, each extremity, limited (with nerve conduction)','95886':'Needle EMG, each extremity, complete (with nerve conduction)','95910':'Nerve conduction studies, 7-8 studies','95911':'Nerve conduction studies, 9-10 studies','95912':'Nerve conduction studies, 11-12 studies','95913':'Nerve conduction studies, 13 or more studies',
-'62321':'Epidural injection, cervical / thoracic, with imaging','62323':'Epidural injection, lumbar / sacral, with imaging','64479':'Transforaminal epidural injection, cervical / thoracic, single level','64480':'Transforaminal epidural injection, cervical / thoracic, each additional level','64483':'Transforaminal epidural injection, lumbar / sacral, single level','64484':'Transforaminal epidural injection, lumbar / sacral, each additional level',
-'64490':'Facet joint injection, cervical / thoracic, single level','64491':'Facet joint injection, cervical / thoracic, second level','64493':'Facet joint injection, lumbar / sacral, single level','64494':'Facet joint injection, lumbar / sacral, second level',
-'64633':'Radiofrequency ablation, cervical / thoracic facet, single level','64635':'Radiofrequency ablation, lumbar / sacral facet, single level',
-'0766T':'Transcutaneous magnetic nerve stimulation, initial nerve','0767T':'Transcutaneous magnetic nerve stimulation, each additional nerve'
-};
-function blCptDesc(code){var c=String(code||'').toUpperCase().split(/[:\-]/)[0];return BL_CPT[c]||'';}
-function blNum(s){if(s==null)return NaN;s=String(s).trim();var neg=/^\(.*\)$/.test(s)||/^-/.test(s);s=s.replace(/[()$,\s-]/g,'');if(!/^\d+(\.\d+)?$/.test(s))return NaN;var n=parseFloat(s);return neg?-n:n;}
-function blR(n){return Math.round(n*100)/100;}
-var BL_AMT=/^\(?-?\$?[\d,]+\.\d{2}\)?$/;
-var BL_CODE=/^[A-Za-z0-9]{5}(?:[:\-][A-Za-z0-9]{2})*$/;
-function blIsoDate(mdy){var m=String(mdy||'').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);return m?m[3]+'-'+('0'+m[1]).slice(-2)+'-'+('0'+m[2]).slice(-2):'';}
-
-// pdf.js text items -> de-duplicated visual lines
-function blGroupLines(items,page){
-  var seen={},cells=[];
-  items.forEach(function(it){var s=(it.str||'').trim();if(!s)return;var x=it.transform[4],y=it.transform[5];var k=s+'@'+Math.round(x)+','+Math.round(y);if(seen[k])return;seen[k]=1;cells.push({s:s,x:x,y:y});});
-  cells.sort(function(a,b){return b.y-a.y||a.x-b.x});
-  var lines=[];
-  cells.forEach(function(c){var L=null;for(var i=lines.length-1;i>=0&&i>=lines.length-3;i--){if(Math.abs(lines[i].y-c.y)<2.5){L=lines[i];break;}}if(!L){L={page:page,y:c.y,cells:[]};lines.push(L);}L.cells.push(c);});
-  lines.forEach(function(l){l.cells.sort(function(a,b){return a.x-b.x});l.text=l.cells.map(function(c){return c.s}).join(' ');});
-  return lines;
-}
-function blDetect(lines){
-  var t=lines.slice(0,80).map(function(l){return l.text}).join('\n');
-  if(/Bills Ledger/i.test(t)&&/Bill ID/i.test(lines.map(function(l){return l.text}).join('\n')))return 'daisy';
-  if(/ENCOUNTER\s*#/i.test(t)&&/Revenue\/?\s*CPT/i.test(t))return 'rxnt';
-  return null;
-}
-
-// ── RXNT patient ledger ──
-function blParseRxnt(lines){
-  var out={source:'RXNT',patient:{name:'',mrn:''},headerDue:null,items:[],warnings:[],rowCount:0};
-  var enc=null,dos='',cols=null,last=null;
-  lines.forEach(function(l){
-    var t=l.text;
-    var pm=t.match(/PATIENT NAME:\s*(.+?)\s+ACCOUNT\s*\/\s*MRN\s*#:\s*(\S+)/i);
-    if(pm){if(!out.patient.name){out.patient.name=pm[1].trim();out.patient.mrn=pm[2];}
-      var im=t.match(/INSURANCE AMOUNT DUE:\s*(\S+)/i),pa=t.match(/PATIENT AMOUNT DUE:\s*(\S+)/i);
-      if(im&&pa&&!out.headerDue)out.headerDue={ins:blNum(im[1]),pat:blNum(pa[1])};return;}
-    var em=t.match(/ENCOUNTER\s*#:\s*(\S+).*?SERVICE DATE:\s*(\d{1,2}\/\d{1,2}\/\d{4})/i);
-    if(em){enc=em[1];dos=blIsoDate(em[2]);last=null;return;}
-    if(/^Revenue\/?\s*CPT/i.test(t)){cols={};l.cells.forEach(function(c){var k=c.s.toLowerCase();if(k==='payment #')cols.num=c.x;else if(k==='payment date')cols.date=c.x;else if(k==='paid by')cols.payer=c.x;else if(k==='payment method')cols.method=c.x;else if(k==='payment type')cols.type=c.x;});return;}
-    if(!enc)return;
-    // tokens: split cells so "350.00 Insurance" becomes two tokens, keep x
-    var toks=[];l.cells.forEach(function(c){var parts=c.s.split(/\s+/);if(parts.length>1&&BL_AMT.test(parts[0])&&!BL_AMT.test(parts[parts.length-1])){toks.push({s:parts[0],x:c.x});toks.push({s:parts.slice(1).join(' '),x:c.x+40});}else toks.push({s:c.s,x:c.x});});
-    var tail=[];for(var i=toks.length-1;i>=0&&tail.length<5;i--){if(BL_AMT.test(toks[i].s))tail.unshift(toks[i]);else break;}
-    if(tail.length<5)return;
-    var head=toks.slice(0,toks.length-5);
-    var isLine=head.length>=2&&BL_CODE.test(head[0].s)&&BL_AMT.test(head[1].s);
-    var mid=isLine?head.slice(2):head;
-    var pay={type:'',num:'',date:'',payer:'',method:''};
-    mid.forEach(function(tk){
-      if(/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(tk.s)){pay.date=blIsoDate(tk.s);return;}
-      if(cols&&cols.method!=null&&tk.x>=cols.method-15){pay.method=(pay.method?pay.method+' ':'')+tk.s;return;}
-      if(cols&&cols.payer!=null&&tk.x>=cols.payer-15){pay.payer=(pay.payer?pay.payer+' ':'')+tk.s;return;}
-      if(cols&&cols.num!=null&&tk.x>=cols.num-15){pay.num=tk.s;return;}
-      pay.type=(pay.type?pay.type+' ':'')+tk.s;
-    });
-    var a=tail.map(function(t){return blNum(t.s)});
-    var payment={date:pay.date,payer:pay.payer,num:pay.num,method:pay.method,type:pay.type,amount:a[0]};
-    out.rowCount++;
-    if(isLine){
-      last={src:'RXNT',ref:'Enc '+enc,enc:enc,dos:dos,code:head[0].s.toUpperCase(),units:1,provider:'',charge:blNum(head[1].s),paid:a[0],adj:blR(a[1]+a[2]),overpay:a[3],bal:a[4],status:'',payments:a[0]?[payment]:[]};
-      out.items.push(last);
-    } else if(last&&(a[0]||a[1]||a[2])){
-      // additional payment row for the line above
-      last.paid=blR(last.paid+a[0]);last.adj=blR(last.adj+a[1]+a[2]);last.bal=a[4];if(a[0])last.payments.push(payment);
-      out.warnings.push('Encounter '+enc+' ('+last.code+') has more than one payment row — combined. Check this line against RXNT.');
-    }
-  });
-  var sumBal=blR(out.items.reduce(function(s,i){return s+i.bal},0));
-  out.check={label:'Line balances vs. RXNT amount due',parsed:sumBal,source:out.headerDue?blR(out.headerDue.ins+out.headerDue.pat):null};
-  out.check.ok=out.check.source!=null&&Math.abs(out.check.parsed-out.check.source)<0.01;
-  out.items.forEach(function(i){var calc=blR(i.charge-i.paid-i.adj+(i.overpay||0));if(Math.abs(calc-i.bal)>=0.01)out.warnings.push('Encounter '+i.enc+' '+i.code+': charge − payments − adjustments ('+calc.toFixed(2)+') does not equal RXNT amount due ('+i.bal.toFixed(2)+').');if(i.overpay)out.warnings.push('Encounter '+i.enc+' '+i.code+' shows an overpayment of '+i.overpay.toFixed(2)+'.');});
-  if(!out.items.length)out.warnings.push('No line items were found in this RXNT file.');
-  return out;
-}
-
-// ── daisyBill Bills Ledger ──
-function blParseDaisy(lines){
-  var out={source:'daisyBill',patient:{name:'',dob:''},claim:{admin:'',number:'',doi:'',employer:''},summary:null,bills:[],warnings:[]};
-  var sec='',bill=null,inDetail=false;
-  function kv(l){if(l.cells.length<2)return null;return [l.cells[0].s,l.cells.slice(1).map(function(c){return c.s}).join(' ')];}
-  lines.forEach(function(l){
-    var t=l.text;
-    var bm=t.match(/^Bill ID#\s*(\S+)\s*-\s*DOS\s*(\d{1,2}\/\d{1,2}\/\d{4})/i);
-    if(bm){inDetail=true;bill={id:bm[1],dos:blIsoDate(bm[2]),status:'',provider:'',dx:'',lines:[],total:null};out.bills.push(bill);return;}
-    if(!inDetail){
-      if(/^(Billing Provider|Patient|Injury)$/i.test(t)){sec=t.toLowerCase();return;}
-      if(/^Summary of Bills/i.test(t)){sec='summary';return;}
-      var tm=t.match(/^Total\s+(\$?[\d,]+\.\d{2})\s+(\$?[\d,]+\.\d{2})$/);
-      if(tm&&sec==='summary'){out.summary={charge:blNum(tm[1]),paid:blNum(tm[2])};return;}
-      var p=kv(l);if(!p)return;
-      if(sec==='patient'){if(/^Name$/i.test(p[0]))out.patient.name=p[1];else if(/^DOB$/i.test(p[0]))out.patient.dob=blIsoDate(p[1]);}
-      else if(sec==='injury'){if(/Claims Administrator/i.test(p[0]))out.claim.admin=p[1];else if(/Claim Number/i.test(p[0]))out.claim.number=p[1];else if(/^DOI$/i.test(p[0]))out.claim.doi=blIsoDate(p[1]);else if(/Employer/i.test(p[0]))out.claim.employer=p[1];}
-      return;
-    }
-    if(!bill)return;
-    var p2=kv(l);
-    if(p2&&/^Status$/i.test(p2[0])){bill.status=p2[1];return;}
-    if(p2&&/^Rendering Provider$/i.test(p2[0])){bill.provider=p2[1];return;}
-    if(p2&&/^Diagnosis Codes$/i.test(p2[0])){bill.dx=p2[1];return;}
-    var tt=t.match(/^Total\s+(\$?[\d,]+\.\d{2})\s+(\$?[\d,]+\.\d{2})$/);
-    if(tt){bill.total={charge:blNum(tt[1]),paid:blNum(tt[2])};return;}
-    var c=l.cells.map(function(x){return x.s});
-    if(c.length>=4&&BL_CODE.test(c[0])&&/^\d+(\.\d+)?$/.test(c[1])&&BL_AMT.test(c[c.length-2])&&BL_AMT.test(c[c.length-1])){
-      bill.lines.push({code:c[0].toUpperCase(),units:parseFloat(c[1]),charge:blNum(c[c.length-2]),paid:blNum(c[c.length-1])});
-    }
-  });
-  // reconciliation
-  var sc=0,sp=0;
-  out.bills.forEach(function(b){
-    var lc=blR(b.lines.reduce(function(s,x){return s+x.charge},0)),lp=blR(b.lines.reduce(function(s,x){return s+x.paid},0));
-    if(!b.total)out.warnings.push('Bill '+b.id+' ('+b.dos+'): no bill total found — check this bill against daisyBill.');
-    else if(Math.abs(lc-b.total.charge)>=0.01||Math.abs(lp-b.total.paid)>=0.01)out.warnings.push('Bill '+b.id+' ('+b.dos+'): line items ('+lc.toFixed(2)+' / '+lp.toFixed(2)+') do not match the bill total ('+b.total.charge.toFixed(2)+' / '+b.total.paid.toFixed(2)+').');
-    sc+=lc;sp+=lp;
-  });
-  sc=blR(sc);sp=blR(sp);
-  out.check={label:'Bill line items vs. daisyBill summary total',parsed:sc,parsedPaid:sp,source:out.summary?out.summary.charge:null,sourcePaid:out.summary?out.summary.paid:null};
-  out.check.ok=!!out.summary&&Math.abs(sc-out.summary.charge)<0.01&&Math.abs(sp-out.summary.paid)<0.01;
-  if(!out.bills.length)out.warnings.push('No bills were found in this daisyBill file.');
-  return out;
-}
-function blTitle(s){return String(s||'').toLowerCase().replace(/\b([a-z])/g,function(m){return m.toUpperCase()}).replace(/\((\w{2,4})\)/g,function(m,w){return '('+w.toUpperCase()+')'}).replace(/\bLlc\b/g,'LLC').replace(/\bLlp\b/g,'LLP');}
-function blIsClosed(st){return /^(closed|paid in full|paid)$/i.test(String(st||'').trim());}
-
-// Parsed files -> one normalized, reviewable item list
-function blBuildItems(files){
-  var items=[],notes=[];
-  files.forEach(function(f,fi){
-    var p=f.parsed;if(!p)return;
-    if(p.source==='RXNT'){
-      var zero=0;
-      p.items.forEach(function(i){
-        var it={key:'r'+fi+'-'+items.length,src:'RXNT',ref:i.ref,dos:i.dos,code:i.code,desc:blCptDesc(i.code),units:i.units,provider:'',charge:i.charge,paid:i.paid,adj:i.adj,bal:i.bal,status:'',payments:i.payments,include:true,reason:''};
-        if(!i.charge&&!i.paid&&!i.adj&&!i.bal){it.include=false;it.reason='$0 line in RXNT (WC charge moved to daisyBill)';zero++;}
-        items.push(it);
-      });
-      if(zero)notes.push(zero+' $0.00 RXNT line'+(zero===1?'':'s')+' left off the ledger (WC charges zeroed in RXNT and billed in daisyBill).');
-    } else if(p.source==='daisyBill'){
-      // duplicate submissions: same DOS + provider + identical lines; unpaid copies are excluded when a paid copy exists
-      var groups={};
-      p.bills.forEach(function(b){var sig=b.dos+'|'+b.provider+'|'+b.lines.map(function(x){return x.code+'x'+x.units+'@'+x.charge}).sort().join(',');(groups[sig]=groups[sig]||[]).push(b);});
-      var dupIds={};
-      Object.keys(groups).forEach(function(k){var g=groups[k];if(g.length<2)return;var paid=g.filter(function(b){return b.lines.some(function(x){return x.paid>0})});if(!paid.length)return;g.forEach(function(b){if(paid.indexOf(b)===-1)dupIds[b.id]=paid[0].id;});});
-      var nd=Object.keys(dupIds).length;
-      if(nd)notes.push(nd+' duplicate daisyBill submission'+(nd===1?'':'s')+' with no payment left off (same date, provider and services as a paid bill).');
-      p.bills.forEach(function(b){
-        var closed=blIsClosed(b.status);
-        b.lines.forEach(function(x){
-          var it={key:'d'+fi+'-'+items.length,src:'daisyBill',ref:'Bill '+b.id,billId:b.id,dos:b.dos,code:x.code,desc:blCptDesc(x.code),units:x.units,provider:blTitle(b.provider),charge:x.charge,paid:x.paid,adj:0,bal:0,status:b.status,closed:closed,payments:[],include:!dupIds[b.id],reason:dupIds[b.id]?'Duplicate of paid bill '+dupIds[b.id]:''};
-          blApplyStatus(it);items.push(it);
-        });
-      });
-    }
-  });
-  // overlap: billable RXNT line on a DOS that is also billed in daisyBill
-  var dDos={};items.forEach(function(i){if(i.src==='daisyBill'&&i.include)dDos[i.dos]=1;});
-  var ov={};items.forEach(function(i){if(i.src==='RXNT'&&i.include&&i.charge&&dDos[i.dos])ov[i.dos]=1;});
-  Object.keys(ov).forEach(function(d){notes.push('WARNING: '+d+' has charges in both RXNT and daisyBill — confirm this visit is not billed twice.');});
-  items.sort(function(a,b){return (a.dos||'').localeCompare(b.dos||'')||(a.src<b.src?-1:a.src>b.src?1:0);});
-  return {items:items,notes:notes};
-}
-// WC bills: closed -> remainder is the fee schedule / denial adjustment, nothing owed; open -> billed minus paid
-function blApplyStatus(it){if(it.src!=='daisyBill')return;if(it.closed){it.adj=blR(it.charge-it.paid);it.bal=0;}else{it.adj=0;it.bal=blR(it.charge-it.paid);}}
-function blTotals(items){var t={charge:0,paid:0,adj:0,bal:0,n:0,first:'',last:'',visits:{}};items.forEach(function(i){if(!i.include)return;t.charge+=i.charge;t.paid+=i.paid;t.adj+=i.adj;t.bal+=i.bal;t.n++;if(i.dos){if(!t.first||i.dos<t.first)t.first=i.dos;if(!t.last||i.dos>t.last)t.last=i.dos;t.visits[i.dos]=1;}});['charge','paid','adj','bal'].forEach(function(k){t[k]=blR(t[k])});t.visitCount=Object.keys(t.visits).length;return t;}
-
-// ── Billing Ledgers: UI (Case Management) ──
-var blState={caseId:null,files:[],items:[],notes:[],hdr:null,crm:{},savedMsg:'',search:'',showExcluded:false,nameOk:false,busy:false};
-var _blPdfJs=null;
-function blLoadPdfJs(){
-  if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);
-  if(_blPdfJs)return _blPdfJs;
-  var base='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
-  _blPdfJs=new Promise(function(res,rej){var sc=document.createElement('script');sc.src=base+'pdf.min.js';
-    sc.onload=function(){if(!window.pdfjsLib){_blPdfJs=null;rej(new Error('pdf.js missing'));return;}window.pdfjsLib.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.js';res(window.pdfjsLib);};
-    sc.onerror=function(){_blPdfJs=null;rej(new Error('Could not load the PDF reader'));};document.head.appendChild(sc);});
-  return _blPdfJs;
-}
-async function blReadPdf(file){
-  var lib=await blLoadPdfJs();
-  var buf=await file.arrayBuffer();
-  var doc=await lib.getDocument({data:new Uint8Array(buf)}).promise;
-  var lines=[];
-  for(var p=1;p<=doc.numPages;p++){var pg=await doc.getPage(p);var tc=await pg.getTextContent();lines=lines.concat(blGroupLines(tc.items,p));}
-  return {lines:lines,pages:doc.numPages};
-}
-function blMoney(n){var v=Math.round((n||0)*100)/100;var s=Math.abs(v).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');return (v<0?'-$':'$')+s;}
-function blCase(){return blState.caseId?cases.find(function(c){return c.id===blState.caseId}):null;}
-function blCaseRef(c){return c&&c.sourceRefId?refs.find(function(r){return r.id===c.sourceRefId}):null;}
-function blNameTokens(n){return String(n||'').toLowerCase().replace(/[^a-z\s,]/g,' ').split(/[\s,]+/).filter(function(w){return w.length>1});}
-function blNameMatch(a,b){var A=blNameTokens(a),B=blNameTokens(b);if(!A.length||!B.length)return false;var hit=A.filter(function(w){return B.indexOf(w)!==-1}).length;return hit>=Math.min(2,A.length,B.length);}
-
-function renderCmLedgers(el){blDraw(el);}
-function blStartForCase(id){blReset();blState.caseId=id;cmNav('cm-ledgers');}
-function blReset(){blState={caseId:null,files:[],items:[],notes:[],hdr:null,crm:{},savedMsg:'',search:blState.search||'',showExcluded:false,nameOk:false,busy:false};}
-function blRedraw(){var el=document.getElementById('sec-cm-ledgers');if(el)blDraw(el);}
-
-function blDraw(el){
-  var c=blCase();
-  var h='<div style="display:flex;align-items:center;gap:14px;margin-bottom:4px;flex-wrap:wrap"><div class="page-title" style="margin-bottom:0">Billing Ledgers</div>'+(c?'<div style="margin-left:auto"><button class="btn-cancel" onclick="blReset();blRedraw()" style="font-size:11px;padding:6px 14px">Start Over</button></div>':'')+'</div>';
-  h+='<div class="page-subtitle">Pull the patient\'s ledger from <strong>RXNT</strong> (PI / MVA) and/or <strong>daisyBill</strong> (WC), upload the PDF(s), review, then download the CarePath ledger for the law firm. Files are read in your browser and are not stored.</div>';
-  // Step 1 — case
-  h+='<div class="bl-card"><div class="bl-step">1</div><div class="bl-body"><div class="bl-h">Case</div>';
-  if(!c){
-    h+='<input class="search-input" id="blSearch" style="width:100%;max-width:420px" placeholder="Search patient name…" value="'+esc(blState.search)+'" oninput="blState.search=this.value;blDrawCaseList()">';
-    h+='<div id="blCaseList"></div>';
-  } else {
-    var r=blCaseRef(c);
-    h+='<div class="bl-case"><strong>'+esc(c.patientName)+'</strong><span>'+esc(c.caseType||'')+'</span><span>DOI '+fmtDate(c.doi)+'</span><span>'+esc((r&&r.lawFirm)||c.lawFirm||'No law firm')+'</span><span>'+esc(c.status||'')+'</span><a onclick="blReset();blRedraw()">Change</a></div>';
-  }
-  h+='</div></div>';
-  if(c){
-    // Step 2 — files
-    h+='<div class="bl-card"><div class="bl-step">2</div><div class="bl-body"><div class="bl-h">Source ledgers</div>';
-    h+='<label class="bl-drop" ondragover="event.preventDefault();this.classList.add(\'on\')" ondragleave="this.classList.remove(\'on\')" ondrop="event.preventDefault();this.classList.remove(\'on\');blAddFiles(event.dataTransfer.files)"><input type="file" accept="application/pdf,.pdf" multiple style="display:none" onchange="blAddFiles(this.files);this.value=\'\'">'+(blState.busy?'Reading…':'<strong>Drop PDF ledgers here</strong> or click to choose — RXNT patient ledger and/or daisyBill Bills Ledger')+'</label>';
-    blState.files.forEach(function(f,i){
-      var p=f.parsed,ok=p&&p.check&&p.check.ok;
-      var pname=p?p.patient.name:'';var nm=p?blNameMatch(pname,c.patientName):false;
-      h+='<div class="bl-file"><div class="bl-file-top"><span class="bl-src '+(p?(p.source==='RXNT'?'rx':'db'):'bad')+'">'+(p?p.source:'Not recognized')+'</span><strong>'+esc(f.name)+'</strong>'+(p?'<span>Patient on file: <b style="color:'+(nm?'inherit':'var(--red)')+'">'+esc(pname||'—')+'</b></span>':'')+'<a onclick="blRemoveFile('+i+')">Remove</a></div>';
-      if(f.error)h+='<div class="bl-warn">'+esc(f.error)+'</div>';
-      if(p){
-        if(p.source==='RXNT')h+='<div class="bl-chk '+(ok?'ok':'bad')+'">'+(ok?'✓':'⚠')+' '+p.items.length+' line items · line balances '+blMoney(p.check.parsed)+' vs RXNT amount due '+(p.check.source==null?'(not found)':blMoney(p.check.source))+'</div>';
-        else h+='<div class="bl-chk '+(ok?'ok':'bad')+'">'+(ok?'✓':'⚠')+' '+p.bills.length+' bills · charges '+blMoney(p.check.parsed)+' / paid '+blMoney(p.check.parsedPaid)+' vs daisyBill summary '+(p.check.source==null?'(not found)':blMoney(p.check.source)+' / '+blMoney(p.check.sourcePaid))+'</div>';
-        p.warnings.forEach(function(w){h+='<div class="bl-warn">⚠ '+esc(w)+'</div>';});
-      }
-      h+='</div>';
-    });
-    var mism=blState.files.filter(function(f){return f.parsed&&!blNameMatch(f.parsed.patient.name,c.patientName)});
-    if(mism.length){
-      h+='<div class="bl-stop"><strong>Patient name on '+(mism.length===1?'a ledger':'some ledgers')+' does not match this case ('+esc(c.patientName)+').</strong> Sending another patient\'s ledger to a law firm is a privacy breach. Remove the file, or confirm it is the right patient: <label style="display:inline-flex;gap:6px;align-items:center;margin-left:6px;font-weight:600"><input type="checkbox" '+(blState.nameOk?'checked':'')+' onchange="blState.nameOk=this.checked;blRedraw()"> I verified this is the same patient</label></div>';
-    }
-    var dz=blState.files.map(function(f){return f.parsed&&f.parsed.claim}).filter(Boolean)[0];
-    if(dz&&dz.doi&&c.doi&&dz.doi!==c.doi)h+='<div class="bl-warn">⚠ daisyBill DOI '+fmtDate(dz.doi)+' differs from the case DOI '+fmtDate(c.doi)+'. Make sure this is the right claim.</div>';
-    h+='</div></div>';
-    // Step 3 — review
-    if(blState.items.length){h+=blReviewHtml(c,mism.length&&!blState.nameOk);}
-  }
-  h+=blHistoryHtml();
-  el.innerHTML=h;
-  if(!c)blDrawCaseList();
-}
-function blDrawCaseList(){
-  var box=document.getElementById('blCaseList');if(!box)return;
-  var s=(blState.search||'').trim().toLowerCase();
-  if(s.length<2){box.innerHTML='<div style="font-size:12px;color:var(--gray-600);margin-top:8px">Type at least 2 letters. You can also open a case and click <strong>🧾 Billing Ledger</strong>.</div>';return;}
-  var list=cases.filter(function(x){return (x.patientName||'').toLowerCase().indexOf(s)!==-1}).slice(0,15);
-  var h='<table class="tbl" style="margin-top:10px"><thead><tr><th>Patient</th><th>Type</th><th>DOI</th><th>Law Firm</th><th>Status</th><th>CM</th></tr></thead><tbody>';
-  if(!list.length)h+='<tr><td colspan="6" style="color:var(--gray-600);padding:14px">No matching cases.</td></tr>';
-  list.forEach(function(x){var r=blCaseRef(x);h+='<tr style="cursor:pointer" onclick="blState.caseId=\''+x.id+'\';blRedraw()"><td><strong>'+esc(x.patientName)+'</strong></td><td>'+esc(x.caseType||'')+'</td><td>'+fmtDate(x.doi)+'</td><td>'+esc((r&&r.lawFirm)||x.lawFirm||'—')+'</td><td>'+esc(x.status||'')+'</td><td>'+esc(x.assigned||'')+'</td></tr>';});
-  box.innerHTML=h+'</tbody></table>';
-}
-async function blAddFiles(fl){
-  var arr=Array.prototype.slice.call(fl||[]).filter(function(f){return /\.pdf$/i.test(f.name)||f.type==='application/pdf'});
-  if(!arr.length){alert('Upload the ledger as a PDF.');return;}
-  blState.busy=true;blRedraw();
-  for(var i=0;i<arr.length;i++){
-    var f=arr[i],rec={name:f.name,parsed:null,error:''};
-    try{
-      var rd=await blReadPdf(f);var kind=blDetect(rd.lines);
-      if(kind==='rxnt')rec.parsed=blParseRxnt(rd.lines);
-      else if(kind==='daisy')rec.parsed=blParseDaisy(rd.lines);
-      else rec.error='This PDF does not look like an RXNT patient ledger or a daisyBill Bills Ledger.'+(rd.lines.length<5?' It may be a scanned image — export the ledger directly from the system instead.':'');
-    }catch(e){console.error('ledger read',e);rec.error=/load the PDF reader/.test(e.message)?'Could not load the PDF reader (check your internet connection).':'Could not read this PDF: '+e.message;}
-    blState.files.push(rec);
-  }
-  blState.busy=false;blRebuild();blRedraw();
-}
-function blRemoveFile(i){blState.files.splice(i,1);blState.nameOk=false;blRebuild();blRedraw();}
-function blRebuild(){
-  var b=blBuildItems(blState.files);blState.items=b.items;blState.notes=b.notes;
-  var c=blCase(),r=blCaseRef(c)||{};
-  var dz=blState.files.map(function(f){return f.parsed&&f.parsed.claim?f.parsed:null}).filter(Boolean)[0];
-  var dzc=dz?dz.claim:{};var dzp=dz?dz.patient:{};
-  var prev=blState.hdr||{};
-  blState.hdr={
-    patient:prev.patient||c.patientName||'',
-    dob:prev.dob||c.dob||dzp.dob||'',
-    doi:prev.doi||c.doi||dzc.doi||'',
-    caseType:prev.caseType||c.caseType||'',
-    claimNo:prev.claimNo||r.claimNumber||dzc.number||'',
-    policyNo:prev.policyNo||r.policyNumber||'',
-    carrier:prev.carrier||r.insCarrier||(dzc.admin?blTitle(dzc.admin):''),
-    employer:prev.employer||dzc.employer||'',
-    attorney:prev.attorney||r.attorney||c.attorney||'',
-    lawFirm:prev.lawFirm||r.lawFirm||c.lawFirm||'',
-    date:prev.date||today()
-  };
-  blState.crm=blCrmVals(c);
-  if(dzc.number&&r.claimNumber&&dzc.number.replace(/\W/g,'').toLowerCase()!==String(r.claimNumber).replace(/\W/g,'').toLowerCase())blState.notes.push('WARNING: daisyBill claim # '+dzc.number+' differs from the claim # in the CRM ('+r.claimNumber+').');
-}
-function blReviewHtml(c,blocked){
-  var it=blState.items,t=blTotals(it),hd=blState.hdr,ex=it.filter(function(i){return !i.include}).length;
-  var h='<div class="bl-card"><div class="bl-step">3</div><div class="bl-body"><div class="bl-h">Review &amp; download</div>';
-  var f=function(k,l,type,list){return '<label class="bl-f"><span>'+l+'</span><input class="search-input" type="'+(type||'text')+'" value="'+esc(hd[k]||'')+'"'+(list?' list="'+list+'"':'')+' oninput="blState.hdr.'+k+'=this.value;blDrawSaveNote()"></label>';};
-  var mva=blIsMva(hd.caseType);
-  h+='<div class="bl-grid">'+f('patient','Patient')+f('dob','Date of birth','date')+f('doi','Date of injury','date')+f('caseType','Case type')+f('claimNo','Claim #')+(mva||hd.policyNo?f('policyNo','Policy #'):'')+f('carrier',blCarrierLabel(hd.caseType))+(blIsWc(hd.caseType)||hd.employer?f('employer','Employer'):'')+f('attorney','Attorney')+f('lawFirm','Law firm','text','blFirmList')+f('date','Statement date','date')+'</div>';
-  h+='<datalist id="blFirmList">'+(typeof getAllLawFirms==='function'?getAllLawFirms():[]).map(function(x){return '<option value="'+esc(x)+'">'}).join('')+'</datalist>';
-  if(blState.savedMsg)h+='<div class="bl-chk ok" style="margin:-4px 0 8px">✓ '+esc(blState.savedMsg)+'</div>';
-  h+='<div id="blSaveNote" style="margin:-4px 0 10px">'+blSaveNoteHtml(c)+'</div>';
-  h+='<div class="bl-kpis"><div><span>Total charges</span><b>'+blMoney(t.charge)+'</b></div><div><span>Payments received</span><b>'+blMoney(t.paid)+'</b></div><div><span>Adjustments</span><b>'+blMoney(t.adj)+'</b></div><div class="bal"><span>Balance due</span><b>'+blMoney(t.bal)+'</b></div></div>';
-  h+='<div style="font-size:11px;color:var(--gray-600);margin:-4px 0 10px">All dates of service on file: '+(t.first?fmtDate(t.first)+(t.last!==t.first?' – '+fmtDate(t.last):''):'—')+' · '+t.visitCount+' visit'+(t.visitCount===1?'':'s')+' · '+t.n+' service line'+(t.n===1?'':'s')+'</div>';
-  blState.notes.forEach(function(n){h+='<div class="'+(/^WARNING/.test(n)?'bl-warn':'bl-note')+'">'+esc(n)+'</div>';});
-  h+='<div style="display:flex;gap:10px;align-items:center;margin:12px 0 8px;flex-wrap:wrap"><label style="font-size:12px;display:flex;gap:6px;align-items:center"><input type="checkbox" '+(blState.showExcluded?'checked':'')+' onchange="blState.showExcluded=this.checked;blRedraw()"> Show '+ex+' line'+(ex===1?'':'s')+' left off</label><span style="font-size:11px;color:var(--gray-600)">Uncheck a line to leave it off. Click a WC bill status to switch Closed / Open.</span>';
-  h+='<button class="btn-primary" style="margin-left:auto;font-size:12px;padding:8px 18px;background:var(--teal)'+(blocked||!t.n?';opacity:.45;pointer-events:none':'')+'" onclick="blDownload()">⬇ Download Ledger PDF</button></div>';
-  h+='<div class="table-scroll" style="max-height:560px;overflow:auto;border:1px solid var(--gray-200);border-radius:10px"><table class="tbl bl-tbl"><thead><tr><th></th><th>DOS</th><th>Source</th><th>Code</th><th>Service</th><th>Provider</th><th class="n">Charges</th><th class="n">Payments</th><th class="n">Adj.</th><th class="n">Balance</th><th>Status / paid on</th></tr></thead><tbody>';
-  it.forEach(function(i){
-    if(!i.include&&!blState.showExcluded)return;
-    var st=i.src==='daisyBill'?'<a class="bl-st '+(i.closed?'c':'o')+'" onclick="blToggleBill(\''+i.billId+'\')">'+(i.closed?'Closed':'Open')+'</a>':(i.payments.length?esc(i.payments.map(function(p){return fmtDate(p.date)}).join(', ')):'');
-    h+='<tr class="'+(i.include?'':'off')+'"><td><input type="checkbox" '+(i.include?'checked':'')+' onchange="blToggle(\''+i.key+'\')"></td><td>'+fmtDate(i.dos)+'</td><td><span class="bl-src '+(i.src==='RXNT'?'rx':'db')+'">'+i.src+'</span> <span style="color:var(--gray-600);font-size:10px">'+esc(i.ref)+'</span></td><td>'+esc(i.code)+'</td><td>'+esc(i.desc||'—')+(i.units>1?' <span style="color:var(--gray-600)">×'+i.units+'</span>':'')+(i.reason?'<div style="font-size:10px;color:var(--gold)">'+esc(i.reason)+'</div>':'')+'</td><td>'+esc(i.provider||'—')+'</td><td class="n">'+blMoney(i.charge)+'</td><td class="n">'+blMoney(i.paid)+'</td><td class="n">'+blMoney(i.adj)+'</td><td class="n"><b>'+blMoney(i.bal)+'</b></td><td>'+st+'</td></tr>';
-  });
-  h+='</tbody></table></div></div></div>';
-  return h;
-}
-function blToggle(key){var i=blState.items.find(function(x){return x.key===key});if(i){i.include=!i.include;if(i.include)i.reason='';}blRedraw();}
-function blToggleBill(id){blState.items.forEach(function(i){if(i.billId===id){i.closed=!i.closed;i.status=i.closed?'Closed':'Open';blApplyStatus(i);}});blRedraw();}
-function blHistoryHtml(){
-  var rows=[];
-  (cases||[]).forEach(function(c){(c.taskLog||[]).forEach(function(e){if(e.task==='Billing Ledger Generated')rows.push({c:c,e:e});});});
-  if(!rows.length)return '';
-  rows.sort(function(a,b){return (b.e.date||'').localeCompare(a.e.date||'')});
-  var h='<div class="table-card" style="margin-top:18px"><div class="table-header"><h3>Recently generated</h3></div><div class="table-scroll"><table class="tbl"><thead><tr><th>Date</th><th>Patient</th><th>Type</th><th>Sources</th><th class="n">Charges</th><th class="n">Balance due</th><th>By</th></tr></thead><tbody>';
-  rows.slice(0,25).forEach(function(x){var d=x.e.ledger||{};h+='<tr style="cursor:pointer" onclick="showCmDetail(\''+x.c.id+'\')"><td>'+fmtDate(x.e.date)+'</td><td><strong>'+esc(x.c.patientName)+'</strong></td><td>'+esc(x.c.caseType||'')+'</td><td>'+esc(d.sources||'')+'</td><td class="n">'+(d.charge!=null?blMoney(d.charge):'—')+'</td><td class="n">'+(d.bal!=null?blMoney(d.bal):'—')+'</td><td>'+esc(x.e.by||'')+'</td></tr>';});
-  return h+'</tbody></table></div></div>';
-}
-
-// ── branded PDF ──
-function blFileName(hd){var n=String(hd.patient||'Patient').split(',').map(function(s){return s.trim()}).filter(Boolean).join('_').replace(/[^A-Za-z0-9_\-]/g,'');return n+(hd.doi?'_DOI-'+hd.doi:'')+'_Billing_Ledger.pdf';}
-function blLogo(){var im=document.querySelector('#loginScreen img[src^="data:image/png"]');return im?im.getAttribute('src'):null;}
-async function blDownload(){
-  var c=blCase();if(!c)return;
-  var items=blState.items.filter(function(i){return i.include});if(!items.length){alert('No lines selected.');return;}
-  try{var JsPDF=await npiLoadPdfLib();}catch(e){alert('Could not load the PDF tool (check your internet connection).');return;}
-  var hd=blState.hdr,t=blTotals(blState.items);
-  var doc=blBuildPdf(JsPDF,hd,items,t,blLogo());
-  doc.save(blFileName(hd));
-  // log once per case per user per day
-  var by=(typeof currentUser!=='undefined'&&currentUser)||null,dt=today();
-  var srcs=[];items.forEach(function(i){if(srcs.indexOf(i.src)===-1)srcs.push(i.src);});
-  var info={sources:srcs.join(' + '),charge:t.charge,paid:t.paid,adj:t.adj,bal:t.bal,dosFrom:t.first,dosTo:t.last};
-  var ex=(c.taskLog||[]).find(function(e){return e.task==='Billing Ledger Generated'&&e.date===dt&&e.by===by});
-  if(ex){ex.ledger=info;try{if(_useNewTables)_dbPatch('cases',c.id,{task_log:c.taskLog});else _legacySave('cp11_cases',cases);}catch(e){}}
-  else _logCmTask(c,'Billing Ledger Generated',{ledger:info});
-  blSaveBack(c);
-  blRedraw();
-}
-function blBuildPdf(JsPDF,hd,items,t,logo){
-  var S=typeof npiPdfSafe==='function'?npiPdfSafe:function(x){return String(x==null?'':x)};
-  var doc=new JsPDF({unit:'pt',format:'letter'});
-  var W=612,H=792,M=40,CW=W-2*M,y=0;
-  var NAVY=[48,80,143],SKY=[63,167,224],INK=[26,25,22],MUTE=[110,110,110],SHADE=[244,247,251],LINE=[220,224,232];
-  var D=function(iso){if(!iso)return'';var p=String(iso).split('-');return p.length===3?p[1]+'/'+p[2]+'/'+p[0]:iso;};
-  var $=function(n){return blMoney(n)};
-  var fill=function(c){doc.setFillColor(c[0],c[1],c[2])},txt=function(c){doc.setTextColor(c[0],c[1],c[2])},draw=function(c){doc.setDrawColor(c[0],c[1],c[2])};
-  // columns
-  var C=[{k:'dos',l:'Date',w:52},{k:'code',l:'Code',w:46},{k:'desc',l:'Service',w:150},{k:'prov',l:'Provider',w:64},{k:'charge',l:'Charges',w:56,r:1},{k:'paid',l:'Payments',w:56,r:1},{k:'adj',l:'Adjustments',w:58,r:1},{k:'bal',l:'Balance',w:50,r:1}];
-  var cx=[];var acc=M;C.forEach(function(c){cx.push(acc);acc+=c.w;});
-  function pageTop(first){
-    fill(NAVY);doc.rect(0,0,W,5,'F');fill(SKY);doc.rect(0,5,W,2,'F');
-    if(first){
-      if(logo){try{doc.addImage(logo,'PNG',M,22,109,48);}catch(e){logo=null;}}
-      if(!logo){doc.setFont('helvetica','bold');doc.setFontSize(16);txt(NAVY);doc.text('CAREPATH',M,50);doc.setFont('helvetica','normal');doc.setFontSize(7);txt(MUTE);doc.text('INJURY CENTERS OF PENNSYLVANIA',M,61);}
-      doc.setFont('helvetica','bold');doc.setFontSize(17);txt(NAVY);doc.text('Patient Billing Ledger',W-M,44,{align:'right'});
-      doc.setFont('helvetica','normal');doc.setFontSize(9);txt(MUTE);doc.text('CarePath Injury Centers of Pennsylvania',W-M,58,{align:'right'});
-      doc.text('Statement date: '+D(hd.date),W-M,70,{align:'right'});
-      draw(NAVY);doc.setLineWidth(1.2);doc.line(M,82,W-M,82);y=98;
-    } else {
-      doc.setFont('helvetica','bold');doc.setFontSize(10);txt(NAVY);doc.text('Patient Billing Ledger',M,30);
-      doc.setFont('helvetica','normal');doc.setFontSize(9);txt(MUTE);doc.text(S(hd.patient+(hd.doi?'   DOI '+D(hd.doi):'')),W-M,30,{align:'right'});
-      draw(LINE);doc.setLineWidth(0.6);doc.line(M,38,W-M,38);y=52;
-    }
-  }
-  var brk=false;function ensure(hh,headFn){if(y+hh>H-50){doc.addPage();pageTop(false);if(headFn)headFn();brk=true;}}
-  function field(label,val,x,yy,w){doc.setFont('helvetica','bold');doc.setFontSize(7);txt(MUTE);doc.text(label.toUpperCase(),x,yy);doc.setFont('helvetica','normal');doc.setFontSize(9.5);txt(INK);var ln=doc.splitTextToSize(S(val||'-'),w);doc.text(ln[0],x,yy+12);if(ln[1])doc.text(ln[1]+(ln.length>2?'...':''),x,yy+23);}
-  pageTop(true);
-  // case block
-  var col=CW/3;
-  var isWC=blIsWc(hd.caseType);
-  var F=[['Patient',hd.patient],['Date of birth',D(hd.dob)],['Date of injury',D(hd.doi)],['Case type',blIsMva(hd.caseType)?'PI':hd.caseType],['Claim #',hd.claimNo]];
-  if(hd.policyNo)F.push(['Policy #',hd.policyNo]);
-  F.push([blCarrierLabel(hd.caseType),hd.carrier]);
-  if(hd.employer)F.push(['Employer',hd.employer]);
-  if(hd.attorney)F.push(['Attorney',hd.attorney]);
-  if(hd.lawFirm)F.push(['Law firm',hd.lawFirm]);
-  F.forEach(function(f,i){field(f[0],f[1],M+(i%3)*col,y+(Math.floor(i/3))*36,col-12);});
-  y+=Math.ceil(F.length/3)*36+4;
-  // summary boxes
-  var bw=(CW-18)/4,bx=[M,M+bw+6,M+2*(bw+6),M+3*(bw+6)];
-  var K=[['Total charges',t.charge],['Payments received',t.paid],['Adjustments',t.adj],['Balance due',t.bal]];
-  K.forEach(function(k,i){var last=i===3;if(last)fill(NAVY);else fill(SHADE);doc.roundedRect(bx[i],y,bw,46,4,4,'F');
-    doc.setFont('helvetica','bold');doc.setFontSize(7);if(last)doc.setTextColor(255,255,255);else txt(MUTE);doc.text(k[0].toUpperCase(),bx[i]+10,y+15);
-    doc.setFontSize(15);if(last)doc.setTextColor(255,255,255);else txt(NAVY);doc.text($(k[1]),bx[i]+10,y+35);});
-  y+=66;
-  // line items
-  doc.setFont('helvetica','bold');doc.setFontSize(11);txt(NAVY);doc.text('Itemized Charges',M,y);y+=8;
-  function tableHead(){fill(NAVY);doc.rect(M,y,CW,16,'F');doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.setTextColor(255,255,255);C.forEach(function(c,i){if(c.r)doc.text(c.l,cx[i]+c.w-4,y+11,{align:'right'});else doc.text(c.l,cx[i]+4,y+11);});y+=16;}
-  tableHead();
-  var groups=[],gm={};items.forEach(function(i){if(!gm[i.dos]){gm[i.dos]={dos:i.dos,rows:[]};groups.push(gm[i.dos]);}gm[i.dos].rows.push(i);});
-  groups.forEach(function(g,gi){
-    g.rows.forEach(function(i,ri){
-      doc.setFont('helvetica','normal');doc.setFontSize(8);
-      var desc=(i.desc||'')+(i.units>1?' (x'+(i.units%1?i.units:i.units.toFixed(0))+')':'');
-      var dl=doc.splitTextToSize(S(desc||'—'),C[2].w-8);var rh=Math.max(14,dl.length*9.5+4.5);
-      ensure(rh,tableHead);
-      if(gi%2===0){fill(SHADE);doc.rect(M,y,CW,rh,'F');}
-      txt(INK);
-      if(ri===0||brk){brk=false;doc.setFont('helvetica','bold');doc.text(D(i.dos),cx[0]+4,y+10);doc.setFont('helvetica','normal');}
-      doc.text(S(i.code),cx[1]+4,y+10);
-      doc.text(dl,cx[2]+4,y+10);
-      doc.text(doc.splitTextToSize(S(i.provider||''),C[3].w-6)[0]||'',cx[3]+4,y+10);
-      doc.text($(i.charge),cx[4]+C[4].w-4,y+10,{align:'right'});
-      doc.text($(i.paid),cx[5]+C[5].w-4,y+10,{align:'right'});
-      doc.text($(i.adj),cx[6]+C[6].w-4,y+10,{align:'right'});
-      doc.setFont('helvetica','bold');doc.text($(i.bal),cx[7]+C[7].w-4,y+10,{align:'right'});
-      y+=rh;
-    });
-  });
-  ensure(20);
-  draw(NAVY);doc.setLineWidth(1);doc.line(M,y,W-M,y);
-  doc.setFont('helvetica','bold');doc.setFontSize(8.5);txt(NAVY);doc.text('Totals',cx[0]+4,y+12);
-  [[4,t.charge],[5,t.paid],[6,t.adj],[7,t.bal]].forEach(function(p){doc.text($(p[1]),cx[p[0]]+C[p[0]].w-4,y+12,{align:'right'});});
-  y+=38;
-  // payments received
-  var pay={},porder=[];
-  items.forEach(function(i){(i.payments||[]).forEach(function(p){var k=(p.date||'')+'|'+(p.num||'')+'|'+(p.payer||'');if(!pay[k]){pay[k]={date:p.date,num:p.num,payer:p.payer,method:p.method,amount:0};porder.push(k);}pay[k].amount+=p.amount||0;});});
-  var dbPaid=Math.round(items.filter(function(i){return i.src==='daisyBill'}).reduce(function(s,i){return s+i.paid},0)*100)/100;
-  if(porder.length||dbPaid){
-    ensure(60);
-    doc.setFont('helvetica','bold');doc.setFontSize(11);txt(NAVY);doc.text('Payments Received',M,y);y+=8;
-    var P=[{l:'Payment date',w:80},{l:'Paid by',w:230},{l:'Check / reference #',w:100},{l:'Method',w:60},{l:'Amount',w:62,r:1}];
-    var px=[];acc=M;P.forEach(function(c){px.push(acc);acc+=c.w;});
-    var phead=function(){fill(NAVY);doc.rect(M,y,CW,16,'F');doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.setTextColor(255,255,255);P.forEach(function(c,i){if(c.r)doc.text(c.l,px[i]+c.w-4,y+11,{align:'right'});else doc.text(c.l,px[i]+4,y+11);});y+=16;};
-    phead();
-    porder.sort(function(a,b){return a.localeCompare(b)});
-    var rows=porder.map(function(k){var p=pay[k];return [D(p.date),blTitle(p.payer),p.num||'',p.method||'',p.amount];});
-    if(dbPaid)rows.push(['Various',hd.carrier||'Workers\' compensation carrier','Per itemized charges','',dbPaid]);
-    rows.forEach(function(r,ri){ensure(14,phead);if(ri%2===0){fill(SHADE);doc.rect(M,y,CW,14,'F');}doc.setFont('helvetica','normal');doc.setFontSize(8);txt(INK);
-      for(var j=0;j<4;j++)doc.text(doc.splitTextToSize(S(r[j]),P[j].w-6)[0]||'',px[j]+4,y+10);
-      doc.text($(r[4]),px[4]+P[4].w-4,y+10,{align:'right'});y+=14;});
-    ensure(18);draw(NAVY);doc.setLineWidth(1);doc.line(M,y,W-M,y);doc.setFont('helvetica','bold');doc.setFontSize(8.5);txt(NAVY);doc.text('Total payments',px[0]+4,y+12);doc.text($(t.paid),px[4]+P[4].w-4,y+12,{align:'right'});y+=26;
-  }
-  if(items.some(function(i){return i.src==='daisyBill'})||isWC){
-    ensure(30);doc.setFont('helvetica','normal');doc.setFontSize(8);txt(MUTE);
-    doc.splitTextToSize('Workers\' compensation charges are paid according to the Pennsylvania Workers\' Compensation medical fee schedule. Adjustments shown on workers\' compensation services are fee schedule reductions and are not billable to the patient.',CW).forEach(function(l){doc.text(l,M,y);y+=10;});
-  }
-  // footer
-  var n=doc.getNumberOfPages();
-  for(var p=1;p<=n;p++){doc.setPage(p);draw(LINE);doc.setLineWidth(0.6);doc.line(M,H-34,W-M,H-34);doc.setFont('helvetica','normal');doc.setFontSize(7.5);txt(MUTE);
-    doc.text('CarePath Injury Centers of Pennsylvania  |  Confidential patient billing information',M,H-22);doc.text('Page '+p+' of '+n,W-M,H-22,{align:'right'});}
-  return doc;
-}
-
-function blIsWc(t){return /^\s*(WC|work)/i.test(t||'');}
-function blIsMva(t){return /MVA|auto/i.test(t||'');}
-function blCarrierLabel(t){return blIsWc(t)?'Claims administrator / carrier':blIsMva(t)?'Auto carrier':'Insurance carrier';}
-// CRM values the ledger fields can be saved back to (linked referral)
-var BL_BACK=[['claimNo','claimNumber','Claim #'],['policyNo','policyNumber','Policy #'],['carrier','insCarrier','Carrier'],['attorney','attorney','Attorney'],['lawFirm','lawFirm','Law firm']];
-function blCrmVals(c){var r=blCaseRef(c),o={};BL_BACK.forEach(function(b){o[b[0]]=r?String(r[b[1]]||'').trim():'';});return o;}
-function blSame(a,b){return String(a||'').replace(/[^a-z0-9]/gi,'').toLowerCase()===String(b||'').replace(/[^a-z0-9]/gi,'').toLowerCase();}
-function blSaveNoteHtml(c){
-  var r=blCaseRef(c),hd=blState.hdr||{},crm=blState.crm||{},add=[],diff=[];
-  BL_BACK.forEach(function(b){var v=String(hd[b[0]]||'').trim();if(!v)return;if(!crm[b[0]])add.push(b[2]);else if(!blSame(v,crm[b[0]]))diff.push(b[2]+' (CRM: '+crm[b[0]]+')');});
-  var h='';
-  if(!r){if(add.length)h+='<div class="bl-note">This case has no linked referral, so what you enter here is used on this ledger only.</div>';return h;}
-  if(add.length)h+='<div class="bl-note" style="color:var(--navy)">On download, these will be saved to the referral (currently blank in the CRM): <strong>'+esc(add.join(', '))+'</strong></div>';
-  if(diff.length)h+='<div class="bl-warn">⚠ Different from the CRM: '+esc(diff.join('; '))+'. The ledger uses what is entered here; the CRM is not changed.</div>';
-  return h;
-}
-function blDrawSaveNote(){var el=document.getElementById('blSaveNote');if(el)el.innerHTML=blSaveNoteHtml(blCase());}
-function blSaveBack(c){
-  var r=blCaseRef(c);if(!r)return;
-  var hd=blState.hdr||{},patch={},saved=[];
-  BL_BACK.forEach(function(b){var v=String(hd[b[0]]||'').trim();if(!v||String(r[b[1]]||'').trim())return;r[b[1]]=v;patch[_refMap[b[1]]]=v;saved.push(b[2]+': '+v);});
-  if(!saved.length)return;
-  if(patch.law_firm&&typeof dupRegister==='function')dupRegister('firm',patch.law_firm);
-  if(!Array.isArray(r.updateLog))r.updateLog=[];
-  r.updateLog.push({date:today(),method:'System',summary:'Added from billing ledger by '+((typeof currentUser!=='undefined'&&currentUser)||'CM')+' \u2014 '+saved.join('; ')});
-  patch.update_log=r.updateLog;
-  _markModified(r.id);
-  if(_useNewTables)_dbPatch('referrals',r.id,patch);else _legacySave('cp11_refs',refs);
-  // keep the case's own attorney / law firm in step, only where the case is blank
-  var cp={};if(patch.attorney&&!String(c.attorney||'').trim()){c.attorney=patch.attorney;cp.attorney=patch.attorney;}if(patch.law_firm&&!String(c.lawFirm||'').trim()){c.lawFirm=patch.law_firm;cp.law_firm=patch.law_firm;}
-  if(Object.keys(cp).length){_markModified(c.id);if(_useNewTables)_dbPatch('cases',c.id,cp);else _legacySave('cp11_cases',cases);}
-  blState.crm=blCrmVals(c);
-  blState.savedMsg='Saved to the referral: '+saved.join('; ');
-}
-
 </script>
 </body>
 </html>
