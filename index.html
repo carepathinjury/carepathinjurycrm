@@ -429,7 +429,7 @@
     <div class="nav-item" id="crmNavMgrDash" data-page="crm-mgr-dash" onclick="openCrmMgrDash()" style="display:none"><div class="nav-icon">🔒</div> Manager Analytics</div>
     <div class="nav-item" id="crmNavMgrMetrics" data-page="crm-mgr-metrics" onclick="promptPIN('crm-mgr-metrics')" style="display:none"><div class="nav-icon">🔒</div> Team Metrics</div>
   </div>
-  <div class="sidebar-footer"><p>CarePath Injury Centers<br>Internal CRM · Confidential<br>build 2026-12-08-np-intake</p></div>
+  <div class="sidebar-footer"><p>CarePath Injury Centers<br>Internal CRM · Confidential<br>build 2026-12-08b-np-intake</p></div>
 </nav>
 <div class="main-content" id="crmMain">
   <div class="section active" id="sec-crm-dashboard"></div>
@@ -476,7 +476,7 @@
     <div class="nav-item" id="cmNavMyMetrics" data-page="cm-my-metrics" onclick="cmNav('cm-my-metrics')"><div class="nav-icon">📈</div> My Metrics</div>
     <div class="nav-item" id="cmNavMgrDash" data-page="cm-mgr-dash" onclick="promptPIN('cm-mgr-dash')" style="display:none"><div class="nav-icon">🔒</div> Manager View</div>
   </div>
-  <div class="sidebar-footer"><p>CarePath Injury Centers<br>Case Management · Confidential<br>build 2026-12-08-np-intake</p></div>
+  <div class="sidebar-footer"><p>CarePath Injury Centers<br>Case Management · Confidential<br>build 2026-12-08b-np-intake</p></div>
 </nav>
 <div class="main-content" id="cmMain">
   <div class="section active" id="sec-cm-dashboard"></div>
@@ -509,7 +509,7 @@
     <div class="nav-item" data-page="mkt-report" onclick="mktNav('mkt-report')"><div class="nav-icon">📄</div> Weekly Snapshot</div>
     <div class="nav-item" data-page="mkt-analytics" onclick="mktNav('mkt-analytics')"><div class="nav-icon">📊</div> Analytics</div>
   </div>
-  <div class="sidebar-footer"><p>CarePath Injury Centers<br>Marketing · Confidential<br>build 2026-12-08-np-intake</p></div>
+  <div class="sidebar-footer"><p>CarePath Injury Centers<br>Marketing · Confidential<br>build 2026-12-08b-np-intake</p></div>
 </nav>
 <div class="main-content" id="mktMain">
   <div class="section active" id="sec-mkt-pipeline"></div>
@@ -547,7 +547,7 @@
     <div class="nav-item" id="psrNavMyMetrics" data-page="psr-my-metrics" onclick="psrNav('psr-my-metrics')"><div class="nav-icon">📈</div> My Metrics</div>
     <div class="nav-item" id="psrNavMgrDash" data-page="psr-mgr-dash" onclick="promptPIN('psr-mgr-dash')" style="display:none"><div class="nav-icon">🔒</div> Manager View</div>
   </div>
-  <div class="sidebar-footer"><p>CarePath Injury Centers<br>Patient Services · Confidential<br>build 2026-12-08-np-intake</p></div>
+  <div class="sidebar-footer"><p>CarePath Injury Centers<br>Patient Services · Confidential<br>build 2026-12-08b-np-intake</p></div>
 </nav>
 <div class="main-content" id="psrMain">
   <div class="section active" id="sec-psr-dashboard"></div>
@@ -587,7 +587,7 @@
     <div class="nav-section-label">Metrics</div>
     <div class="nav-item" id="njmvaNavMgrDash" data-page="njmva-analytics" onclick="if(currentUser==='Manager'||userRole==='nj_mva'||_isExec()){njmvaNav('njmva-analytics')}else{promptPIN('njmva-analytics')}" style="display:none"><div class="nav-icon">📊</div> Analytics</div>
   </div>
-  <div class="sidebar-footer"><p>CarePath Injury Centers<br>NJ MVA Pre-Certification · Confidential<br>build 2026-12-08-np-intake</p></div>
+  <div class="sidebar-footer"><p>CarePath Injury Centers<br>NJ MVA Pre-Certification · Confidential<br>build 2026-12-08b-np-intake</p></div>
 </nav>
 <div class="main-content" id="njmvaMain">
   <div class="section active" id="sec-njmva-dashboard"></div>
@@ -1133,7 +1133,7 @@
 </div>
 
 <script>
-console.log('CarePath CRM build: 2026-12-08-np-intake');
+console.log('CarePath CRM build: 2026-12-08b-np-intake');
 // ══════════════════════════════════════════════════════════════════════
 // CORE DATA
 // ══════════════════════════════════════════════════════════════════════
@@ -2392,7 +2392,7 @@ function loadRecordsData(arr){
 // ══════════════════════════════════════════════════════════════════════
 let currentUser = null;
 let currentEmail = '';
-const BUILD_VERSION='2026-12-08-np-intake';
+const BUILD_VERSION='2026-12-08b-np-intake';
 try{console.log('%cCarePath build: '+BUILD_VERSION,'color:#1a7f7a;font-weight:700');}catch(e){}
 let userRole = null; // 'scheduler','case_mgr','marketing','manager'
 let managerUnlocked = false;
@@ -8729,7 +8729,7 @@ var CLIN_MEDS={advil:'Advil',tylenol:'Tylenol',motrin:'Motrin',aleve:'Aleve',fle
   tramadol:'tramadol',percocet:'Percocet',vicodin:'Vicodin',gabapentin:'gabapentin',neurontin:'Neurontin',lyrica:'Lyrica',meloxicam:'meloxicam',cyclobenzaprine:'cyclobenzaprine',
   tizanidine:'tizanidine',zanaflex:'Zanaflex',robaxin:'Robaxin',medrol:'Medrol',prednisone:'prednisone',lidocaine:'lidocaine',voltaren:'Voltaren',celebrex:'Celebrex',toradol:'Toradol',
   norco:'Norco',oxycodone:'oxycodone',ultram:'Ultram',baclofen:'baclofen',methocarbamol:'methocarbamol',diclofenac:'diclofenac',lisinopril:'lisinopril',metformin:'metformin'};
-var CLIN_LEAD=/^(was|were|is|am|felt|feel|feels|had|has|have|got|get|hit|fell|went|slipped|tripped|twisted|injured|hurt|hurts|lifted|bent|struck|stepped|landed|turned|pulled|pushed|reached|noticed|started|began|cannot|can't|could not|did not|does not|do not|lost)\b/i;
+var CLIN_LEAD=/^(saw|seen|was|were|is|am|felt|feel|feels|had|has|have|got|get|hit|fell|went|slipped|tripped|twisted|injured|hurt|hurts|lifted|bent|struck|stepped|landed|turned|pulled|pushed|reached|noticed|started|began|cannot|can't|could not|did not|does not|do not|lost)\b/i;
 var CLIN_PHRASE=[
   [/\bnite\b/gi,'night'],[/\btonite\b/gi,'tonight'],[/\b1x\b/gi,'once'],[/\b2x\b/gi,'twice'],[/\b3x\b/gi,'three times'],[/\b4x\b/gi,'four times'],
   [/[,;]?\s+(?:and\s+)?they\s+(?:gave|prescribed)\s+(?:me|him|her)\s+/gi,' and I was prescribed '],
@@ -8751,11 +8751,27 @@ var CLIN_VERB3={feel:'feels',need:'needs',get:'gets',go:'goes',work:'works',walk
 
 var CLIN_KEEP={underwent:1,slid:1,struck:1,tore:1,threw:1,wore:1,swung:1,spun:1,stuck:1,brought:1,became:1,gave:1,sent:1,let:1,set:1,quit:1,read:1,led:1,met:1,paid:1,lay:1,laid:1,rode:1,shook:1,forgot:1,found:1,held:1,used:1,was:1,were:1,went:1,fell:1,hit:1,felt:1,had:1,got:1,took:1,saw:1,did:1,came:1,ran:1,made:1,said:1,told:1,thought:1,bent:1,broke:1,caught:1,could:1,would:1,should:1,can:1,will:1,may:1,might:1,must:1,also:1,still:1,just:1,never:1,always:1,usually:1,only:1,really:1,then:1,now:1,hurt:1,put:1,cut:1,lost:1,left:1,stood:1,sat:1,woke:1,drove:1,began:1,heard:1,knew:1,kept:1,even:1,already:1,often:1,again:1,too:1,not:1,and:1,but:1,or:1,to:1};
 function clinConj(v){if(CLIN_VERB3[v])return CLIN_VERB3[v];if(CLIN_KEEP[v]||/(ed|ly|s|ing)$/.test(v)||v.length<2)return v;if(/(sh|ch|x|z|o)$/.test(v))return v+'es';if(/[^aeiou]y$/.test(v))return v.slice(0,-1)+'ies';return v+'s';}
+// medical / place abbreviations that stay in capitals when Caps Lock text is lowered
+var CLIN_ACR={MRI:1,CT:1,ER:1,ED:1,EMG:1,NCS:1,PT:1,OT:1,ICU:1,EMS:1,IV:1,DME:1,OTC:1,BP:1,ACL:1,MCL:1,PCL:1,TENS:1,NSAID:1,NSAIDS:1,CBD:1,ADL:1,ADLS:1,LOP:1,PIP:1,WC:1,MVA:1,HR:1,PA:1,NJ:1,NY:1,US:1,USA:1,UPS:1,CVS:1,UPMC:1,LVHN:1,CHOP:1,HUP:1,SLUHN:1,AM:1,PM:1,TV:1,DOI:1,DOB:1,COPD:1,ADHD:1,PTSD:1,HIV:1,ATV:1,SUV:1,EKG:1,ECG:1,SEPTA:1,UPMC:1};
+// text typed with Caps Lock on: lower it (sentence case is restored later), keeping known abbreviations
+function clinDecap(t){
+  var words=t.match(/[A-Za-z]{2,}/g)||[];if(!words.length)return t;
+  var caps=words.filter(function(w){return w===w.toUpperCase()&&!CLIN_ACR[w]}).length;
+  var shouting=caps>=Math.max(1,Math.ceil(words.length*0.5));
+  return t.replace(/[A-Za-z]+/g,function(w){
+    if(w!==w.toUpperCase()||w.length<2||CLIN_ACR[w])return w;
+    if(shouting||w.length>=4)return w.toLowerCase();   // whole answer in caps, or a lone shouted word like "SEVERE"
+    return w;                                           // short caps word inside normal text: likely an abbreviation
+  });
+}
+// proper names (employer): fix Caps Lock to Title Case, keep short abbreviations like UPS
+function clinName(t){t=String(t||'').trim();if(!t)return'';if(t!==t.toUpperCase())return t;
+  return t.replace(/[A-Za-z]+/g,function(w){if(/^(INC|CO|CORP|LTD)$/.test(w))return w.charAt(0)+w.slice(1).toLowerCase();if(w==='LLC')return w;return (w.length<=3||CLIN_ACR[w])?w:w.charAt(0)+w.slice(1).toLowerCase();});}
 function clinPron(d){var sx=d&&d.demo&&d.demo.sex;return CLIN_PRON[sx]||null;}
 function clinCase(m,rep){return m.charAt(0)===m.charAt(0).toUpperCase()&&m.charAt(0)!==m.charAt(0).toLowerCase()?rep.charAt(0).toUpperCase()+rep.slice(1):rep;}
 // opts.fragment: a phrase, not a sentence (no capitalization / period). opts.seen: share "the patient" first-mention state.
 function npiClin(text,d,opts){
-  opts=opts||{};var t=String(text==null?'':text);
+  opts=opts||{};var t=clinDecap(String(text==null?'':text));
   if(!t.trim())return'';
   t=t.replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim();
   CLIN_SHORT.forEach(function(r){t=t.replace(r[0],r[1]);});
