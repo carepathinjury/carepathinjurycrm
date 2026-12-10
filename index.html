@@ -352,7 +352,7 @@
   </div>
   <div class="top-tabs" id="topTabs">
     <div class="top-tab active" data-module="crm" onclick="switchModule('crm')">Referral CRM</div>
-    <div class="top-tab" data-module="cm" onclick="switchModule('cm')">Case Management</div>
+    <div class="top-tab" data-module="cm" onclick="switchModule('cm')">Case Coordination</div>
     <div class="top-tab" data-module="njmva" onclick="switchModule('njmva')">NJ MVA Tracking</div>
     <div class="top-tab" data-module="psr" onclick="switchModule('psr')">Call Center</div>
     <div class="top-tab" data-module="mkt" onclick="switchModule('mkt')">Marketing</div>
@@ -452,31 +452,24 @@
 </div>
 </div>
 
-<!-- ══════════ CASE MANAGEMENT MODULE ══════════ -->
+<!-- ══════════ CASE COORDINATION MODULE (formerly Case Management) ══════════ -->
 <div class="module" id="module-cm">
 <div class="app-layout">
 <nav class="sidebar" id="cmSidebar">
   <div class="nav-section">
-    <div class="nav-section-label">Case Management</div>
-    <div class="nav-item active" data-page="cm-dashboard" onclick="cmNav('cm-dashboard')"><div class="nav-icon">📊</div> Dashboard</div>
+    <div class="nav-section-label">Case Coordination</div>
+    <div class="nav-item active" data-page="cm-dashboard" onclick="cmNav('cm-dashboard')"><div class="nav-icon">📊</div> Team Dashboard</div>
+    <div class="nav-item" data-page="cm-firms" onclick="cmNav('cm-firms')"><div class="nav-icon">⚖️</div> By Law Firm</div>
     <div class="nav-item" data-page="cm-cases" onclick="cmNav('cm-cases')"><div class="nav-icon">📋</div> All Cases</div>
-    <div class="nav-item" data-page="cm-alerts" onclick="cmNav('cm-alerts')"><div class="nav-icon">⚠️</div> Alerts <span class="nav-badge" id="cmAlertBadge">0</span></div>
     <div class="nav-item" data-page="cm-contacts" onclick="cmNav('cm-contacts')"><div class="nav-icon">📇</div> Contacts</div>
     <div class="nav-item" data-page="cm-faxlog" onclick="cmNav('cm-faxlog')"><div class="nav-icon">📠</div> Fax Log</div>
-  </div>
-  <div class="nav-section">
-    <div class="nav-section-label">Case Managers</div>
-    <div class="nav-item" data-page="cm-staff-Sophia" onclick="cmNav('cm-staff-Sophia')"><div class="nav-icon">👤</div> Sophia <span class="nav-badge gold" id="cmBadge-Sophia" style="display:none">0</span></div>
-    <div class="nav-item" data-page="cm-staff-Kent" onclick="cmNav('cm-staff-Kent')"><div class="nav-icon">👤</div> Kent <span class="nav-badge gold" id="cmBadge-Kent" style="display:none">0</span></div>
-    <div class="nav-item" data-page="cm-staff-Laura" onclick="cmNav('cm-staff-Laura')"><div class="nav-icon">👤</div> Laura <span class="nav-badge gold" id="cmBadge-Laura" style="display:none">0</span></div>
-    <div class="nav-item" data-page="cm-staff-Braulio" onclick="cmNav('cm-staff-Braulio')"><div class="nav-icon">👤</div> Braulio <span class="nav-badge gold" id="cmBadge-Braulio" style="display:none">0</span></div>
   </div>
   <div class="nav-section" id="cmMetricsSection">
     <div class="nav-section-label">Metrics</div>
     <div class="nav-item" id="cmNavMyMetrics" data-page="cm-my-metrics" onclick="cmNav('cm-my-metrics')"><div class="nav-icon">📈</div> My Metrics</div>
     <div class="nav-item" id="cmNavMgrDash" data-page="cm-mgr-dash" onclick="promptPIN('cm-mgr-dash')" style="display:none"><div class="nav-icon">🔒</div> Manager View</div>
   </div>
-  <div class="sidebar-footer"><p>CarePath Injury Centers<br>Case Management · Confidential<br>build 2026-12-08b-np-intake</p></div>
+  <div class="sidebar-footer"><p>CarePath Injury Centers<br>Case Coordination · Confidential<br>build 2026-12-10b-case-coord</p></div>
 </nav>
 <div class="main-content" id="cmMain">
   <div class="section active" id="sec-cm-dashboard"></div>
@@ -484,10 +477,7 @@
   <div class="section" id="sec-cm-alerts"></div>
   <div class="section" id="sec-cm-contacts"></div>
   <div class="section" id="sec-cm-faxlog"></div>
-  <div class="section" id="sec-cm-staff-Sophia"></div>
-  <div class="section" id="sec-cm-staff-Kent"></div>
-  <div class="section" id="sec-cm-staff-Laura"></div>
-  <div class="section" id="sec-cm-staff-Braulio"></div>
+  <div class="section" id="sec-cm-firms"></div>
   <div class="section" id="sec-cm-detail"></div>
   <div class="section" id="sec-cm-my-metrics"></div>
   <div class="section" id="sec-cm-mgr-dash"></div>
@@ -838,7 +828,7 @@
       <div class="form-group"><label>Law Firm</label><input type="text" id="cLawFirm" data-dup="firm" list="lawFirmList" placeholder="Select or type law firm"></div>
       <div class="form-group"><label>Law Firm Contact</label><input type="text" id="cLawContact" placeholder="Phone / Email"></div>
       <div class="form-group"><label>Referral Source</label><input type="text" id="cRefSource" data-dup="source" list="refSourceList" placeholder="Type or select a source"></div>
-      <div class="form-group"><label>Assigned To</label><select id="cAssigned"><option>Sophia</option><option>Kent</option></select></div>
+      <div class="form-group" style="display:none"><label>Assigned</label><select id="cAssigned" disabled><option>Team</option></select></div>
       <div class="form-group"><label>Date Case Opened</label><input type="date" id="cDateOpened"></div>
       <div class="form-group"><label>Next Scheduled Appointment</label><input type="date" id="cApptDate"><label style="display:flex;align-items:center;gap:5px;font-size:12px;margin-top:6px;cursor:pointer"><input type="checkbox" id="cApptPrn" style="accent-color:var(--gold)" onchange="if(this.checked)document.getElementById('cApptDate').value=''"> Mark as PRN (as needed)</label></div>
       <div class="form-group"><label>Last Records Sent</label><input type="date" id="cRecordsSent"></div>
@@ -952,7 +942,7 @@
       <div class="form-group"><label>Outcome</label><select id="clOutcome"><option>Connected</option><option>Voicemail Left</option><option>No Answer</option><option>Busy</option><option>Wrong Number</option><option>Disconnected</option><option>Transferred</option></select></div>
       <div class="form-group"><label>Duration (minutes)</label><input type="number" id="clDuration" min="0" placeholder="0"></div>
       <div class="form-group full"><label>Notes</label><textarea id="clNotes" placeholder="Call summary..."></textarea></div>
-      <div class="form-group"><label>Flag for Follow-Up?</label><select id="clFlag"><option value="">No</option><option value="scheduler">Yes — Route to Scheduler</option><option value="case_mgr">Yes — Route to Case Manager</option><option value="ticket">Escalate — Create Ticket</option></select></div>
+      <div class="form-group"><label>Flag for Follow-Up?</label><select id="clFlag"><option value="">No</option><option value="scheduler">Yes — Route to Scheduler</option><option value="case_mgr">Yes — Route to Case Coordination</option><option value="ticket">Escalate — Create Ticket</option></select></div>
       <div class="form-group" id="clFlagNoteGroup" style="display:none"><label>Follow-Up Note</label><input type="text" id="clFlagNote" placeholder="What needs to be done..."></div>
     </div></div>
     <div class="modal-footer"><button class="btn-cancel" onclick="closeCallLogModal()">Cancel</button><button class="btn-save" onclick="saveCallLog()">Save Call</button></div>
@@ -968,7 +958,7 @@
       <div class="form-group"><label>Priority</label><select id="tkPriority"><option>Normal</option><option>High</option><option>Urgent</option></select></div>
       <div class="form-group"><label>Assigned To</label><select id="tkAssigned"><option>Miguel</option><option>Samuel</option></select></div>
       <div class="form-group"><label>Category</label><select id="tkCategory"><option>Scheduling Issue</option><option>Billing Question</option><option>Records Request</option><option>Attorney Inquiry</option><option>Insurance Issue</option><option>Patient Complaint</option><option>General Inquiry</option><option>Other</option></select></div>
-      <div class="form-group"><label>Contacted Department</label><select id="tkDepartment"><option value="">— Select —</option><option>Clinical</option><option>Case Management</option><option>Scheduling</option><option>Providers</option><option>Specific Office</option><option>Other</option></select></div>
+      <div class="form-group"><label>Contacted Department</label><select id="tkDepartment"><option value="">— Select —</option><option>Clinical</option><option value="Case Management">Case Coordination</option><option>Scheduling</option><option>Providers</option><option>Specific Office</option><option>Other</option></select></div>
       <div class="form-group"><label>Status</label><select id="tkStatus"><option>Open</option><option>In Progress</option><option>Waiting on External</option><option>Resolved</option></select></div>
       <div class="form-group full"><label>Description / Notes</label><textarea id="tkNotes" placeholder="Full details of the issue, what was attempted, what needs to happen next..."></textarea></div>
     </div></div>
@@ -1012,10 +1002,14 @@
         <div class="form-group">
           <label>Outcome</label>
           <select id="miOutcome" onchange="toggleMiFields()">
-            <option value="followed_up">Followed Up — Still Waiting (re-alert in 10 days)</option>
-            <option value="litigation">Case in Litigation — Longer Follow Up (re-alert in 3 weeks)</option>
+            <option value="followed_up">Followed Up — Still Waiting</option>
+            <option value="litigation">Case in Litigation — Still Waiting</option>
             <option value="resolved">Resolved — Info Obtained</option>
           </select>
+        </div>
+        <div class="form-group" id="miTagsGroup" style="display:none">
+          <label>Which items were obtained? (only checked items are cleared)</label>
+          <div id="miTags" style="display:flex;flex-direction:column;gap:6px;font-size:12px"></div>
         </div>
         <div class="form-group" id="miDateGroup">
           <label>Date of Follow-Up</label>
@@ -1141,7 +1135,18 @@ const CRM_STAFF = ['Paola','Abigail','Maria','Juan'];
 const CM_STAFF = ['Sophia','Kent','Laura','Braulio'];
 // Auto-assignment (round-robin) pool — intentionally NOT all of CM_STAFF.
 // Laura & Braulio are on the roster but never auto-assigned new cases.
-const CM_ASSIGN_POOL = ['Sophia','Kent'];
+const CM_ASSIGN_POOL = ['Team'];
+// Dec 2026 — Case Coordination is a shared team view. New cases are no longer round-robin assigned to a person;
+// they get assigned='Team'. Existing assigned values (Kent, Sophia, Sean...) are left untouched as history.
+// CM_STAFF above is kept as-is so historical analytics / task attribution still show past team members.
+const CM_TEAM = 'Team';
+const CM_ACTIVE = ['Laura','Braulio']; // current case coordinators (logins with case_mgr role)
+const CM_ALERTS_ENABLED = false;       // case alerts off (Dec 2026); set true to restore. Scheduler (CRM) alerts are unaffected.
+const DISABLED_USERS = ['Kent','Sophia','Sean'];
+// Every action a team member can complete on a case. Logged to cases.task_log with who + when (+ detail/note).
+const CM_KNOWN_TAGS = ['Missing Claim Info','Need LOP','Missing Attorney Info','Patient Needs Legal Representation','Missing Adjuster','Need PIP Status Update','Missing Patient Email'];
+function _cmDedupTokens(arr){var seen={},out=[];(arr||[]).forEach(function(t){t=String(t||'').trim();if(t&&!seen[t]){seen[t]=1;out.push(t);}});return out;}
+const CM_TASK_TYPES = ['Claim Info Obtained','Missing Info Resolved','Missing Info Follow-Up','Adjuster Resolved','Adjuster Follow-Up','PIP Resolved','PIP Follow-Up','Reminder Completed','Intro Email Sent','Settlement Email','Records/Billing Sent','No-Appt Check','Status Updated','Case Updated']; // no longer with CarePath — login blocked (rows kept for history)
 const PSR_STAFF = ['Miguel','Samuel'];
 const MKT_CRM_REF = ['Matthew L.']; // marketing users granted read-reference access to CRM + Case Management
 const STAFF_COLORS = {'Paola':'#1a7f7a','Abigail':'#c8973a','Maria':'#0f2240','Juan':'#6b5b95','Sean':'#1a7f7a','Sophia':'#c8973a','Kent':'#0f2240','Miguel':'#b5651d','Samuel':'#4a6741','Laura':'#7d5ba6','Braulio':'#2e7d5b'};
@@ -1838,12 +1843,12 @@ function exportCmAnalytics(){
   var Q=function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';};
   var line=function(arr){return arr.map(Q).join(',');};
   var out=[];
-  out.push(line(['CarePath Case Management — Analytics Export']));
+  out.push(line(['CarePath Case Coordination — Analytics Export']));
   out.push(line(['Range', rangeLbl, 'Generated', new Date().toLocaleString()]));
   out.push('');
 
   // Top performers
-  var TT=['Claim Info Obtained','Adjuster Resolved','PIP Resolved','Intro Email Sent','Settlement Email','Records/Billing Sent','No-Appt Check','Status Updated'];
+  var TT=CM_TASK_TYPES.slice();
   var perCm={}, ensure=function(n){if(!n)return null;if(!perCm[n]){perCm[n]={total:0,by:{}};TT.forEach(function(t){perCm[n].by[t]=0;});}return perCm[n];};
   CM_STAFF.forEach(ensure);
   (cases||[]).forEach(function(c){_cmTaskEvents(c).forEach(function(e){if(!inR(e.date))return;var w=ensure(e.by||c.assigned);if(!w)return;w.total++;if(w.by[e.task]!==undefined)w.by[e.task]++;});});
@@ -1907,7 +1912,7 @@ function _cmPrintAnalytics(data, from, to){
   var html='';
 
   // ── Top Performers — Tasks Completed (per manager, per type, attributed to actual completer) ──
-  var TT=['Claim Info Obtained','Adjuster Resolved','PIP Resolved','Intro Email Sent','Settlement Email','Records/Billing Sent','No-Appt Check','Status Updated'];
+  var TT=CM_TASK_TYPES.slice();
   var perCm={};
   var ensure=function(n){if(!n)return null;if(!perCm[n]){perCm[n]={total:0,by:{}};TT.forEach(function(t){perCm[n].by[t]=0;});}return perCm[n];};
   CM_STAFF.forEach(ensure);
@@ -1971,7 +1976,7 @@ function downloadCmVisualReport(){
   var dropped=data.filter(function(c){return c.status==='Dropped'}).length;
   var missingClaim=data.filter(function(c){return c.missingInfo&&c.missingInfo.indexOf('Missing Claim Info')!==-1}).length;
   var html='<!DOCTYPE html><html><head><title>CarePath CM Report</title><style>body{font-family:Arial;max-width:900px;margin:0 auto;padding:20px;color:#1a2332}h1{color:#1a7f7a;border-bottom:3px solid #1a7f7a;padding-bottom:8px}h2{margin-top:24px;border-bottom:1px solid #ddd;padding-bottom:6px}.stat{display:inline-block;text-align:center;padding:14px 20px;margin:6px;background:#f8f9fa;border-radius:8px;min-width:100px}.stat-val{font-size:22px;font-weight:700;color:#1a7f7a}.stat-lbl{font-size:11px;color:#666}table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12px}th{background:#1a2332;color:white;padding:8px 10px;text-align:left}td{padding:6px 10px;border-bottom:1px solid #eee}</style></head><body>';
-  html+='<h1>CarePath — Case Management Report</h1><p style="color:#666;font-size:12px">Generated: '+new Date().toLocaleString()+' | '+dateLabel+'</p>';
+  html+='<h1>CarePath — Case Coordination Report</h1><p style="color:#666;font-size:12px">Generated: '+new Date().toLocaleString()+' | '+dateLabel+'</p>';
   html+='<div style="text-align:center;margin:16px 0"><div class="stat"><div class="stat-val">'+data.length+'</div><div class="stat-lbl">Total</div></div><div class="stat"><div class="stat-val">'+active+'</div><div class="stat-lbl">Active</div></div><div class="stat"><div class="stat-val">'+inLit+'</div><div class="stat-lbl">In Litigation</div></div><div class="stat"><div class="stat-val">'+settled+'</div><div class="stat-lbl">Settled</div></div><div class="stat"><div class="stat-val" style="color:#c0392b">'+dropped+'</div><div class="stat-lbl">Dropped</div></div><div class="stat"><div class="stat-val" style="color:#c8973a">'+missingClaim+'</div><div class="stat-lbl">Missing Claim</div></div></div>';
   // Staff scorecards
   html+='<h2>Case Manager Scorecards</h2><table><tr><th>Manager</th><th>Active</th><th>Settled</th><th>Dropped</th><th>Missing Info</th><th>Avg Days</th></tr>';
@@ -2392,7 +2397,7 @@ function loadRecordsData(arr){
 // ══════════════════════════════════════════════════════════════════════
 let currentUser = null;
 let currentEmail = '';
-const BUILD_VERSION='2026-12-08b-np-intake';
+const BUILD_VERSION='2026-12-10b-case-coord';
 try{console.log('%cCarePath build: '+BUILD_VERSION,'color:#1a7f7a;font-weight:700');}catch(e){}
 let userRole = null; // 'scheduler','case_mgr','marketing','manager'
 let managerUnlocked = false;
@@ -2423,6 +2428,10 @@ async function handleLogin() {
     // Compare password (trim both sides to handle hidden spaces)
     if(user.password.trim() !== pw.trim()){
       errEl.textContent='Invalid email or password.'; errEl.style.display='block';
+      btn.textContent='Sign In'; btn.disabled=false; return;
+    }
+    if(DISABLED_USERS.indexOf((user.name||'').trim())!==-1){
+      errEl.textContent='This account has been deactivated. Please contact your manager.'; errEl.style.display='block';
       btn.textContent='Sign In'; btn.disabled=false; return;
     }
     if(user.role === 'manager') {
@@ -2572,7 +2581,7 @@ function topNewAction() {
 
 function goToAlerts() {
   if (activeModule === 'crm') crmNav('crm-alerts');
-  else if (activeModule === 'cm') cmNav('cm-alerts');
+  else if (activeModule === 'cm') cmNav('cm-dashboard');
   else if (activeModule === 'psr') psrNav('psr-tickets');
   else { switchModule('crm'); crmNav('crm-alerts'); }
 }
@@ -2670,6 +2679,7 @@ function crmAlerts() {
 var _cachedCmAlerts=null;
 var _cachedCmAlertsTime=0;
 function cmAlerts() {
+  if(!CM_ALERTS_ENABLED) return [];  // Case Coordination alerts turned off — see shared worklists on the dashboard
   if(_cachedCmAlerts && Date.now()-_cachedCmAlertsTime<2000) return _cachedCmAlerts;
   const now = today(), alerts = [];
   cases.forEach(c => {
@@ -3683,7 +3693,7 @@ function showCrmDetail(id) {
 
   // Linked case
   if (linked) {
-    h += '<div class="detail-card"><div class="detail-header" style="background:var(--navy-light);padding:12px 18px"><h3 style="font-size:13px">Linked Case in Case Management</h3></div><div style="padding:14px 18px">';
+    h += '<div class="detail-card"><div class="detail-header" style="background:var(--navy-light);padding:12px 18px"><h3 style="font-size:13px">Linked Case in Case Coordination</h3></div><div style="padding:14px 18px">';
     h += '<p style="font-size:12px;color:var(--text)">Assigned to <strong>'+esc(linked.assigned)+'</strong> · Status: '+esc(linked.status)+' · <a style="color:var(--teal);cursor:pointer;font-weight:600" onclick="switchModule(\'cm\');showCmDetail(\''+linked.id+'\')">View Case &rarr;</a></p>';
     h += '</div></div>';
   }
@@ -4129,6 +4139,7 @@ function renderCmPage(page) {
   const el=document.getElementById('sec-'+page);if(!el)return;
   if(page==='cm-dashboard')renderCmDashboard(el);
   else if(page==='cm-cases')renderCmCases(el);
+  else if(page==='cm-firms')renderCmFirms(el);
   else if(page==='cm-alerts')renderCmAlertsPage(el);
   else if(page.startsWith('cm-staff-'))renderCmStaff(el,page.replace('cm-staff-',''));
   else if(page==='cm-contacts')renderCmContacts(el);
@@ -4159,8 +4170,9 @@ function clearCmDateFilter(){
 function toggleCmDrilldown(id){var el=document.getElementById('cmDrill-'+id);if(el)el.style.display=el.style.display==='none'?'block':'none';}
 
 // CM task-completion analytics
-function _logCmTask(c, task){
-  if(!c)return;
+function _logCmTask(c, task, detail, note){ _logCmTasks(c,[{task:task,detail:detail,note:note}]); }
+function _logCmTasks(c, items){
+  if(!c||!items||!items.length)return;
   if(!Array.isArray(c.taskLog))c.taskLog=[];
   // one-time backfill: seed pre-existing completions (attributed to the assigned CM) so nothing is lost
   if(c.taskLog.length===0){
@@ -4168,13 +4180,14 @@ function _logCmTask(c, task){
       if(d[1])c.taskLog.push({task:d[0],by:c.assigned||null,date:String(d[1]).substring(0,10),legacy:true});
     });
   }
-  c.taskLog.push({task:task,by:(typeof currentUser!=='undefined'&&currentUser)||null,date:today()});
+  var _by=(typeof currentUser!=='undefined'&&currentUser)||null, _d=today(), _at=new Date().toISOString();
+  items.forEach(function(it){var e={task:it.task,by:_by,date:_d,at:_at};if(it.detail)e.detail=String(it.detail);if(it.note)e.note=String(it.note);c.taskLog.push(e);});
   try{if(_useNewTables)_dbPatch('cases',c.id,{task_log:c.taskLog});else _legacySave('cp11_cases',cases);}catch(e){console.error('task log save',e);}
 }
 function _cmTaskEvents(c){
   // authoritative log (carries who + when) once a case has been touched since logging began
   if(Array.isArray(c.taskLog)&&c.taskLog.length){
-    return c.taskLog.map(function(e){return {task:e.task,date:String(e.date||'').substring(0,10),by:e.by||null};});
+    return c.taskLog.map(function(e){return {task:e.task,date:String(e.date||'').substring(0,10),by:e.by||null,detail:e.detail||'',note:e.note||'',legacy:!!e.legacy};});
   }
   // legacy fallback (no attribution -> assigned CM)
   var ev=[], D=function(x){return x?String(x).substring(0,10):'';};
@@ -4251,9 +4264,50 @@ function renderCmMonthlyTrend(allCases){
   h+='</tbody></table></div><div style="padding:8px 18px;font-size:10px;color:var(--gray-400)">Tasks = adjuster/PIP resolutions, intro & settlement emails, records/billing sent, no-appt checks, and status updates, counted in the month completed.</div></div>';
   return h;
 }
+
+// ── Team activity log (Manager View) — who updated / resolved what, from cases.task_log ──
+var cmActPerson='', cmActTask='';
+function _cmActivityEvents(fromD,toD){
+  var out=[];
+  (cases||[]).forEach(function(c){
+    if(!Array.isArray(c.taskLog))return;
+    c.taskLog.forEach(function(e){
+      if(e.legacy)return; // backfilled history has no real "who"
+      var d=String(e.date||'').substring(0,10);
+      if(fromD&&d<fromD)return; if(toD&&d>toD)return;
+      out.push({date:d,at:e.at||'',by:e.by||'—',task:e.task||'',detail:e.detail||'',note:e.note||'',caseId:c.id,patient:c.patientName||''});
+    });
+  });
+  out.sort(function(a,b){return (b.date+b.at).localeCompare(a.date+a.at);});
+  return out;
+}
+function cmActSet(k,v){if(k==='p')cmActPerson=v;else cmActTask=v;var el=document.getElementById('sec-cm-mgr-dash');if(el)renderCmMgrDash(el);}
+function exportCmActivity(){
+  var ev=_cmActivityEvents(cmMgrDateFrom,cmMgrDateTo).filter(function(e){return (!cmActPerson||e.by===cmActPerson)&&(!cmActTask||e.task===cmActTask)});
+  downloadCSV('carepath-case-coordination-activity-'+today()+'.csv',['Date','Team Member','Action','Item / Detail','Note','Patient'],ev.map(function(e){return [e.date,e.by,e.task,e.detail,e.note,e.patient];}));
+}
+function renderCmActivityLog(fromD,toD){
+  var all=_cmActivityEvents(fromD,toD);
+  var people={},tasks={};all.forEach(function(e){people[e.by]=(people[e.by]||0)+1;tasks[e.task]=(tasks[e.task]||0)+1;});
+  var ev=all.filter(function(e){return (!cmActPerson||e.by===cmActPerson)&&(!cmActTask||e.task===cmActTask)});
+  var rangeNote=(fromD||toD)?((fromD||'start')+' to '+(toD||'today')):'all time';
+  var h='<div class="table-card"><div class="table-header"><h3>Team Activity — Who Updated / Resolved What</h3><div class="table-controls">';
+  h+='<select class="search-input" style="width:auto" onchange="cmActSet(\'p\',this.value)"><option value="">All team members</option>'+Object.keys(people).sort().map(function(p){return '<option value="'+esc(p)+'"'+(p===cmActPerson?' selected':'')+'>'+esc(p)+' ('+people[p]+')</option>'}).join('')+'</select>';
+  h+='<select class="search-input" style="width:auto" onchange="cmActSet(\'t\',this.value)"><option value="">All actions</option>'+CM_TASK_TYPES.filter(function(t){return tasks[t]}).map(function(t){return '<option value="'+esc(t)+'"'+(t===cmActTask?' selected':'')+'>'+esc(t)+' ('+tasks[t]+')</option>'}).join('')+'</select>';
+  h+=downloadBtn('Export CSV','exportCmActivity()')+'</div></div>';
+  h+='<div style="padding:4px 18px 8px;font-size:11px;color:var(--gray-500)">'+ev.length+' action'+(ev.length===1?'':'s')+' · '+esc(rangeNote)+(ev.length>300?' · showing the 300 most recent (export for all)':'')+'</div>';
+  h+='<div class="table-scroll"><table class="tbl" style="min-width:820px"><thead><tr><th>Date</th><th>Team Member</th><th>Action</th><th>Item / Detail</th><th>Patient</th></tr></thead><tbody>';
+  ev.slice(0,300).forEach(function(e){
+    h+='<tr style="cursor:pointer" onclick="showCmDetail(\''+e.caseId+'\')"><td style="font-size:11px">'+fmtDate(e.date)+'</td><td style="font-weight:600">'+esc(e.by)+'</td><td style="font-size:11px">'+esc(e.task)+'</td><td style="font-size:11px;color:var(--gray-600)">'+esc(e.detail)+(e.note?'<div style="color:var(--gray-400)">“'+esc(e.note)+'”</div>':'')+'</td><td style="font-size:11px">'+esc(e.patient)+'</td></tr>';
+  });
+  if(!ev.length)h+='<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--gray-400)">No tracked activity in this range.</td></tr>';
+  h+='</tbody></table></div></div>';
+  return h;
+}
+
 function renderCmPerformers(fromD,toD){
   var inR=function(d){if(!d)return false;var x=String(d).substring(0,10);if(fromD&&x<fromD)return false;if(toD&&x>toD)return false;return true;};
-  var TT=['Claim Info Obtained','Adjuster Resolved','PIP Resolved','Intro Email Sent','Settlement Email','Records/Billing Sent','No-Appt Check','Status Updated'];
+  var TT=CM_TASK_TYPES.slice();
   var perCm={};
   var ensure=function(name){ if(!name)return null; if(!perCm[name]){perCm[name]={total:0,active:0,settled:0,by:{}};TT.forEach(function(t){perCm[name].by[t]=0;});} return perCm[name]; };
   CM_STAFF.forEach(ensure);
@@ -4270,7 +4324,7 @@ function renderCmPerformers(fromD,toD){
   var ranked=Object.keys(perCm).sort(function(a,b){return perCm[b].total-perCm[a].total;});
   var rangeNote=(fromD||toD)?((fromD||'start')+' to '+(toD||'today')):'all time';
   var maxT=Math.max(1,Math.max.apply(null,CM_STAFF.map(function(s){return perCm[s].total;})));
-  var h='<div class="table-card"><div class="table-header"><h3>Top Performers \u2014 Tasks Completed</h3><span style="font-size:11px;color:var(--gray-400)">'+esc(rangeNote)+'</span></div><div class="table-scroll"><table class="tbl"><thead><tr><th>#</th><th>Case Manager</th><th style="text-align:center">Tasks Completed</th>';
+  var h='<div class="table-card"><div class="table-header"><h3>Top Performers \u2014 Tasks Completed</h3><span style="font-size:11px;color:var(--gray-400)">'+esc(rangeNote)+'</span></div><div class="table-scroll"><table class="tbl"><thead><tr><th>#</th><th>Team Member</th><th style="text-align:center">Tasks Completed</th>';
   TT.forEach(function(t){h+='<th style="text-align:center;font-size:10px">'+t.replace(' Sent','').replace(' Resolved','')+'</th>';});
   h+='<th style="text-align:center">Active Load</th><th style="text-align:center">Settled (range)</th></tr></thead><tbody>';
   ranked.forEach(function(s,i){var p=perCm[s];var pct=Math.round(p.total/maxT*100);
@@ -4279,7 +4333,7 @@ function renderCmPerformers(fromD,toD){
     TT.forEach(function(t){h+='<td style="text-align:center;color:'+(p.by[t]?'var(--navy)':'#ccc')+'">'+p.by[t]+'</td>';});
     h+='<td style="text-align:center">'+p.active+'</td><td style="text-align:center">'+p.settled+'</td></tr>';
   });
-  h+='</tbody></table></div><div style="padding:8px 18px;font-size:10px;color:var(--gray-400)">Ranked by total tasks completed in the selected date range. Attributed to each case\u2019s assigned manager. Use the Date Range above to focus the window.</div></div>';
+  h+='</tbody></table></div><div style="padding:8px 18px;font-size:10px;color:var(--gray-400)">Ranked by total tasks completed in the selected date range. Credited to the team member who did each task. Use the Date Range above to focus the window.</div></div>';
   return h;
 }
 
@@ -4301,30 +4355,7 @@ function renderCmDashboard(el) {
   var activeDays=0;if(active.length>0){var totalAD=0;active.forEach(function(c){totalAD+=daysBtw(c.createdDate||today(),today())});activeDays=Math.round(totalAD/active.length);}
 
   var showMgr=(userRole==='manager'||managerUnlocked);
-  let h='<div class="page-title">Case Management — Overview</div><div class="page-subtitle">Current caseload at a glance. Analytics &amp; team metrics are in Manager View.</div>';
-
-  h+='<div class="stats-row" style="grid-template-columns:repeat(4,1fr)">'+stat('Total Cases',fc.length,'teal')+stat('Active',active.length,'teal')+stat('In Litigation',inLit.length,'gold')+stat('Open Alerts',alerts.length,'red')+'</div>';
-  h+='<div class="stats-row" style="grid-template-columns:repeat(4,1fr)">'+stat('Settled/Closed',settled.length,'')+stat('Dropped',dropped.length,'red')+stat('Avg Case Length',avgDays+' days','')+stat('Avg Active Age',activeDays+' days','')+'</div>';
-  h+='<div class="stats-row" style="grid-template-columns:repeat(3,1fr)">';
-  h+='<div class="stat-card" style="cursor:pointer;border:2px solid transparent" id="cmStatMissing" onclick="toggleCmDrilldown(\'missingClaim\')"><div class="stat-label">Missing Claim Info</div><div class="stat-value gold">'+missingClaim.length+'</div><div class="stat-sub" style="color:var(--teal)">click to view</div></div>';
-  h+='<div class="stat-card" style="cursor:pointer;border:2px solid transparent" id="cmStatIntro" onclick="toggleCmDrilldown(\'introNotSent\')"><div class="stat-label">Intro Email Pending</div><div class="stat-value gold">'+introNotSent.length+'</div><div class="stat-sub" style="color:var(--teal)">click to view</div></div>';
-  h+=stat('Settlement Rate',fc.length>0?Math.round(settled.length/fc.length*100)+'%':'0%','teal')+'</div>';
-
-  // Missing Claim drilldown
-  h+='<div id="cmDrill-missingClaim" style="display:none"><div class="table-card" style="border-left:4px solid var(--gold);margin-bottom:12px"><div class="table-header"><h3>Missing Claim Info</h3><button class="btn-resolve" onclick="toggleCmDrilldown(\'missingClaim\')" style="font-size:10px">Close ✕</button></div>';
-  h+='<div class="table-scroll"><table class="tbl"><thead><tr><th>Patient</th><th>Case Type</th><th>Assigned</th><th>Missing Info</th><th>Days Active</th></tr></thead><tbody>';
-  missingClaim.forEach(function(c){
-    h+='<tr onclick="switchModule(\'cm\');cmNav(\'cm-detail\');showCmDetail(\''+c.id+'\')" style="cursor:pointer"><td style="font-weight:600">'+esc(c.patientName)+'</td><td style="font-size:11px">'+esc(c.caseType||'')+'</td><td style="font-size:11px">'+esc(c.assigned||'')+'</td><td style="font-size:11px;color:var(--gold)">'+esc(c.missingInfo||'')+'</td><td style="font-size:11px">'+daysBtw(c.createdDate||today(),today())+'</td></tr>';
-  });
-  h+='</tbody></table></div></div></div>';
-
-  // Intro Not Sent drilldown
-  h+='<div id="cmDrill-introNotSent" style="display:none"><div class="table-card" style="border-left:4px solid var(--gold);margin-bottom:12px"><div class="table-header"><h3>Intro Email Not Sent</h3><button class="btn-resolve" onclick="toggleCmDrilldown(\'introNotSent\')" style="font-size:10px">Close ✕</button></div>';
-  h+='<div class="table-scroll"><table class="tbl"><thead><tr><th>Patient</th><th>Case Type</th><th>Assigned</th><th>Created</th><th>Days Active</th></tr></thead><tbody>';
-  introNotSent.forEach(function(c){
-    h+='<tr onclick="switchModule(\'cm\');cmNav(\'cm-detail\');showCmDetail(\''+c.id+'\')" style="cursor:pointer"><td style="font-weight:600">'+esc(c.patientName)+'</td><td style="font-size:11px">'+esc(c.caseType||'')+'</td><td style="font-size:11px">'+esc(c.assigned||'')+'</td><td style="font-size:11px">'+fmtDate(c.createdDate)+'</td><td style="font-size:11px">'+daysBtw(c.createdDate||today(),today())+'</td></tr>';
-  });
-  h+='</tbody></table></div></div></div>';
+  let h=renderCmTeamTop(fc);
 
   // Visual charts
   var statusData={'Active':active.length,'In Litigation':inLit.length,'Settled/Closed':settled.length,'Dropped':dropped.length};
@@ -4420,7 +4451,6 @@ function renderCmDashboard(el) {
   });
   }
 
-  if(alerts.length>0){h+='<div class="table-card"><div class="table-header"><h3>Active Alerts ('+alerts.length+')</h3></div><div style="padding:10px">';alerts.slice(0,8).forEach(function(a,i){h+=renderCmAlertCard(a,i)});h+='</div></div>';}
 
   // Recent cases
   var dashAlertIds={};try{alerts.forEach(function(a){dashAlertIds[a.caseId]=true})}catch(e){}
@@ -4433,6 +4463,178 @@ function renderCmDashboard(el) {
   h+='</tbody></table></div></div>';
   el.innerHTML=h;
   } catch(err) { console.error('❌ CM Dashboard render error:',err.message,'at line',err.stack);el.innerHTML='<div class="page-title" style="color:var(--red)">Error rendering CM Dashboard</div><pre style="font-size:11px;color:var(--red);white-space:pre-wrap">'+err.message+'\n'+err.stack+'</pre>'; }
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// CASE COORDINATION — SHARED TEAM VIEW (Dec 2026)
+// Read-only views over `cases`. Nothing here writes data; row actions reuse the
+// existing follow-up / resolve modals, which save with partial _dbPatch only.
+// ══════════════════════════════════════════════════════════════════════
+var CM_OPEN_STATUSES=['Active','In Litigation'];
+function _cmIsOpen(c){return CM_OPEN_STATUSES.indexOf(c.status)!==-1;}
+function _cmHasTag(c,tag){return !!(c.missingInfo&&c.missingInfo.indexOf(tag)!==-1);}
+function _cmFirm(c){
+  var f=(c.lawFirm||'').trim();
+  if(!f&&c.sourceRefId){try{var r=refs.find(function(x){return x.id===c.sourceRefId});if(r)f=(r.lawFirm||'').trim();}catch(e){}}
+  return f;
+}
+function _cmDueReminders(c){
+  var now=today();
+  return (c.manualAlerts||[]).filter(function(ma){return ma&&!ma.completed&&ma.reminderDate&&daysBtw(now,ma.reminderDate)<=0;});
+}
+// Worklists (open cases only = Active + In Litigation)
+var CM_WORKLISTS=[
+  {key:'claim',  tag:'Missing Claim Info', label:'Missing Claim Info',          test:function(c){return _cmHasTag(c,'Missing Claim Info');}, action:'mi', note:'Emailed to casemanagement@ every 15 days until resolved'},
+  {key:'atty',   tag:'Missing Attorney Info', label:'Missing Attorney Info',        test:function(c){return _cmHasTag(c,'Missing Attorney Info');}, action:'mi'},
+  {key:'adj',    label:'Missing Adjuster',             test:function(c){return _cmHasTag(c,'Missing Adjuster')&&!c.adjusterResolved;}, action:'adj'},
+  {key:'pip',    label:'Need PIP Status Update',       test:function(c){return _cmHasTag(c,'Need PIP Status Update')&&!c.pipResolved;}, action:'pip'},
+  {key:'lop',    tag:'Need LOP', label:'Need LOP',                     test:function(c){return _cmHasTag(c,'Need LOP');}, action:'mi'},
+  {key:'legal',  tag:'Patient Needs Legal Representation', label:'Needs Legal Representation',   test:function(c){return _cmHasTag(c,'Patient Needs Legal Representation');}, action:'mi'},
+  {key:'email',  tag:'Missing Patient Email', label:'Missing Patient Email',        test:function(c){return _cmHasTag(c,'Missing Patient Email');}, action:'mi'},
+  {key:'nofirm', label:'No Law Firm on File',          test:function(c){return !_cmFirm(c);}, action:''},
+  {key:'reminders',label:'Custom Reminders Due',       test:function(c){return _cmDueReminders(c).length>0;}, action:'rem'}
+];
+var CM_STATUS_LISTS=[
+  {key:'st-Active',label:'Active',status:'Active',color:'teal'},
+  {key:'st-In Litigation',label:'In Litigation',status:'In Litigation',color:'gold'},
+  {key:'st-Settled/Closed',label:'Settled / Closed',status:'Settled/Closed',color:''},
+  {key:'st-Dropped',label:'Dropped',status:'Dropped',color:'red'}
+];
+var cmDashList='';      // which tap-to-view list is open on the dashboard
+var cmDashListSearch='';
+function cmOpenDashList(key){cmDashList=(cmDashList===key?'':key);cmDashListSearch='';renderCmDashboard(document.getElementById('sec-cm-dashboard'));var p=document.getElementById('cmDashListPanel');if(p&&p.scrollIntoView)try{p.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
+function cmDashListFilter(inp){
+  cmDashListSearch=inp.value;var q=inp.value.toLowerCase();
+  var tb=document.getElementById('cmDashListBody');if(!tb)return;
+  tb.querySelectorAll('tr').forEach(function(row){row.style.display=row.textContent.toLowerCase().indexOf(q)!==-1?'':'none';});
+}
+function _cmListCases(key){
+  var w=CM_WORKLISTS.find(function(x){return x.key===key});
+  if(w)return cases.filter(function(c){return _cmIsOpen(c)&&w.test(c)});
+  var st=CM_STATUS_LISTS.find(function(x){return x.key===key});
+  if(st)return cases.filter(function(c){return c.status===st.status});
+  return [];
+}
+function _cmActionBtn(c,action,tag){
+  if(_isExecRO())return '';
+  var sty='font-size:10px;padding:4px 10px;background:rgba(26,127,122,0.08);color:var(--teal);border-color:rgba(26,127,122,0.2)';
+  if(action==='mi')return '<button class="btn-resolve" style="'+sty+'" onclick="event.stopPropagation();openMissingInfoModal(\''+c.id+'\',\''+(tag||'').replace(/'/g,"\\'")+'\')">📋 Follow Up</button>';
+  if(action==='adj')return '<button class="btn-resolve" style="'+sty+'" onclick="event.stopPropagation();openAdjusterResolveModal(\''+c.id+'\')">📋 Resolve</button>';
+  if(action==='pip')return '<button class="btn-resolve" style="'+sty+'" onclick="event.stopPropagation();openPipResolveModal(\''+c.id+'\')">📋 Resolve</button>';
+  return '';
+}
+function renderCmTeamTop(fc){
+  var open=fc.filter(_cmIsOpen);
+  var h='<div class="page-title">Case Coordination — Team Dashboard</div><div class="page-subtitle">Shared view of every case. Tap any number to see the patients behind it. Analytics are in Manager View.</div>';
+  // Status tiles
+  h+='<div class="stats-row" style="grid-template-columns:repeat(5,1fr)">';
+  h+='<div class="stat-card"><div class="stat-label">Total Cases</div><div class="stat-value teal">'+fc.length+'</div><div class="stat-sub">'+open.length+' open</div></div>';
+  CM_STATUS_LISTS.forEach(function(st){
+    var n=fc.filter(function(c){return c.status===st.status}).length;
+    var on=cmDashList===st.key;
+    h+='<div class="stat-card" style="cursor:pointer;border:2px solid '+(on?'var(--teal)':'transparent')+'" onclick="cmOpenDashList(\''+st.key+'\')"><div class="stat-label">'+st.label+'</div><div class="stat-value '+st.color+'">'+n+'</div><div class="stat-sub" style="color:var(--teal)">'+(on?'showing ▾':'tap to view')+'</div></div>';
+  });
+  h+='</div>';
+  // Worklist tiles
+  h+='<div style="font-size:11px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.05em;margin:6px 0 8px">Needs attention — open cases (Active + In Litigation)</div>';
+  h+='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:16px">';
+  CM_WORKLISTS.forEach(function(w){
+    var n=open.filter(w.test).length;var on=cmDashList===w.key;
+    h+='<div class="stat-card" style="cursor:pointer;padding:12px 14px;border:2px solid '+(on?'var(--gold)':'transparent')+'" onclick="cmOpenDashList(\''+w.key+'\')"><div class="stat-label" style="font-size:10px">'+esc(w.label)+'</div><div class="stat-value '+(n>0?'gold':'teal')+'" style="font-size:24px">'+n+'</div><div class="stat-sub" style="color:var(--teal)">'+(on?'showing ▾':'tap to view')+'</div></div>';
+  });
+  h+='</div>';
+  // Open list panel
+  if(cmDashList){
+    var w=CM_WORKLISTS.find(function(x){return x.key===cmDashList});
+    var st=CM_STATUS_LISTS.find(function(x){return x.key===cmDashList});
+    var title=w?w.label:(st?st.label+' Cases':'');
+    var list=_cmListCases(cmDashList).slice().sort(function(a,b){return (_cmFirm(a)||'~').localeCompare(_cmFirm(b)||'~')||(a.patientName||'').localeCompare(b.patientName||'');});
+    h+='<div class="table-card" id="cmDashListPanel" style="border-left:4px solid var(--gold);margin-bottom:16px"><div class="table-header"><h3>'+esc(title)+' ('+list.length+')</h3><div class="table-controls"><input class="search-input" id="cmDashListSearch" placeholder="Search patient, firm, location..." value="'+esc(cmDashListSearch)+'" oninput="cmDashListFilter(this)"><button class="btn-resolve" style="font-size:10px" onclick="cmOpenDashList(\''+cmDashList+'\')">Close ✕</button></div></div>';
+    if(w&&w.note)h+='<div style="padding:0 18px 8px;font-size:11px;color:var(--gray-500)">'+esc(w.note)+'</div>';
+    h+='<div class="table-scroll"><table class="tbl" style="min-width:900px"><thead><tr><th>Patient</th><th>Type</th><th>Location</th><th>Law Firm</th>';
+    if(w&&w.key==='reminders')h+='<th>Reminder</th><th>Due</th>';else h+='<th>Missing Info</th><th>Last Follow-up</th><th>Days Open</th>';
+    h+='<th>Status</th><th></th></tr></thead><tbody id="cmDashListBody">';
+    list.forEach(function(c){
+      var stClass=c.status==='Active'?'status-active':c.status==='In Litigation'?'status-pending':'status-settled';
+      var firm=_cmFirm(c);
+      if(w&&w.key==='reminders'){
+        _cmDueReminders(c).forEach(function(ma){
+          h+='<tr style="cursor:pointer" onclick="showCmDetail(\''+c.id+'\')"><td style="font-weight:600">'+esc(c.patientName)+'</td><td><span class="type-badge">'+esc(c.caseType||'')+'</span></td><td style="font-size:11px">'+esc(c.location||'—')+'</td><td style="font-size:11px">'+(firm?esc(firm):'<span style="color:var(--gray-400)">—</span>')+'</td>';
+          h+='<td style="font-size:11px"><b>'+esc(ma.title||'Custom Reminder')+'</b>'+(ma.note?'<div style="color:var(--gray-500)">'+esc(ma.note)+'</div>':'')+'</td><td style="font-size:11px">'+fmtDate(ma.reminderDate)+'</td>';
+          h+='<td><span class="status-badge '+stClass+'">'+esc(c.status)+'</span></td><td>'+(_isExecRO()?'':'<button class="btn-resolve" style="font-size:10px;padding:4px 10px" onclick="event.stopPropagation();dismissCmAlert(\''+c.id+'\',\'manual-'+ma.id+'\')">✓ Done</button>')+'</td></tr>';
+        });
+        return;
+      }
+      var dOpen=c.createdDate?daysBtw(c.createdDate,c.settledDate||today()):0;
+      h+='<tr style="cursor:pointer" onclick="showCmDetail(\''+c.id+'\')"><td style="font-weight:600">'+esc(c.patientName)+'</td><td><span class="type-badge">'+esc(c.caseType||'')+'</span></td><td style="font-size:11px">'+esc(c.location||'—')+'</td><td style="font-size:11px">'+(firm?esc(firm):'<span style="color:var(--gray-400)">—</span>')+'</td>';
+      h+='<td style="font-size:11px;color:var(--gold)">'+esc(c.missingInfo||'')+'</td><td style="font-size:11px">'+fmtDate(c.followUpDate)+'</td><td><span class="days-count '+(dOpen>90?'danger':dOpen>45?'warn':'')+'">'+dOpen+'</span></td>';
+      h+='<td><span class="status-badge '+stClass+'">'+esc(c.status)+'</span></td><td>'+(w?_cmActionBtn(c,w.action,w.tag):'')+'</td></tr>';
+    });
+    if(!list.length)h+='<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--gray-400)">Nothing here.</td></tr>';
+    h+='</tbody></table></div></div>';
+  }
+  return h;
+}
+
+// ── By Law Firm ──
+var cmFirmStatus='open', cmFirmSearch='', cmFirmOpen={};
+function cmFirmToggle(k){cmFirmOpen[k]=!cmFirmOpen[k];renderCmFirms(document.getElementById('sec-cm-firms'));}
+function cmFirmSetStatus(v){cmFirmStatus=v;renderCmFirms(document.getElementById('sec-cm-firms'));}
+function cmFirmSearchInput(inp){cmFirmSearch=inp.value;renderCmFirms(document.getElementById('sec-cm-firms'));var i=document.getElementById('cmFirmSearch');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}}
+function cmFirmExpandAll(on){cmFirmOpen={};if(on)cmFirmOpen['*']=true;renderCmFirms(document.getElementById('sec-cm-firms'));}
+function renderCmFirms(el){
+  if(!el)return;
+  try{
+  var pool=cases.filter(function(c){
+    if(cmFirmStatus==='open')return _cmIsOpen(c);
+    if(cmFirmStatus==='all')return true;
+    return c.status===cmFirmStatus;
+  });
+  var q=(cmFirmSearch||'').toLowerCase().trim();
+  var groups={};
+  pool.forEach(function(c){
+    var f=_cmFirm(c)||'(No law firm on file)';
+    if(q){var hay=(f+' '+(c.patientName||'')+' '+(c.attorney||'')+' '+(c.location||'')).toLowerCase();if(hay.indexOf(q)===-1)return;}
+    var k=f.toLowerCase();
+    if(!groups[k])groups[k]={name:f,cases:[]};
+    groups[k].cases.push(c);
+  });
+  var keys=Object.keys(groups).sort(function(a,b){
+    if(a==='(no law firm on file)')return 1;if(b==='(no law firm on file)')return -1;
+    return groups[b].cases.length-groups[a].cases.length||groups[a].name.localeCompare(groups[b].name);
+  });
+  var h='<div class="page-title">Case Coordination — By Law Firm</div><div class="page-subtitle">Patients grouped by the firm that represents them. Tap a firm to see its patients.</div>';
+  var nShown=keys.reduce(function(t,k){return t+groups[k].cases.length},0);
+  h+='<div class="table-card"><div class="table-header"><h3>'+keys.length+' firms · '+nShown+' cases</h3><div class="table-controls">';
+  h+='<select class="search-input" style="width:auto" onchange="cmFirmSetStatus(this.value)">'+[['open','Open (Active + Litigation)'],['Active','Active'],['In Litigation','In Litigation'],['Settled/Closed','Settled / Closed'],['Dropped','Dropped'],['all','All statuses']].map(function(o){return '<option value="'+o[0]+'"'+(cmFirmStatus===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>';
+  h+='<input class="search-input" id="cmFirmSearch" placeholder="Search firm, patient, attorney..." value="'+esc(cmFirmSearch)+'" oninput="cmFirmSearchInput(this)">';
+  h+='<button class="btn-resolve" style="font-size:10px" onclick="cmFirmExpandAll(true)">Expand all</button><button class="btn-resolve" style="font-size:10px" onclick="cmFirmExpandAll(false)">Collapse all</button>';
+  h+='</div></div><div style="padding:6px 12px 12px">';
+  if(!keys.length)h+='<div style="padding:24px;text-align:center;color:var(--gray-400)">No cases match.</div>';
+  keys.forEach(function(k){
+    var g=groups[k];var cs=g.cases;
+    var nAct=cs.filter(function(c){return c.status==='Active'}).length;
+    var nLit=cs.filter(function(c){return c.status==='In Litigation'}).length;
+    var nClaim=cs.filter(function(c){return _cmIsOpen(c)&&_cmHasTag(c,'Missing Claim Info')}).length;
+    var nAtty=cs.filter(function(c){return _cmIsOpen(c)&&_cmHasTag(c,'Missing Attorney Info')}).length;
+    var isOpen=!!(cmFirmOpen['*']||cmFirmOpen[k]||(q&&keys.length<=5));
+    var safeK=k.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;');
+    var chip=function(n,lbl,col){return n?'<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;background:'+col+';color:white;margin-left:6px">'+n+' '+lbl+'</span>':'';};
+    h+='<div style="border:1px solid var(--gray-200);border-radius:10px;margin-top:8px;overflow:hidden">';
+    h+='<div style="display:flex;align-items:center;gap:8px;padding:10px 14px;cursor:pointer;background:'+(isOpen?'var(--gray-100)':'white')+'" onclick="cmFirmToggle(\''+safeK+'\')"><span style="font-size:11px;color:var(--gray-400);width:12px">'+(isOpen?'▾':'▸')+'</span><span style="font-weight:700;color:var(--navy)">'+esc(g.name)+'</span><span style="font-size:11px;color:var(--gray-500)">'+cs.length+' case'+(cs.length===1?'':'s')+'</span><span style="margin-left:auto"></span>'+chip(nAct,'active','var(--teal)')+chip(nLit,'litigation','var(--gold)')+chip(nClaim,'missing claim','#c0392b')+chip(nAtty,'missing atty','#8e44ad')+'</div>';
+    if(isOpen){
+      h+='<div class="table-scroll"><table class="tbl" style="min-width:820px"><thead><tr><th>Patient</th><th>DOI</th><th>Type</th><th>Location</th><th>Attorney</th><th>Status</th><th>Missing Info</th><th>Next Appt</th></tr></thead><tbody>';
+      cs.slice().sort(function(a,b){return (a.patientName||'').localeCompare(b.patientName||'')}).forEach(function(c){
+        var stClass=c.status==='Active'?'status-active':c.status==='In Litigation'?'status-pending':'status-settled';
+        h+='<tr style="cursor:pointer" onclick="showCmDetail(\''+c.id+'\')"><td style="font-weight:600">'+esc(c.patientName)+'</td><td style="font-size:11px">'+fmtDate(c.doi)+'</td><td><span class="type-badge">'+esc(c.caseType||'')+'</span></td><td style="font-size:11px">'+esc(c.location||'—')+'</td><td style="font-size:11px">'+esc(c.attorney||'—')+'</td><td><span class="status-badge '+stClass+'">'+esc(c.status)+'</span></td><td style="font-size:11px;color:var(--gold)">'+esc(c.missingInfo||'')+'</td><td style="font-size:11px">'+fmtDate(c.apptDate)+'</td></tr>';
+      });
+      h+='</tbody></table></div>';
+    }
+    h+='</div>';
+  });
+  h+='</div></div>';
+  el.innerHTML=h;
+  }catch(err){console.error('CM firms render error',err);el.innerHTML='<div class="page-title" style="color:var(--red)">Error rendering By Law Firm</div><pre style="font-size:11px;white-space:pre-wrap">'+esc(err.message)+'</pre>';}
 }
 
 function renderCmAlertCard(a,i) {
@@ -4484,9 +4686,13 @@ function submitIntroEmail(){
 
 // ── MISSING INFO FOLLOW-UP MODAL ──
 let missingInfoCaseId=null;
-function openMissingInfoModal(caseId){
-  missingInfoCaseId=caseId;
+var missingInfoFocusTag='';
+function _miTokens(str){return String(str||'').split(' | ').map(function(x){return x.trim()}).filter(Boolean);}
+function openMissingInfoModal(caseId,focusTag){
+  missingInfoCaseId=caseId;missingInfoFocusTag=focusTag||'';
   const c=cases.find(x=>x.id===caseId);if(!c)return;
+  var _toks=_miTokens(c.missingInfo);
+  document.getElementById('miTags').innerHTML=_toks.length?_toks.map(function(t,i){var on=missingInfoFocusTag?(t===missingInfoFocusTag):(_toks.length===1);return '<label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" class="miTagCb" data-i="'+i+'"'+(on?' checked':'')+'> '+esc(t)+'</label>';}).join(''):'<span style="color:var(--gray-400)">No missing items on file.</span>';
   document.getElementById('miPatientName').textContent=c.patientName;
   document.getElementById('miAlertText').textContent=c.missingInfo||'Missing information';
   document.getElementById('miOutcome').value='followed_up';
@@ -4499,6 +4705,7 @@ function closeMissingInfoModal(){document.getElementById('missingInfoModal').cla
 function toggleMiFields(){
   const v=document.getElementById('miOutcome').value;
   document.getElementById('miDateGroup').style.display='flex'; // always show date
+  var g=document.getElementById('miTagsGroup');if(g)g.style.display=(v==='resolved')?'flex':'none';
 }
 function submitMissingInfo(){
   if(_isExecRO()){showReadOnly();return;}
@@ -4508,28 +4715,32 @@ function submitMissingInfo(){
   if(!dateStr){alert('Please enter the date.');return;}
   const notes=document.getElementById('miNotes').value.trim();
 
+  var toks=_miTokens(c.missingInfo);
+  var patchFields={follow_up_date:dateStr,updated_at:new Date().toISOString()};
   if(outcome==='resolved'){
-    if(c.missingInfo&&c.missingInfo.indexOf('Missing Claim Info')!==-1)_logCmTask(c,'Claim Info Obtained');
-    c.missingInfo='';
+    var picked={};document.querySelectorAll('.miTagCb').forEach(function(cb){if(cb.checked)picked[+cb.getAttribute('data-i')]=true;});
+    var resolvedToks=toks.filter(function(t,i){return picked[i]});
+    if(toks.length&&!resolvedToks.length){alert('Check at least one item that was obtained.');return;}
+    var remaining=toks.filter(function(t,i){return !picked[i]});
+    _logCmTasks(c,resolvedToks.map(function(t){return t==='Missing Claim Info'?{task:'Claim Info Obtained',detail:t,note:notes}:{task:'Missing Info Resolved',detail:t,note:notes};}));
+    c.missingInfo=remaining.join(' | ');
     c.followUpDate=dateStr;
     c.missingInfoResolvedDate=dateStr;
-    c.inLitigation=false;
+    patchFields.missing_info=c.missingInfo;patchFields.missing_info_resolved_date=dateStr;
+    if(!remaining.length){c.inLitigation=false;patchFields.in_litigation=false;}
     const linkedRef=refs.find(r=>r.id===c.sourceRefId);
-    if(linkedRef){linkedRef.alertType='';_markModified(linkedRef.id);if(_useNewTables)_dbPatch('referrals',linkedRef.id,{alert_type:''});else _legacySave('cp11_refs',refs);}
-  } else if(outcome==='litigation'){
-    c.followUpDate=dateStr;
-    c.inLitigation=true;
-    c.dismissedAlerts=(c.dismissedAlerts||[]).filter(d=>d!=='missing-info');
+    if(linkedRef){
+      var refLeft=_miTokens(linkedRef.alertType).filter(function(t){return resolvedToks.indexOf(t)===-1});
+      linkedRef.alertType=remaining.length?refLeft.join(' | '):'';
+      _markModified(linkedRef.id);if(_useNewTables)_dbPatch('referrals',linkedRef.id,{alert_type:linkedRef.alertType});else _legacySave('cp11_refs',refs);
+    }
   } else {
+    _logCmTask(c,'Missing Info Follow-Up',missingInfoFocusTag||c.missingInfo||'',notes);
     c.followUpDate=dateStr;
-    c.inLitigation=false;
+    c.inLitigation=(outcome==='litigation');
     c.dismissedAlerts=(c.dismissedAlerts||[]).filter(d=>d!=='missing-info');
+    patchFields.in_litigation=c.inLitigation;patchFields.dismissed_alerts=c.dismissedAlerts;
   }
-
-  var patchFields={follow_up_date:dateStr,updated_at:new Date().toISOString()};
-  if(outcome==='resolved'){patchFields.missing_info='';patchFields.in_litigation=false;patchFields.missing_info_resolved_date=dateStr;}
-  else if(outcome==='litigation'){patchFields.in_litigation=true;patchFields.dismissed_alerts=(c.dismissedAlerts||[]).filter(d=>d!=='missing-info');}
-  else{patchFields.in_litigation=false;patchFields.dismissed_alerts=(c.dismissedAlerts||[]).filter(d=>d!=='missing-info');}
   _markModified(c.id);
   if(_useNewTables)_dbPatch('cases',c.id,patchFields);
   else _legacySave('cp11_cases',cases);
@@ -4588,7 +4799,7 @@ function submitAdjusterResolve(){
   if(!dateStr){alert('Please enter a date.');return;}
   var patchFields={updated_at:new Date().toISOString()};
   if(outcome==='resolved'){_logCmTask(c,'Adjuster Resolved');c.adjusterResolved=true;c.adjusterResolvedDate=dateStr;patchFields.adjuster_resolved=true;patchFields.adjuster_resolved_date=dateStr;}
-  else{c.adjusterLastFollowUp=dateStr;c.adjusterResolved=false;patchFields.adjuster_last_follow_up=dateStr;patchFields.adjuster_resolved=false;}
+  else{_logCmTask(c,'Adjuster Follow-Up');c.adjusterLastFollowUp=dateStr;c.adjusterResolved=false;patchFields.adjuster_last_follow_up=dateStr;patchFields.adjuster_resolved=false;}
   _markModified(c.id);if(_useNewTables)_dbPatch('cases',c.id,patchFields);else _legacySave('cp11_cases',cases);
   document.getElementById('adjusterResolveModal').classList.remove('show');renderActiveModule();
   if(cmCurrentPage==='cm-detail')showCmDetail(adjCaseId);
@@ -4644,7 +4855,7 @@ function submitPipResolve(){
   if(!dateStr){alert('Please enter a date.');return;}
   var pf={updated_at:new Date().toISOString()};
   if(outcome==='resolved'||outcome==='exhausted'){_logCmTask(c,'PIP Resolved');c.pipResolved=true;c.pipResolvedDate=dateStr;c.pipExhausted=(outcome==='exhausted');pf.pip_resolved=true;pf.pip_resolved_date=dateStr;pf.pip_exhausted=(outcome==='exhausted');}
-  else{c.pipLastFollowUp=dateStr;c.pipResolved=false;pf.pip_last_follow_up=dateStr;pf.pip_resolved=false;}
+  else{_logCmTask(c,'PIP Follow-Up');c.pipLastFollowUp=dateStr;c.pipResolved=false;pf.pip_last_follow_up=dateStr;pf.pip_resolved=false;}
   _markModified(c.id);if(_useNewTables)_dbPatch('cases',c.id,pf);else _legacySave('cp11_cases',cases);
   document.getElementById('pipResolveModal').classList.remove('show');renderActiveModule();
   if(cmCurrentPage==='cm-detail')showCmDetail(pipCaseId);
@@ -4828,7 +5039,7 @@ function deleteFaxEntry(id){
 }
 
 function dismissCmAlert(caseId,type){if(_isExecRO()){showReadOnly();return;}const c=cases.find(x=>x.id===caseId);if(!c)return;
-  if(type.startsWith('manual-')){const mid=type.replace('manual-','');const ma=(c.manualAlerts||[]).find(m=>m.id===mid);if(ma){ma.completed=true;ma.completedDate=today();}
+  if(type.startsWith('manual-')){const mid=type.replace('manual-','');const ma=(c.manualAlerts||[]).find(m=>m.id===mid);if(ma){ma.completed=true;ma.completedDate=today();ma.completedBy=currentUser||null;_logCmTask(c,'Reminder Completed',ma.title||'Custom Reminder');}
     _markModified(c.id);
     if(_useNewTables)_dbPatch('cases',c.id,{manual_alerts:c.manualAlerts||[]});
     else _legacySave('cp11_cases',cases);
@@ -5178,7 +5389,7 @@ function renderCmMgrDash(el){
   const wk=_cmDatesInRange(cmMgrDateFrom,cmMgrDateTo);
   const _perLbl=_rangeOn?'Selected Range':'Current Week';
   let h=renderManagerExecSummary();
-  h+='<div class="page-title">Case Management — Manager Analytics</div><div class="page-subtitle">Team metrics &amp; performance. Use the date range to focus the analytics below.</div>';
+  h+='<div class="page-title">Case Coordination — Manager Analytics</div><div class="page-subtitle">Team metrics &amp; performance. Use the date range to focus the analytics below.</div>';
   h+='<div style="display:flex;gap:8px;margin-bottom:14px;align-items:center;flex-wrap:wrap">'+downloadBtn('Export Cases CSV','exportCases()')+downloadBtn('Export Analytics CSV','exportCmAnalytics()')+downloadBtn('Print Full Report','downloadCmVisualReport()')+'</div>';
   h+='<div style="display:flex;gap:8px;margin-bottom:16px;align-items:center;flex-wrap:wrap"><span style="font-size:11px;font-weight:600;color:var(--navy)">Date Range:</span><input type="date" class="search-input" id="cmMgrFrom" value="'+cmMgrDateFrom+'" style="width:140px"><span style="font-size:11px;color:var(--gray-400)">to</span><input type="date" class="search-input" id="cmMgrTo" value="'+cmMgrDateTo+'" style="width:140px"><button class="btn-primary" onclick="applyCmDateFilter()" style="font-size:11px;padding:7px 14px">Apply</button>'+((cmMgrDateFrom||cmMgrDateTo)?'<button class="btn-resolve" onclick="clearCmDateFilter()" style="font-size:10px">Clear</button>':'')+'</div>';
   h+='<div class="stats-row" style="grid-template-columns:repeat(4,1fr)">'+stat('Active Cases',active.length,'teal')+stat('Alerts',alerts.length,'red')+stat('Settled',settled.length,'')+stat('Total',fc.length,'gold')+'</div>';
@@ -5194,6 +5405,7 @@ function renderCmMgrDash(el){
 
   // ── Rich analytics (respect the date range) ──
   h+=renderCmPerformers(cmMgrDateFrom,cmMgrDateTo);
+  h+=renderCmActivityLog(cmMgrDateFrom,cmMgrDateTo);
   h+=renderCmMonthlyTrend(cases);
   h+=renderCmClaimResolution(fc);
 
@@ -5253,7 +5465,7 @@ function showCmDetail(id){
   if(c.status==='Settled/Closed'){
     settlementEmailDisplay = c.settlementEmailSent ? '<span style="color:var(--teal);font-weight:700">✓ Sent '+fmtDate(c.settlementEmailDate)+'</span>' : '<span style="color:var(--red);font-weight:700;cursor:pointer" onclick="markSettlementEmailSent(\''+c.id+'\')">✗ Not Sent — click to mark sent</span>';
   }
-  h+='<div class="detail-grid">'+dcell('Date of Birth',fmtDate(c.dob))+dcell('Date of Injury',fmtDate(c.doi))+dcell('Location',c.location||'—')+dcell('Assigned To',c.assigned)+dcell('Days Active','<span class="days-count">'+days+'</span> days')+dcell('Appointment',c.apptPrn?'<span style="color:var(--gold);font-weight:700">PRN</span>':fmtDate(c.apptDate))+dcell('Intro Email',introEmailDisplay)+dcell('Records Sent',fmtDate(c.recordsSent))+dcell('Follow-Up',fmtDate(c.followUpDate))+dcell('Case Opened',fmtDate(c.createdDate))+dcell('Settled/Closed',fmtDate(c.settledDate));
+  h+='<div class="detail-grid">'+dcell('Date of Birth',fmtDate(c.dob))+dcell('Date of Injury',fmtDate(c.doi))+dcell('Location',c.location||'—')+dcell('Assigned',c.assigned===CM_TEAM?'Team (shared)':(c.assigned||'—')+(c.assigned&&DISABLED_USERS.indexOf(c.assigned)!==-1?' <span style="font-size:10px;color:var(--gray-400)">(former)</span>':''))+dcell('Days Active','<span class="days-count">'+days+'</span> days')+dcell('Appointment',c.apptPrn?'<span style="color:var(--gold);font-weight:700">PRN</span>':fmtDate(c.apptDate))+dcell('Intro Email',introEmailDisplay)+dcell('Records Sent',fmtDate(c.recordsSent))+dcell('Follow-Up',fmtDate(c.followUpDate))+dcell('Case Opened',fmtDate(c.createdDate))+dcell('Settled/Closed',fmtDate(c.settledDate));
   if(settlementEmailDisplay)h+=dcell('Settlement Update Email',settlementEmailDisplay);
   // Attorney info from linked referral
   const srcRef=c.sourceRefId?refs.find(x=>x.id===c.sourceRefId):null;
@@ -5424,11 +5636,12 @@ function deleteCmManualAlert(){
 // Case CRUD
 let editingCaseId=null;
 
-function cmAutoAssign(){document.getElementById('cAssigned').value=getNextCM()}
+function _cmSetAssignedOpt(v){var sel=document.getElementById('cAssigned');if(!sel)return;sel.innerHTML='';var o=document.createElement('option');o.value=v==null?'':v;o.textContent=v||'—';sel.appendChild(o);sel.value=o.value;}
+function cmAutoAssign(){_cmSetAssignedOpt(getNextCM())}
 
-function openNewCaseModal(){dupClearHints(document.getElementById('caseModal'));if(_isExecRO()){showReadOnly();return;}try{editingCaseId=null;document.getElementById('caseModalTitle').textContent='New Case';document.getElementById('btnDeleteCase').style.display='none';['cLastName','cFirstName','cDOB','cPhone','cEmail','cDOI','cAttorney','cLawFirm','cLawContact','cRefSource','cApptDate','cRecordsSent','cMissingInfo','cFollowUp','cNotes'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});document.getElementById('cDateOpened').value=today();_ctLegacyOption('cCaseType','');document.getElementById('cCaseType').value='WC';document.getElementById('cLocation').value='';document.getElementById('cLanguage').value='English';document.getElementById('cAssigned').value=getNextCM();document.getElementById('cStatus').value='Active';document.querySelectorAll('.caseAlertCb').forEach(function(cb){cb.checked=false});try{populateLawFirmDropdown();populateRefSourceDropdown();}catch(e){}document.getElementById('caseModal').classList.add('show')}catch(e){console.error('Error opening case modal:',e);alert('Error opening form. Please try again.')}}
+function openNewCaseModal(){dupClearHints(document.getElementById('caseModal'));if(_isExecRO()){showReadOnly();return;}try{editingCaseId=null;document.getElementById('caseModalTitle').textContent='New Case';document.getElementById('btnDeleteCase').style.display='none';['cLastName','cFirstName','cDOB','cPhone','cEmail','cDOI','cAttorney','cLawFirm','cLawContact','cRefSource','cApptDate','cRecordsSent','cMissingInfo','cFollowUp','cNotes'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});document.getElementById('cDateOpened').value=today();_ctLegacyOption('cCaseType','');document.getElementById('cCaseType').value='WC';document.getElementById('cLocation').value='';document.getElementById('cLanguage').value='English';_cmSetAssignedOpt(getNextCM());document.getElementById('cStatus').value='Active';document.querySelectorAll('.caseAlertCb').forEach(function(cb){cb.checked=false});try{populateLawFirmDropdown();populateRefSourceDropdown();}catch(e){}document.getElementById('caseModal').classList.add('show')}catch(e){console.error('Error opening case modal:',e);alert('Error opening form. Please try again.')}}
 
-function openEditCaseModal(id){dupClearHints(document.getElementById('caseModal'));const c=cases.find(x=>x.id===id);if(!c)return;editingCaseId=id;document.getElementById('caseModalTitle').textContent='Edit Case';document.getElementById('btnDeleteCase').style.display='block';var nameParts=(c.patientName||'').split(',');document.getElementById('cLastName').value=(nameParts[0]||'').trim();document.getElementById('cFirstName').value=(nameParts[1]||'').trim();document.getElementById('cDOB').value=c.dob||'';document.getElementById('cPhone').value=c.phone||'';document.getElementById('cEmail').value=c.email||'';document.getElementById('cDOI').value=c.doi||'';_ctLegacyOption('cCaseType',c.caseType);document.getElementById('cCaseType').value=c.caseType||'WC';document.getElementById('cLocation').value=c.location||'';document.getElementById('cLanguage').value=c.language||'English';document.getElementById('cAttorney').value=c.attorney||'';document.getElementById('cLawFirm').value=c.lawFirm||'';document.getElementById('cLawContact').value=c.lawContact||'';document.getElementById('cRefSource').value=c.referralSource||'';document.getElementById('cAssigned').value=c.assigned||'Sophia';document.getElementById('cDateOpened').value=c.createdDate||'';document.getElementById('cApptDate').value=c.apptDate||'';document.getElementById('cApptPrn').checked=!!c.apptPrn;document.getElementById('cRecordsSent').value=c.recordsSent||'';document.getElementById('cMissingInfo').value=c.missingInfo||'';document.getElementById('cFollowUp').value=c.followUpDate||'';document.getElementById('cNotes').value=c.notes||'';document.getElementById('cStatus').value=c.status||'Active';var alerts=(c.missingInfo||'').split(' | ').filter(Boolean);document.querySelectorAll('.caseAlertCb').forEach(cb=>{cb.checked=alerts.includes(cb.value)});populateLawFirmDropdown();populateRefSourceDropdown();document.getElementById('caseModal').classList.add('show')}
+function openEditCaseModal(id){dupClearHints(document.getElementById('caseModal'));const c=cases.find(x=>x.id===id);if(!c)return;editingCaseId=id;document.getElementById('caseModalTitle').textContent='Edit Case';document.getElementById('btnDeleteCase').style.display='block';var nameParts=(c.patientName||'').split(',');document.getElementById('cLastName').value=(nameParts[0]||'').trim();document.getElementById('cFirstName').value=(nameParts[1]||'').trim();document.getElementById('cDOB').value=c.dob||'';document.getElementById('cPhone').value=c.phone||'';document.getElementById('cEmail').value=c.email||'';document.getElementById('cDOI').value=c.doi||'';_ctLegacyOption('cCaseType',c.caseType);document.getElementById('cCaseType').value=c.caseType||'WC';document.getElementById('cLocation').value=c.location||'';document.getElementById('cLanguage').value=c.language||'English';document.getElementById('cAttorney').value=c.attorney||'';document.getElementById('cLawFirm').value=c.lawFirm||'';document.getElementById('cLawContact').value=c.lawContact||'';document.getElementById('cRefSource').value=c.referralSource||'';_cmSetAssignedOpt(c.assigned==null?'':c.assigned);document.getElementById('cDateOpened').value=c.createdDate||'';document.getElementById('cApptDate').value=c.apptDate||'';document.getElementById('cApptPrn').checked=!!c.apptPrn;document.getElementById('cRecordsSent').value=c.recordsSent||'';document.getElementById('cMissingInfo').value=_cmDedupTokens(String(c.missingInfo||'').split(' | ')).filter(function(t){return CM_KNOWN_TAGS.indexOf(t)===-1}).join(' | ');document.getElementById('cFollowUp').value=c.followUpDate||'';document.getElementById('cNotes').value=c.notes||'';document.getElementById('cStatus').value=c.status||'Active';var alerts=(c.missingInfo||'').split(' | ').filter(Boolean);document.querySelectorAll('.caseAlertCb').forEach(cb=>{cb.checked=alerts.includes(cb.value)});populateLawFirmDropdown();populateRefSourceDropdown();document.getElementById('caseModal').classList.add('show')}
 
 function closeCaseModal(){document.getElementById('caseModal').classList.remove('show');editingCaseId=null}
 
@@ -5449,9 +5662,7 @@ function saveCase(){
   // Build missing info from checkboxes + notes
   var checkedAlerts=[];document.querySelectorAll('.caseAlertCb').forEach(function(cb){if(cb.checked)checkedAlerts.push(cb.value)});
   var missingInfoNotes=document.getElementById('cMissingInfo').value.trim();
-  var missingInfo=checkedAlerts.length>0?checkedAlerts.join(' | '):'';
-  if(missingInfoNotes&&!missingInfo)missingInfo=missingInfoNotes;
-  else if(missingInfoNotes&&missingInfo)missingInfo=missingInfo+' | '+missingInfoNotes;
+  var missingInfo=_cmDedupTokens(checkedAlerts.concat(missingInfoNotes?missingInfoNotes.split(' | '):[])).join(' | ');
 
   var isPrn=document.getElementById('cApptPrn').checked;
   const data={patientName:name,dob:document.getElementById('cDOB').value,phone:document.getElementById('cPhone').value.trim(),email:document.getElementById('cEmail').value.trim(),doi:document.getElementById('cDOI').value,caseType:document.getElementById('cCaseType').value,location:document.getElementById('cLocation').value,language:document.getElementById('cLanguage').value,attorney:document.getElementById('cAttorney').value.trim(),lawFirm:document.getElementById('cLawFirm').value.trim(),lawContact:document.getElementById('cLawContact').value.trim(),referralSource:document.getElementById('cRefSource').value.trim(),assigned:document.getElementById('cAssigned').value,apptDate:isPrn?'':document.getElementById('cApptDate').value,apptPrn:isPrn,recordsSent:document.getElementById('cRecordsSent').value,missingInfo:missingInfo,followUpDate:document.getElementById('cFollowUp').value,notes:document.getElementById('cNotes').value.trim(),status:document.getElementById('cStatus').value};
@@ -5459,6 +5670,7 @@ function saveCase(){
   if(!isPrn&&data.apptDate)data.prnLastCheck=null;
   // If setting PRN, mark last check as today
   if(isPrn)data.prnLastCheck=today();
+  var _prevSnap=editingCaseId?Object.assign({},cases.find(function(x){return x.id===editingCaseId})||{}):null;
   if(editingCaseId){const idx=cases.findIndex(c=>c.id===editingCaseId);if(idx!==-1){const prev=cases[idx];var updatedOpenDate=document.getElementById('cDateOpened').value||prev.createdDate;if((data.status==='Settled/Closed'||data.status==='Dropped')&&prev.status==='Active'&&!prev.settledDate)data.settledDate=today();else data.settledDate=prev.settledDate||'';if(data.status==='Active')data.settledDate='';cases[idx]={...prev,...data,createdDate:updatedOpenDate};}}
   else{cases.push({id:genId(),...data,createdDate:document.getElementById('cDateOpened').value||today(),settledDate:data.status==='Settled/Complete'?today():'',dismissedAlerts:[],manualAlerts:[]});}
   var isNewCase=!editingCaseId;
@@ -5469,6 +5681,23 @@ function saveCase(){
     var c=cases.find(function(x){return x.id===editingCaseId});
     _markModified(c.id);
     var patch={patient_name:data.patientName,dob:data.dob||null,phone:data.phone,email:data.email,doi:data.doi||null,case_type:data.caseType,location:data.location,language:data.language,attorney:data.attorney,law_firm:data.lawFirm,law_contact:data.lawContact,referral_source:data.referralSource,assigned:data.assigned,appt_date:data.apptDate||null,appt_prn:data.apptPrn||false,prn_last_check:data.prnLastCheck||null,records_sent:data.recordsSent||null,missing_info:data.missingInfo,follow_up_date:data.followUpDate||null,notes:data.notes,status:data.status,settled_date:data.settledDate||null,updated_at:new Date().toISOString()};
+    // activity log: who changed what
+    try{
+      if(_prevSnap){
+        var _items=[];
+        var _was=_miTokens(_prevSnap.missingInfo), _now=_miTokens(data.missingInfo);
+        var _known=CM_KNOWN_TAGS;
+        _was.filter(function(t){return _known.indexOf(t)!==-1&&_now.indexOf(t)===-1}).forEach(function(t){_items.push(t==='Missing Claim Info'?{task:'Claim Info Obtained',detail:t}:{task:'Missing Info Resolved',detail:t});});
+        if(_items.length){c.missingInfoResolvedDate=today();patch.missing_info_resolved_date=c.missingInfoResolvedDate;}
+        if((_prevSnap.status||'')!==(data.status||''))_items.push({task:'Status Updated',detail:(_prevSnap.status||'—')+' → '+data.status});
+        var _lbl={patientName:'Name',dob:'DOB',phone:'Phone',email:'Email',doi:'DOI',caseType:'Case type',location:'Location',language:'Language',attorney:'Attorney',lawFirm:'Law firm',lawContact:'Firm contact',referralSource:'Referral source',apptDate:'Next appt',apptPrn:'PRN',recordsSent:'Records sent',followUpDate:'Follow-up date',notes:'Notes'};
+        var _nz=function(v){return (v==null||v===false)?'':String(v).trim();};
+        var _chg=Object.keys(_lbl).filter(function(k){if(k==='language'&&!_nz(_prevSnap[k])&&data[k]==='English')return false;return _nz(_prevSnap[k])!==_nz(data[k]);}).map(function(k){return _lbl[k]});
+        var _added=_now.filter(function(t){return _known.indexOf(t)!==-1&&_was.indexOf(t)===-1});if(_added.length)_chg.push('Flagged: '+_added.join(', '));
+        if(_chg.length)_items.push({task:'Case Updated',detail:_chg.join(', ')});
+        if(_items.length)_logCmTasks(c,_items);
+      }
+    }catch(e){console.error('activity log (edit case)',e);}
     if(_useNewTables)_dbPatch('cases',editingCaseId,patch);
     else _legacySave('cp11_cases',cases);
   }
