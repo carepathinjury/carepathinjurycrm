@@ -487,7 +487,7 @@
     <div class="nav-item" id="cmNavMyMetrics" data-page="cm-my-metrics" onclick="cmNav('cm-my-metrics')"><div class="nav-icon">📈</div> My Metrics</div>
     <div class="nav-item" id="cmNavMgrDash" data-page="cm-mgr-dash" onclick="promptPIN('cm-mgr-dash')" style="display:none"><div class="nav-icon">🔒</div> Manager View</div>
   </div>
-  <div class="sidebar-footer"><p>CarePath Injury Centers<br>Case Coordination · Confidential<br>build 2026-12-10d-ledger-reopen</p></div>
+  <div class="sidebar-footer"><p>CarePath Injury Centers<br>Case Coordination · Confidential<br>build 2026-12-21-records-log</p></div>
 </nav>
 <div class="main-content" id="cmMain">
   <div class="section active" id="sec-cm-dashboard"></div>
@@ -916,6 +916,24 @@
   </div>
 </div>
 
+<div class="modal-overlay" id="recordsLogModal">
+  <div class="modal" style="width:680px">
+    <div class="modal-header"><h2 id="rflTitle">Log Records Fulfillment</h2><button class="modal-close" onclick="closeRecordsLogModal()">&times;</button></div>
+    <div class="modal-body">
+      <div class="form-group" style="max-width:220px"><label>Date Records Sent *</label><input type="date" id="rflDate"></div>
+      <div class="form-group"><label>What Was Sent * <span style="font-size:10px;color:var(--gray-400)">(document type and dates of service)</span></label>
+        <div id="rflDocs"></div>
+        <button class="btn-cancel" style="font-size:11px;padding:5px 12px" onclick="rflAddDoc()">+ Add another document</button></div>
+      <div class="form-group"><label>Sent To *</label><div id="rflToChoices" style="display:flex;flex-direction:column;gap:6px"></div>
+        <input id="rflToOther" placeholder="Name / organization (e.g. adjuster, nurse case manager, another firm)" style="margin-top:6px;display:none"></div>
+      <div class="form-group"><label>Method Sent *</label><select id="rflMethod" onchange="rflMethodChanged()"><option value="">— Select —</option><option>Fax</option><option>Email — ShareFile link</option><option>Email — attachment</option><option>Attorney / partner portal upload</option><option>Mail</option><option>Hand delivered</option><option>Other</option></select>
+        <input id="rflMethodOther" placeholder="Describe the method" style="margin-top:6px;display:none"></div>
+      <div class="form-group"><label>Notes</label><textarea id="rflNotes" rows="2" placeholder="Request reference, fax confirmation #, ShareFile link name..."></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn-delete" id="btnDeleteRfl" style="display:none" onclick="deleteRecordsLog()">Delete</button><button class="btn-cancel" onclick="closeRecordsLogModal()">Cancel</button><button class="btn-save" onclick="saveRecordsLog()">Save</button></div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="mktActivityModal">
   <div class="modal" style="width:500px">
     <div class="modal-header"><h2>Log Activity</h2><button class="modal-close" onclick="closeMktActivityModal()">&times;</button></div>
@@ -1188,13 +1206,13 @@ var _useNewTables = false;
 
 // ─── Field mapping: JS camelCase <-> DB snake_case ─────────────────
 var _refMap = {id:'id',patientName:'patient_name',dob:'dob',phone:'phone',email:'email',doi:'doi',caseType:'case_type',location:'location',language:'language',attorney:'attorney',lawFirm:'law_firm',lawContact:'law_contact',referralSource:'referral_source',apptDate:'appt_date',status:'status',notes:'notes',alertType:'alert_type',paperworkCompleted:'paperwork_completed',recordsNeeded:'records_needed',customAlerts:'custom_alerts',registeredBy:'registered_by',alertAssignedTo:'alert_assigned_to',apptConfirmAssignedTo:'appt_confirm_assigned_to',lastContactDate:'last_contact_date',dateScheduledOn:'date_scheduled_on',daysToSchedule:'days_to_schedule',apptOutcome:'appt_outcome',apptOutcomeReason:'appt_outcome_reason',lastApptFollowUp:'last_appt_follow_up',createdDate:'created_date',enteredAt:'entered_at',updateLog:'update_log',lostReason:'lost_reason',lostDate:'lost_date',lostNotes:'lost_notes',emailResolved:'email_resolved',emailLastFollowUp:'email_last_follow_up',injuryState:'injury_state',insCarrier:'ins_carrier',claimNumber:'claim_number',policyNumber:'policy_number',adjusterName:'adjuster_name',adjusterContact:'adjuster_contact',healthIns:'health_ins',healthInsId:'health_ins_id'};
-var _caseMap = {id:'id',sourceRefId:'source_ref_id',patientName:'patient_name',dob:'dob',phone:'phone',email:'email',doi:'doi',caseType:'case_type',location:'location',language:'language',attorney:'attorney',lawFirm:'law_firm',lawContact:'law_contact',referralSource:'referral_source',assigned:'assigned',apptDate:'appt_date',apptPrn:'appt_prn',prnLastCheck:'prn_last_check',recordsSent:'records_sent',missingInfo:'missing_info',followUpDate:'follow_up_date',notes:'notes',status:'status',createdDate:'created_date',settledDate:'settled_date',uros:'uros',statusChangeDate:'status_change_date',introEmailSentDate:'intro_email_sent_date',settlementEmailSent:'settlement_email_sent',settlementEmailDate:'settlement_email_date',inLitigation:'in_litigation',adjusterResolved:'adjuster_resolved',adjusterResolvedDate:'adjuster_resolved_date',adjusterLastFollowUp:'adjuster_last_follow_up',pipResolved:'pip_resolved',pipResolvedDate:'pip_resolved_date',pipLastFollowUp:'pip_last_follow_up',pipExhausted:'pip_exhausted',dismissedAlerts:'dismissed_alerts',manualAlerts:'manual_alerts',statusHistory:'status_history',noApptLastCheck:'no_appt_last_check',taskLog:'task_log',missingInfoResolvedDate:'missing_info_resolved_date'};
+var _caseMap = {id:'id',sourceRefId:'source_ref_id',patientName:'patient_name',dob:'dob',phone:'phone',email:'email',doi:'doi',caseType:'case_type',location:'location',language:'language',attorney:'attorney',lawFirm:'law_firm',lawContact:'law_contact',referralSource:'referral_source',assigned:'assigned',apptDate:'appt_date',apptPrn:'appt_prn',prnLastCheck:'prn_last_check',recordsSent:'records_sent',missingInfo:'missing_info',followUpDate:'follow_up_date',notes:'notes',status:'status',createdDate:'created_date',settledDate:'settled_date',uros:'uros',recordsLog:'records_log',statusChangeDate:'status_change_date',introEmailSentDate:'intro_email_sent_date',settlementEmailSent:'settlement_email_sent',settlementEmailDate:'settlement_email_date',inLitigation:'in_litigation',adjusterResolved:'adjuster_resolved',adjusterResolvedDate:'adjuster_resolved_date',adjusterLastFollowUp:'adjuster_last_follow_up',pipResolved:'pip_resolved',pipResolvedDate:'pip_resolved_date',pipLastFollowUp:'pip_last_follow_up',pipExhausted:'pip_exhausted',dismissedAlerts:'dismissed_alerts',manualAlerts:'manual_alerts',statusHistory:'status_history',noApptLastCheck:'no_appt_last_check',taskLog:'task_log',missingInfoResolvedDate:'missing_info_resolved_date'};
 
 var _dateFields = ['dob','doi','appt_date','created_date','lost_date','settled_date','records_sent','follow_up_date','date_scheduled_on','last_contact_date','last_appt_follow_up','email_last_follow_up','status_change_date','intro_email_sent_date','settlement_email_date','adjuster_resolved_date','adjuster_last_follow_up','pip_resolved_date','pip_last_follow_up','prn_last_check','no_appt_last_check'];
 
 var _boolFields=['email_resolved','settlement_email_sent','in_litigation','adjuster_resolved','pip_resolved','pip_exhausted','appt_prn'];
 var _intFields=['days_to_schedule'];
-var _jsonFields=['records_needed','custom_alerts','update_log','dismissed_alerts','manual_alerts','status_history','target_locations','activity_log','task_log','uros'];
+var _jsonFields=['records_needed','custom_alerts','update_log','dismissed_alerts','manual_alerts','status_history','target_locations','activity_log','task_log','uros','records_log'];
 
 function _toDb(obj, fieldMap){
   var row={};
@@ -2416,7 +2434,7 @@ function loadRecordsData(arr){
 // ══════════════════════════════════════════════════════════════════════
 let currentUser = null;
 let currentEmail = '';
-const BUILD_VERSION='2026-12-10d-ledger-reopen';
+const BUILD_VERSION='2026-12-21-records-log';
 try{console.log('%cCarePath build: '+BUILD_VERSION,'color:#1a7f7a;font-weight:700');}catch(e){}
 let userRole = null; // 'scheduler','case_mgr','marketing','manager'
 let managerUnlocked = false;
@@ -5485,14 +5503,14 @@ function showCmDetail(id){
   if(c.status==='Settled/Closed'){
     settlementEmailDisplay = c.settlementEmailSent ? '<span style="color:var(--teal);font-weight:700">✓ Sent '+fmtDate(c.settlementEmailDate)+'</span>' : '<span style="color:var(--red);font-weight:700;cursor:pointer" onclick="markSettlementEmailSent(\''+c.id+'\')">✗ Not Sent — click to mark sent</span>';
   }
-  h+='<div class="detail-grid">'+dcell('Date of Birth',fmtDate(c.dob))+dcell('Date of Injury',fmtDate(c.doi))+dcell('Location',c.location||'—')+dcell('Assigned',c.assigned===CM_TEAM?'Team (shared)':(c.assigned||'—')+(c.assigned&&DISABLED_USERS.indexOf(c.assigned)!==-1?' <span style="font-size:10px;color:var(--gray-400)">(former)</span>':''))+dcell('Days Active','<span class="days-count">'+days+'</span> days')+dcell('Appointment',c.apptPrn?'<span style="color:var(--gold);font-weight:700">PRN</span>':fmtDate(c.apptDate))+dcell('Intro Email',introEmailDisplay)+dcell('Records Sent',fmtDate(c.recordsSent))+dcell('Follow-Up',fmtDate(c.followUpDate))+dcell('Case Opened',fmtDate(c.createdDate))+dcell('Settled/Closed',fmtDate(c.settledDate));
+  h+='<div class="detail-grid">'+dcell('Date of Birth',fmtDate(c.dob))+dcell('Date of Injury',fmtDate(c.doi))+dcell('Location',c.location||'—')+dcell('Assigned',c.assigned===CM_TEAM?'Team (shared)':(c.assigned||'—')+(c.assigned&&DISABLED_USERS.indexOf(c.assigned)!==-1?' <span style="font-size:10px;color:var(--gray-400)">(former)</span>':''))+dcell('Days Active','<span class="days-count">'+days+'</span> days')+dcell('Appointment',c.apptPrn?'<span style="color:var(--gold);font-weight:700">PRN</span>':fmtDate(c.apptDate))+dcell('Intro Email',introEmailDisplay)+dcell('Last Records Sent',fmtDate(c.recordsSent))+dcell('Follow-Up',fmtDate(c.followUpDate))+dcell('Case Opened',fmtDate(c.createdDate))+dcell('Settled/Closed',fmtDate(c.settledDate));
   if(settlementEmailDisplay)h+=dcell('Settlement Update Email',settlementEmailDisplay);
   // Attorney info from linked referral
   const srcRef=c.sourceRefId?refs.find(x=>x.id===c.sourceRefId):null;
   if(srcRef){h+=dcell('Attorney',srcRef.attorney||'—')+dcell('Law Firm',srcRef.lawFirm||'—')+dcell('Firm Contact',srcRef.lawContact||'—')+dcell('Referral Source',srcRef.referralSource||'—')+refClaimCells(srcRef);}
   h+='</div>';
   if(c.missingInfo) h+='<div class="detail-notes"><div class="detail-cell-label">Missing Info</div><div class="detail-cell-value" style="font-size:12px">'+esc(c.missingInfo)+'</div></div>';
-  h+='<div class="detail-actions"><button class="btn-cancel" onclick="openEditCaseModal(\''+c.id+'\')">Edit Case</button><button class="btn-primary" onclick="openCaseStatusModal(\''+c.id+'\')" style="font-size:11px;padding:7px 14px;background:var(--navy)">⚡ Update Case Status</button><button class="btn-primary" onclick="blStartForCase(\''+c.id+'\')" style="font-size:11px;padding:7px 14px;background:var(--teal)">🧾 Billing Ledger</button><button class="btn-primary" onclick="addCmManualAlert(\''+c.id+'\')" style="font-size:11px;padding:7px 14px">+ Add Reminder</button><button class="btn-primary" onclick="openCallLogModal(\''+(c.sourceRefId||'')+'\',\''+c.id+'\')" style="font-size:11px;padding:7px 14px;background:var(--gold)">📞 Log Call</button></div></div>';
+  h+='<div class="detail-actions"><button class="btn-cancel" onclick="openEditCaseModal(\''+c.id+'\')">Edit Case</button><button class="btn-primary" onclick="openCaseStatusModal(\''+c.id+'\')" style="font-size:11px;padding:7px 14px;background:var(--navy)">⚡ Update Case Status</button><button class="btn-primary" onclick="openRecordsLogModal(\''+c.id+'\')" style="font-size:11px;padding:7px 14px;background:#2e6b5e">📤 Log Records Fulfillment</button><button class="btn-primary" onclick="blStartForCase(\''+c.id+'\')" style="font-size:11px;padding:7px 14px;background:var(--teal)">🧾 Billing Ledger</button><button class="btn-primary" onclick="addCmManualAlert(\''+c.id+'\')" style="font-size:11px;padding:7px 14px">+ Add Reminder</button><button class="btn-primary" onclick="openCallLogModal(\''+(c.sourceRefId||'')+'\',\''+c.id+'\')" style="font-size:11px;padding:7px 14px;background:var(--gold)">📞 Log Call</button></div></div>';
 
   // Upcoming manual alerts (not yet triggered)
   const upcoming=(c.manualAlerts||[]).filter(ma=>!ma.completed&&daysBtw(today(),ma.reminderDate)>0);
@@ -5528,6 +5546,7 @@ function showCmDetail(id){
   const tlRefId=c.sourceRefId||'';
   if(tlRefId){h+='<div class="detail-card"><div class="detail-header" style="background:var(--gray-600);padding:14px 20px"><h3 style="font-size:14px">Full Patient Timeline</h3></div><div style="padding:14px 18px">'+buildPatientTimeline(tlRefId)+'</div></div>';}
 
+  h+=renderRecordsLogCard(c);
   h+=renderUroCard(c);
   h+=blCaseLedgerCardHtml(c);
   el.innerHTML=h;
@@ -5562,6 +5581,149 @@ function renderUroCard(c){
   h+='</tbody></table></div></div>';
   return h;
 }
+
+// ============ Records Fulfillment Log ============
+// Stored on the case: cases.records_log (JSONB array). Logging an entry also moves the case's
+// "Records Sent" date (records_sent) to the latest logged date, and credits the team member in the activity log.
+var RFL_DOC_TYPES=['Office Visit Notes','New Patient Evaluation / HPI','Procedure / Injection Notes','Therapy Notes (Chiro / PT / Acupuncture)','Imaging Reports (MRI / X-ray / EMG)','Work Status / Disability Notes','Billing Ledger','Narrative Report','Complete Chart','Other'];
+var RFL_METHODS=['Fax','Email — ShareFile link','Email — attachment','Attorney / partner portal upload','Mail','Hand delivered','Other'];
+var rflCaseId=null, rflEditId=null;
+function _rflFirmOnFile(c){var r=c.sourceRefId?refs.find(function(x){return x.id===c.sourceRefId}):null;var firm=(c.lawFirm||'').trim()||((r&&r.lawFirm)||'').trim();var atty=(c.attorney||'').trim()||((r&&r.attorney)||'').trim();var contact=(c.lawContact||'').trim()||((r&&r.lawContact)||'').trim();return {firm:firm,atty:atty,contact:contact};}
+function _rflDocText(d){var t=d.type==='Other'?(d.other||'Other'):d.type;var rng='';if(d.from&&d.to)rng=fmtDate(d.from)+' – '+fmtDate(d.to);else if(d.from)rng='from '+fmtDate(d.from);else if(d.to)rng='through '+fmtDate(d.to);return t+(rng?' ('+rng+')':'');}
+function _rflSummary(e){return (e.docs||[]).map(_rflDocText).join('; ')+' → '+(e.sentTo||'')+' via '+(e.method==='Other'?(e.methodOther||'Other'):e.method);}
+
+function renderRecordsLogCard(c){
+  var list=(c.recordsLog||[]).slice().sort(function(a,b){return (b.dateSent||'').localeCompare(a.dateSent||'')||(b.loggedAt||'').localeCompare(a.loggedAt||'');});
+  var h='<div class="detail-card" id="rflCard"><div class="detail-header" style="background:#2e6b5e;padding:14px 20px;display:flex;justify-content:space-between;align-items:center"><h3 style="font-size:14px;color:#fff">Records Fulfillment Log ('+list.length+')</h3>'+(_isExecRO()?'':'<button class="btn-primary" style="font-size:11px;padding:6px 12px" onclick="openRecordsLogModal(\''+c.id+'\')">+ Log Records Fulfillment</button>')+'</div>';
+  if(!list.length){h+='<div style="padding:16px 20px;color:var(--gray-400);font-size:12px">No records fulfillment logged yet.</div></div>';return h;}
+  h+='<div class="table-scroll"><table class="tbl" style="min-width:820px"><thead><tr><th>Date Sent</th><th>What Was Sent</th><th>Sent To</th><th>Method</th><th>Logged By</th><th></th></tr></thead><tbody>';
+  list.forEach(function(e){
+    h+='<tr><td style="font-size:12px;font-weight:600;white-space:nowrap">'+fmtDate(e.dateSent)+'</td>'
+      +'<td style="font-size:11px;white-space:normal">'+(e.docs||[]).map(function(d){return '<div>'+esc(_rflDocText(d))+'</div>'}).join('')+(e.notes?'<div style="color:var(--gray-500);margin-top:3px">“'+esc(e.notes)+'”</div>':'')+'</td>'
+      +'<td style="font-size:11px">'+esc(e.sentTo||'')+(e.sentToType==='firm'?' <span style="font-size:9px;color:var(--teal);font-weight:700">FIRM ON FILE</span>':'')+'</td>'
+      +'<td style="font-size:11px">'+esc(e.method==='Other'?(e.methodOther||'Other'):e.method)+'</td>'
+      +'<td style="font-size:11px">'+esc(e.by||'')+'<div style="color:var(--gray-400)">'+(e.loggedAt?fmtDate(String(e.loggedAt).substring(0,10)):'')+'</div></td>'
+      +'<td style="white-space:nowrap">'+(_isExecRO()?'':'<button class="btn-cancel" style="font-size:10px;padding:4px 8px" onclick="openRecordsLogModal(\''+c.id+'\',\''+e.id+'\')">Edit</button>')+'</td></tr>';
+  });
+  h+='</tbody></table></div></div>';
+  return h;
+}
+
+function _rflDocRowHtml(d){
+  d=d||{};
+  return '<div class="rfl-doc" style="display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;align-items:end;margin-bottom:8px">'
+    +'<div><select class="rflType" onchange="this.parentNode.querySelector(\'.rflOther\').style.display=this.value===\'Other\'?\'block\':\'none\'"><option value="">— Document type —</option>'+RFL_DOC_TYPES.map(function(t){return '<option'+(d.type===t?' selected':'')+'>'+esc(t)+'</option>'}).join('')+'</select>'
+    +'<input class="rflOther" placeholder="Describe the document" value="'+esc(d.other||'')+'" style="margin-top:6px;display:'+(d.type==='Other'?'block':'none')+'"></div>'
+    +'<div><div style="font-size:10px;color:var(--gray-500);margin-bottom:3px">Dates of service from</div><input type="date" class="rflFrom" value="'+esc(d.from||'')+'"></div>'
+    +'<div><div style="font-size:10px;color:var(--gray-500);margin-bottom:3px">to</div><input type="date" class="rflTo" value="'+esc(d.to||'')+'"></div>'
+    +'<button class="btn-cancel" style="font-size:12px;padding:6px 10px" title="Remove" onclick="var r=this.parentNode;if(document.querySelectorAll(\'#rflDocs .rfl-doc\').length>1)r.remove();">✕</button></div>';
+}
+function rflAddDoc(){document.getElementById('rflDocs').insertAdjacentHTML('beforeend',_rflDocRowHtml());}
+function rflToggleTo(){var v=(document.querySelector('input[name="rflTo"]:checked')||{}).value;document.getElementById('rflToOther').style.display=v==='other'?'block':'none';}
+function rflMethodChanged(){document.getElementById('rflMethodOther').style.display=document.getElementById('rflMethod').value==='Other'?'block':'none';}
+
+function openRecordsLogModal(caseId,entryId){
+  if(_isExecRO()){showReadOnly();return;}
+  var c=cases.find(function(x){return x.id===caseId});if(!c)return;
+  rflCaseId=caseId;rflEditId=entryId||null;
+  var e=entryId?(c.recordsLog||[]).find(function(x){return x.id===entryId}):null;
+  var f=_rflFirmOnFile(c);
+  document.getElementById('rflTitle').textContent=(e?'Edit':'Log')+' Records Fulfillment — '+(c.patientName||'');
+  document.getElementById('rflDate').value=e?e.dateSent:today();
+  document.getElementById('rflDocs').innerHTML=(e&&e.docs&&e.docs.length?e.docs:[{}]).map(_rflDocRowHtml).join('');
+  var firmLabel=f.firm?(f.firm+(f.atty?' — '+f.atty:'')):'';
+  var useFirm=f.firm&&(!e||e.sentToType==='firm');
+  document.getElementById('rflToChoices').innerHTML=
+    (f.firm?'<label style="display:flex;gap:8px;align-items:center;cursor:pointer;font-size:12px"><input type="radio" name="rflTo" value="firm"'+(useFirm?' checked':'')+' onchange="rflToggleTo()"> Law firm on file: <strong>'+esc(firmLabel)+'</strong></label>':'<div style="font-size:11px;color:var(--gray-500)">No law firm on file for this case.</div>')
+    +'<label style="display:flex;gap:8px;align-items:center;cursor:pointer;font-size:12px"><input type="radio" name="rflTo" value="other"'+(useFirm?'':' checked')+' onchange="rflToggleTo()"> Other</label>';
+  document.getElementById('rflToOther').value=(e&&e.sentToType!=='firm')?(e.sentTo||''):'';
+  rflToggleTo();
+  document.getElementById('rflMethod').value=e?e.method:'';
+  document.getElementById('rflMethodOther').value=e?(e.methodOther||''):'';rflMethodChanged();
+  document.getElementById('rflNotes').value=e?(e.notes||''):'';
+  document.getElementById('btnDeleteRfl').style.display=e?'inline-block':'none';
+  document.getElementById('recordsLogModal').classList.add('show');
+}
+function closeRecordsLogModal(){document.getElementById('recordsLogModal').classList.remove('show');rflCaseId=null;rflEditId=null;}
+
+// latest of: the Records Sent date the case had before anything was logged, and every logged date
+function _rflRecomputeRecordsSent(c,fallback){
+  var log=c.recordsLog||[];
+  if(!log.length)return fallback!=null?fallback:(c.recordsSent||'');
+  var first=log.slice().sort(function(a,b){return (a.loggedAt||'').localeCompare(b.loggedAt||'')})[0];
+  var best=first.prevRecordsSent||'';
+  log.forEach(function(e){if(e.dateSent&&e.dateSent>best)best=e.dateSent;});
+  return best;
+}
+function _rflPersist(c,taskItems){
+  _markModified(c.id);
+  if(taskItems&&taskItems.length)_logCmTasks(c,taskItems);
+  if(_useNewTables)_dbPatch('cases',c.id,{records_log:c.recordsLog,records_sent:c.recordsSent||null});
+  else _legacySave('cp11_cases',cases);
+}
+function saveRecordsLog(){
+  var c=cases.find(function(x){return x.id===rflCaseId});if(!c)return;
+  var dateSent=document.getElementById('rflDate').value;
+  if(!dateSent){alert('Enter the date the records were sent.');return;}
+  if(dateSent>today()){alert('The date sent can\'t be in the future.');return;}
+  var docs=[],bad='';
+  document.querySelectorAll('#rflDocs .rfl-doc').forEach(function(row){
+    var type=row.querySelector('.rflType').value,other=row.querySelector('.rflOther').value.trim(),from=row.querySelector('.rflFrom').value,to=row.querySelector('.rflTo').value;
+    if(!type&&!from&&!to)return;
+    if(!type){bad='Choose a document type for each row.';return;}
+    if(type==='Other'&&!other){bad='Describe the "Other" document.';return;}
+    if(from&&to&&from>to){bad='A date range has its "from" date after its "to" date.';return;}
+    var d={type:type,from:from||'',to:to||''};if(type==='Other')d.other=other;docs.push(d);
+  });
+  if(bad){alert(bad);return;}
+  if(!docs.length){alert('Add at least one document that was sent.');return;}
+  var toType=(document.querySelector('input[name="rflTo"]:checked')||{}).value;
+  var f=_rflFirmOnFile(c),sentTo='';
+  if(toType==='firm'&&f.firm)sentTo=f.firm+(f.atty?' — '+f.atty:'');
+  else{toType='other';sentTo=document.getElementById('rflToOther').value.trim();}
+  if(!sentTo){alert('Enter who the records were sent to.');return;}
+  var method=document.getElementById('rflMethod').value,methodOther=document.getElementById('rflMethodOther').value.trim();
+  if(!method){alert('Choose how the records were sent.');return;}
+  if(method==='Other'&&!methodOther){alert('Describe the "Other" method.');return;}
+  var notes=document.getElementById('rflNotes').value.trim();
+  if(!Array.isArray(c.recordsLog))c.recordsLog=[];
+  var entry={dateSent:dateSent,docs:docs,sentTo:sentTo,sentToType:toType,method:method,notes:notes};
+  if(method==='Other')entry.methodOther=methodOther;
+  var task;
+  if(rflEditId){
+    var e=c.recordsLog.find(function(x){return x.id===rflEditId});if(!e)return;
+    Object.assign(e,entry);if(method!=='Other')delete e.methodOther;e.editedBy=currentUser||null;e.editedAt=new Date().toISOString();
+    c.recordsSent=_rflRecomputeRecordsSent(c);
+    task={task:'Case Updated',detail:'Records fulfillment entry edited: '+_rflSummary(e)};
+  } else {
+    entry.id=genId();entry.by=currentUser||'';entry.loggedAt=new Date().toISOString();entry.prevRecordsSent=c.recordsSent||'';
+    c.recordsLog.push(entry);
+    if(!c.recordsSent||dateSent>c.recordsSent)c.recordsSent=dateSent;
+    task={task:'Records/Billing Sent',detail:_rflSummary(entry)+' (sent '+fmtDate(dateSent)+')'};
+  }
+  _rflPersist(c,[task]);
+  var cid=rflCaseId;closeRecordsLogModal();
+  if(cmCurrentPage==='cm-detail')showCmDetail(cid);else renderActiveModule();
+}
+function deleteRecordsLog(){
+  if(_isExecRO()){showReadOnly();return;}
+  var c=cases.find(function(x){return x.id===rflCaseId});if(!c)return;
+  var e=(c.recordsLog||[]).find(function(x){return x.id===rflEditId});if(!e)return;
+  var ans=prompt('Delete this records fulfillment entry for '+(c.patientName||'this patient')+'?\n\n'+fmtDate(e.dateSent)+' — '+_rflSummary(e)+'\n\nThe case\'s "Records Sent" date will be recalculated from the remaining entries. This cannot be undone.\n\nType DELETE to confirm:','');
+  if(ans===null)return;
+  if(String(ans).trim().toUpperCase()!=='DELETE'){alert('Not deleted — you need to type DELETE to confirm.');return;}
+  var fallback=e.prevRecordsSent||'';
+  // if the deleted entry was the oldest, the next one inherits its "before" date
+  var rest=c.recordsLog.filter(function(x){return x.id!==e.id});
+  var oldest=c.recordsLog.slice().sort(function(a,b){return (a.loggedAt||'').localeCompare(b.loggedAt||'')})[0];
+  if(oldest&&oldest.id===e.id&&rest.length){var nxt=rest.slice().sort(function(a,b){return (a.loggedAt||'').localeCompare(b.loggedAt||'')})[0];nxt.prevRecordsSent=e.prevRecordsSent||'';}
+  c.recordsLog=rest;
+  c.recordsSent=_rflRecomputeRecordsSent(c,fallback);
+  _rflPersist(c,[{task:'Case Updated',detail:'Records fulfillment entry deleted: '+fmtDate(e.dateSent)+' — '+_rflSummary(e)}]);
+  var cid=rflCaseId;closeRecordsLogModal();
+  if(cmCurrentPage==='cm-detail')showCmDetail(cid);else renderActiveModule();
+}
+
 function uroOutcomeChanged(){var v=document.getElementById('uroOutcome').value;var req=document.getElementById('uroNotesReq');if(req)req.style.color=(v==='Other')?'#c0392b':'var(--gray-400)';}
 function addUro(caseId){
   uroCaseId=caseId; uroEditId=null;
@@ -7677,7 +7839,7 @@ function showPsrDetail(refId){
   let h='<div class="back-link" onclick="psrNav(\'psr-search\')">&larr; Back to Search</div>';
   h+='<div class="detail-card"><div class="detail-header"><h3>'+esc(r.patientName)+'</h3><div class="detail-type">'+esc(r.caseType)+'</div><span class="status-badge '+(r.apptDate?'status-active':'status-pending')+'" style="margin-left:auto">'+esc(r.status)+'</span></div>';
   h+='<div class="detail-grid">'+dcell('Phone',r.phone||'—')+dcell('DOB',fmtDate(r.dob))+dcell('Email',r.email||'—')+dcell('Location',r.location||'—')+dcell('Language',r.language||'—')+dcell('Appointment',fmtDate(r.apptDate))+dcell('Attorney',r.attorney||'—')+dcell('Law Firm',r.lawFirm||'—')+dcell('Firm Contact',r.lawContact||'—')+dcell('Referral Source',r.referralSource||'—');
-  if(c){h+=dcell('Case Manager',c.assigned)+dcell('Case Status',c.status)+dcell('Days Active',c.createdDate?daysBtw(c.createdDate,today())+' days':'—')+dcell('Intro Email',c.introEmailSentDate?'✓ Sent '+fmtDate(c.introEmailSentDate):'Not sent')+dcell('Records Sent',fmtDate(c.recordsSent))+dcell('Next Follow-Up',fmtDate(c.followUpDate));}
+  if(c){h+=dcell('Case Manager',c.assigned)+dcell('Case Status',c.status)+dcell('Days Active',c.createdDate?daysBtw(c.createdDate,today())+' days':'—')+dcell('Intro Email',c.introEmailSentDate?'✓ Sent '+fmtDate(c.introEmailSentDate):'Not sent')+dcell('Last Records Sent',fmtDate(c.recordsSent))+dcell('Next Follow-Up',fmtDate(c.followUpDate));}
   if(r.notes)h+='<div class="detail-cell" style="grid-column:1/-1"><div class="detail-cell-label">Notes</div><div class="detail-cell-value" style="font-size:12px">'+esc(r.notes)+'</div></div>';
   h+='</div>';
   h+='<div class="detail-actions"><button class="btn-primary" onclick="openCallLogModal(\''+r.id+'\',\''+(c?c.id:'')+'\')" style="font-size:11px;padding:7px 14px">📞 Log Call</button><button class="btn-primary" onclick="openNewTicketModal(\''+r.id+'\',\''+(c?c.id:'')+'\')" style="font-size:11px;padding:7px 14px;background:#b5651d">🎫 Create Ticket</button><button class="btn-cancel" onclick="printCurrentView()" style="font-size:11px">🖨 Print</button></div></div>';
