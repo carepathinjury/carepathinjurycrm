@@ -351,11 +351,12 @@
       <input type="email" id="loginEmail" placeholder="you@carepath.com" style="width:100%;padding:10px 12px;border:2px solid var(--gray-200);border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:13px;margin-bottom:12px;box-sizing:border-box" autocomplete="email">
       <label style="font-size:11px;font-weight:700;color:var(--gray-500);letter-spacing:0.05em;text-transform:uppercase;display:block;margin-bottom:4px">Password</label>
       <input type="password" id="loginPassword" placeholder="Enter password" style="width:100%;padding:10px 12px;border:2px solid var(--gray-200);border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:13px;margin-bottom:6px;box-sizing:border-box" autocomplete="current-password">
+      <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--gray-600);margin:4px 0 10px;cursor:pointer"><input type="checkbox" id="loginRemember" style="width:auto;margin:0"> Stay signed in for 30 days <span style="font-size:10px;color:var(--gray-400)">(enabled accounts only)</span></label>
       <div id="loginError" style="display:none;color:#c0392b;font-size:11px;font-weight:600;margin-bottom:8px;padding:6px 10px;background:#fdf0ef;border-radius:6px">Invalid email or password.</div>
       <button onclick="handleLogin()" style="width:100%;padding:11px;background:var(--navy);color:white;border:none;border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-top:6px;transition:opacity 0.2s" id="loginBtn">Sign In</button>
     </div>
     <div class="login-switch">Manager? <a onclick="loginAsManager()">Access manager dashboard</a></div>
-    <div style="margin-top:14px;font-size:10px;color:var(--gray-400)">build 2026-12-21b-firm-claim-filter</div>
+    <div style="margin-top:14px;font-size:10px;color:var(--gray-400)">build 2026-12-22-stay-signed-in</div>
   </div>
 </div>
 
@@ -487,7 +488,7 @@
     <div class="nav-item" id="cmNavMyMetrics" data-page="cm-my-metrics" onclick="cmNav('cm-my-metrics')"><div class="nav-icon">📈</div> My Metrics</div>
     <div class="nav-item" id="cmNavMgrDash" data-page="cm-mgr-dash" onclick="promptPIN('cm-mgr-dash')" style="display:none"><div class="nav-icon">🔒</div> Manager View</div>
   </div>
-  <div class="sidebar-footer"><p>CarePath Injury Centers<br>Case Coordination · Confidential<br>build 2026-12-21b-firm-claim-filter</p></div>
+  <div class="sidebar-footer"><p>CarePath Injury Centers<br>Case Coordination · Confidential<br>build 2026-12-22-stay-signed-in</p></div>
 </nav>
 <div class="main-content" id="cmMain">
   <div class="section active" id="sec-cm-dashboard"></div>
@@ -2434,7 +2435,7 @@ function loadRecordsData(arr){
 // ══════════════════════════════════════════════════════════════════════
 let currentUser = null;
 let currentEmail = '';
-const BUILD_VERSION='2026-12-21b-firm-claim-filter';
+const BUILD_VERSION='2026-12-22-stay-signed-in';
 try{console.log('%cCarePath build: '+BUILD_VERSION,'color:#1a7f7a;font-weight:700');}catch(e){}
 let userRole = null; // 'scheduler','case_mgr','marketing','manager'
 let managerUnlocked = false;
@@ -2450,7 +2451,7 @@ async function handleLogin() {
   if(!email || !pw){ errEl.textContent='Please enter email and password.'; errEl.style.display='block'; return; }
   btn.textContent = 'Signing in...'; btn.disabled = true;
   try {
-    var resp = await fetch(SUPABASE_URL+'/rest/v1/users?email=eq.'+encodeURIComponent(email.trim().toLowerCase())+'&select=name,role,password,pin,avatar_color,avatar_initials', {
+    var resp = await fetch(SUPABASE_URL+'/rest/v1/users?email=eq.'+encodeURIComponent(email.trim().toLowerCase())+'&select=name,role,password,pin,remember_days,avatar_color,avatar_initials', {
       headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer '+SUPABASE_KEY }
     });
     if(!resp.ok){errEl.textContent='Server error ('+resp.status+'). Please try again.';errEl.style.display='block';btn.textContent='Sign In';btn.disabled=false;return;}
@@ -2471,6 +2472,7 @@ async function handleLogin() {
       errEl.textContent='This account has been deactivated. Please contact your manager.'; errEl.style.display='block';
       btn.textContent='Sign In'; btn.disabled=false; return;
     }
+    try{await _cpRememberAfterLogin(user,email,pw.trim());}catch(e){console.warn('remember',e);}
     if(user.role === 'manager') {
       loginAsManager(user.name, user.pin);
     } else {
@@ -2522,7 +2524,7 @@ function loginAsManager(name, pin) {
 }
 
 function logout() {
-  currentUser = null; currentEmail=''; userRole = null; managerUnlocked = false; _mgrPin=null;
+  _cpClearSession(); currentUser = null; currentEmail=''; userRole = null; managerUnlocked = false; _mgrPin=null;
   document.getElementById('loginScreen').classList.remove('hidden');
   document.getElementById('appWrapper').classList.add('hidden');
   document.getElementById('loginEmail').value = '';
@@ -8597,7 +8599,7 @@ function ofFindOffices(){
 // ══════════════════════════════════════════════════════════════════════
 function promptPIN(targetPage){if(managerUnlocked){if(targetPage.startsWith('crm-'))crmNav(targetPage);else if(targetPage.startsWith('psr-'))psrNav(targetPage);else if(targetPage.startsWith('njmva-'))njmvaNav(targetPage);else cmNav(targetPage);return;}pendingPINPage=targetPage;document.getElementById('pinModal').classList.add('show');document.getElementById('pinInput').value='';document.getElementById('pinError').style.display='none';setTimeout(()=>document.getElementById('pinInput').focus(),200)}
 function closePinModal(){document.getElementById('pinModal').classList.remove('show');if(userRole==='manager'&&!managerUnlocked)logout();}
-function verifyPIN(){var pin=_mgrPin||'0824';if(document.getElementById('pinInput').value===pin){managerUnlocked=true;document.getElementById('pinModal').classList.remove('show');setupUIForRole();if(pendingPINPage){if(pendingPINPage.startsWith('crm-'))crmNav(pendingPINPage);else if(pendingPINPage.startsWith('psr-'))psrNav(pendingPINPage);else if(pendingPINPage.startsWith('njmva-'))njmvaNav(pendingPINPage);else cmNav(pendingPINPage);}}else{document.getElementById('pinError').style.display='block';document.getElementById('pinInput').value='';document.getElementById('pinInput').focus();}}
+function verifyPIN(){var pin=_mgrPin||'0824';if(document.getElementById('pinInput').value===pin){managerUnlocked=true;try{_cpRememberPin();}catch(e){}document.getElementById('pinModal').classList.remove('show');setupUIForRole();if(pendingPINPage){if(pendingPINPage.startsWith('crm-'))crmNav(pendingPINPage);else if(pendingPINPage.startsWith('psr-'))psrNav(pendingPINPage);else if(pendingPINPage.startsWith('njmva-'))njmvaNav(pendingPINPage);else cmNav(pendingPINPage);}}else{document.getElementById('pinError').style.display='block';document.getElementById('pinInput').value='';document.getElementById('pinInput').focus();}}
 
 // ══════════════════════════════════════════════════════════════════════
 // SEED DATA
@@ -11203,6 +11205,60 @@ function blSaveBack(c){
   blState.crm=blCrmVals(c);
   blState.savedMsg='Saved to the referral: '+saved.join('; ');
 }
+
+
+// ── "Stay signed in" (per account: users.remember_days) ──
+// Saves {email, password hash, expiry} in this browser. On every page load the login is re-checked against the
+// users table: a changed password, a disabled account or remember_days switched off ends the saved session.
+// Never extended — after N days the person signs in again. "Switch User" clears it.
+var CP_SESSION_KEY='cp_session_v1';
+async function _cpHash(str){
+  str=String(str==null?'':str);
+  try{if(window.crypto&&crypto.subtle){var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('carepath|'+str));return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0')}).join('');}}catch(e){}
+  var h=5381;for(var i=0;i<str.length;i++){h=((h<<5)+h+str.charCodeAt(i))|0;}return 'djb2-'+(h>>>0).toString(16);
+}
+function _cpGetSession(){try{var s=JSON.parse(localStorage.getItem(CP_SESSION_KEY)||'null');return s&&s.v===1?s:null;}catch(e){return null;}}
+function _cpSetSession(s){try{localStorage.setItem(CP_SESSION_KEY,JSON.stringify(s));return true;}catch(e){return false;}}
+function _cpClearSession(){try{localStorage.removeItem(CP_SESSION_KEY);}catch(e){}}
+function _cpNotice(msg){
+  try{var d=document.createElement('div');d.textContent=msg;d.style.cssText='position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:10px;font-size:12px;font-weight:600;z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,.2);max-width:90vw';document.body.appendChild(d);setTimeout(function(){d.remove()},5000);}catch(e){}
+}
+async function _cpRememberAfterLogin(user,email,pw){
+  var box=document.getElementById('loginRemember');if(!box||!box.checked){_cpClearSession();return;}
+  var days=parseInt(user.remember_days,10);
+  if(!(days>0)){_cpClearSession();setTimeout(function(){_cpNotice('“Stay signed in” isn’t turned on for this account — you’ll sign in again next visit.')},600);return;}
+  var s={v:1,email:email,pw:await _cpHash(pw),exp:Date.now()+days*864e5,at:new Date().toISOString(),pin:null};
+  if(_cpSetSession(s))setTimeout(function(){_cpNotice('You’ll stay signed in on this browser until '+new Date(s.exp).toLocaleDateString()+'.')},600);
+}
+// called when a named manager login enters its PIN correctly: remember the unlock for the same period
+async function _cpRememberPin(){
+  var s=_cpGetSession();if(!s||!_mgrPin||(s.email||'')!==(currentEmail||''))return;
+  s.pin=await _cpHash(_mgrPin);_cpSetSession(s);
+}
+async function _cpRestoreSession(){
+  var s=_cpGetSession();if(!s)return;
+  if(!s.exp||Date.now()>s.exp){_cpClearSession();return;}
+  if(currentUser)return;
+  try{
+    var resp=await fetch(SUPABASE_URL+'/rest/v1/users?email=eq.'+encodeURIComponent(s.email)+'&select=name,role,password,pin,remember_days,avatar_color,avatar_initials',{headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY}});
+    if(!resp.ok)return; // offline / server error: leave the session, show the login screen
+    var rows=await resp.json();var user=rows&&rows[0];
+    if(!user||!(parseInt(user.remember_days,10)>0)||DISABLED_USERS.indexOf((user.name||'').trim())!==-1){_cpClearSession();return;}
+    if((await _cpHash((user.password||'').trim()))!==s.pw){_cpClearSession();return;}
+    if(currentUser)return;
+    user.role=(user.role||'').trim().toLowerCase();
+    currentEmail=s.email;
+    var rb=document.getElementById('loginRemember');if(rb)rb.checked=true;
+    if(user.role==='manager'){
+      loginAsManager(user.name,user.pin);
+      if(s.pin&&user.pin&&(await _cpHash(String(user.pin).trim()))===s.pin){
+        managerUnlocked=true;document.getElementById('pinModal').classList.remove('show');setupUIForRole();
+        try{crmNav('crm-mgr-dash');}catch(e){}
+      }
+    } else loginAs(user.name,user.role);
+  }catch(e){console.warn('session restore',e);}
+}
+setTimeout(_cpRestoreSession,0);
 
 window.addEventListener('beforeunload',function(e){
   if(Date.now()-_lastLocalSave<3000){
